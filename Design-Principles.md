@@ -7,23 +7,44 @@ We hadn't been happy with the [Ruby CLI](https://github.com/cloudfoundry/cf) for
 We decided to aim for a CLI that was easily scriptable so you can use it as part of your deploy scripts. This means that one command does one thing, and you can use it without being prompted for input. We also put a significant amount of effort in to an experience Ted calls "The Golden On-Ramp", meaning that the first-time users who need to login and push a new app receive help getting up and running. And lastly, we made it easy for you to get in, see what's going on in the code and submit your own commands via Github pull requests.  
 
 ## Why we picked Golang
-One of the pain points around the Ruby CLI was that it was really easy to distribute to other Ruby developers, but painful otherwise. It relied on Rubygems, which required Ruby, and a compiler, and none of that ships on a Windows box. Even on a Mac the Ruby that shipped until Mavericks was an unsupported version. We worked around some of this using the ocra gem to package up the Ruby CLI in to a Windows binary, but we wanted something better. 
+One of the pain points around the Ruby CLI was that it was really easy to distribute to other Ruby developers, but painful otherwise. It relied on Rubygems, which required Ruby and a compiler, none of which ships on a Windows box. Even on OSX, prior to Mavericks the bundled Ruby version was unsupported. We worked around some of this using the ocra gem to package up the Ruby CLI in to a Windows binary, but we wanted something better. We decided the best course of action was to distribute a binary, instead of an interpreted environment.
 
-Meanwhile, Golang has been gaining traction as a language that is designed for highly concurrent applications. Within Cloud Foundry we've already got several components that are written in Go, namely the router, and we're working on more. Making Go a language we already know, and it has the added advantage of cross-compiling biniaries so we don't have to spin up boxes for Windows and Linux just to build.
+Meanwhile, Golang has been gaining traction as a language that is designed for highly concurrent applications. Within Cloud Foundry we've already got several components that are written in Go: the router, distributed logging system, health manager, and we're working on more. Because Go is a language we already know, and has the great advantage of being able to create cross-compiled binaries, it seemed like the perfect match!
 
-## "Two Jobs is for Two People"
-* Each command does one thing, keep the API as naked as possible
+## "Two Jobs is for Two People" - The Wisest Short-Order Cook Scott has ever known
+
+The same is true of software and the Ruby CLI was no exception. Without a design philosophy, everything was fair game for the old CLI and it turned in to a tough codebase. In the rewrite we set out to have boundaries to inform our features and draw out a constructive compromise that accounted for code health.
+* Each command does one thing, keep the Cloud Controller API as "naked" as possible. 
 * Push as many data validations as possible up to the Cloud Controller
 * The exception is "The Golden On Ramp" where `login` and `push` are the two things every developer wants to do so the cli helps you out
 
+Being a "dumb" client of the Cloud Controller means that when we felt we needed to be "smart" we could make a compelling case to push that functionality back in to the Cloud Controller. Our hope is that this makes it easier for other parties to write their own clients and IDE plugins. 
+
+We struggled a lot with the high level of interactivity that `cf login` offers and the assumptions that `cf push` makes. It's a big deviation from the non-interactive, non-assuming style the other commands employ. In the end, we want users to be happy, we want to let them get on with their work, and we want to surprise them as little as the system allows. 
+
 ## Written to be Scripted
-* Return Codes: 0 for success or no action needed to be taken, 1 if there was an error
-* Idempotent: If no action needed to be taken, we'll warn you, but return successfully to enable you script to be run over and over again. 
-* Can use any command without interaction: Every command offers a flags for all of the needed inputs.
+We realize we won't nail everyone's workflow, nor can we. We also want this to be a handy tool when you're writing your own Chef/Puppet/other deploy scripts. With the plugin system, you had to write Ruby, and we want you to be able to integrate Cloud Foundry with whatever your existing deployment technology happens to be (Chef, Puppet, Perl, Bash), especially since Cloud Foundry itself lets you deploy apps in any language.
+
+In order to support scripting, we want to ensure that the CLI has a regular, predictable interface.  We've adopted the following patterns to facilitate this:
+
+* Exit Codes: 0 for success -OR- no action needed to be taken, 1 if there was an error
+* Idempotent: When you execute a command, and no action needed to be taken, we'll warn you, but return successfully. This enables your script to be run over and over again. 
+* Can use any command without interaction: Every command offers a flags for all of the needed inputs, there is no concept of a --no-interaction or --scripting flag that changes the behavior of the command.
+
+Currently, there is one interactive command: `login`.  `login` prompts the user for any missing information, and attempts to automatically fill in values from the config file and Cloud Controller. This is helpful for humans, but may cause unexpected behavior for scripts.  Instead of `login`, script the sequence `api`, `auth`, `target`, to skip the magic.
 
 ## What's missing
-* Plugins
-* Manifests
+You may be quick to notice that, different from the Ruby CLI, there is no support for Plugins. Because we are moving away from requiring you to write Ruby, or any particular programing language, that also means moving away from the existing plugin system.  We are considering git-style plugins, and would like input from the community as to the specifics, and whether it is needed given that you can now easily script the CLI. 
+
+The Ruby CLI also had fairly extensive support for a YAML manifest file that accomplishes several things:
+* Cross space/org deployments
+* Deploying multiple apps with shared code base
+* Deploying multiple apps that have different code bases, but talk to each other (i.e. publish/subscribe) and the order of deploy matters
+* Ease of deployment/bootstrapping such as an open source project that wants to make it easy to get started on Cloud Foundry.
+* Interaction-free pushing of apps
+
+We do plan to add support for Ruby CLI generated manifest files in the coming weeks. However, we feel that a YAML DSL will always be fundamentally limited in terms of what kinds of deployments can be accomplished, which is why we are focusing more on making a scriptable CLI.
 
 ## Getting Your Hands Dirty
-* Prefer copy/paste to meta-programming. One of the things we learned from the Ruby CLI is that it is possible to go too far with code re-use, to a point where dealing with an exceptional command or API endpoint is challenging. It also impacts readability and discoverability - we've already had several commands added by the community that matched our expectations thanks to the simple style. 
+
+Sometimes it makes sense for something to be part of the core CLI, rather than a script. We expect it to be easier to submit pull-requests now that we have a clean codebase with very consistent patterns. We've also set a goal to keep the commands and API calls isolated from each other to make future enhancements more straight forward. You should be able to create new commands simply by copying an existing command as a starting place. Engineers at Pivotal have been quick to pick up Go, and we hope you find it enjoyable as well.
