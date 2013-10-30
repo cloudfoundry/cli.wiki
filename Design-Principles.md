@@ -11,7 +11,8 @@ One of the pain points around the Ruby CLI was that it was really easy to distri
 
 Meanwhile, Golang has been gaining traction as a language that is designed for highly concurrent applications. Within Cloud Foundry we've already got several components that are written in Go: the router, distributed logging system, health manager, and we're working on more. Because Go is a language we already know, and has the great advantage of being able to create cross-compiled binaries, it seemed like the perfect match!
 
-## "Two Jobs is for Two People" - The Wisest Short-Order Cook Scott has ever known
+## "Two Jobs is for Two People"
+> The Wisest Short-Order Cook Scott has ever known
 
 The same is true of software and the Ruby CLI was no exception. Without a design philosophy, everything was fair game for the old CLI and it turned in to a tough codebase. In the rewrite we set out to have boundaries to inform our features and draw out a constructive compromise that accounted for code health.
 * Each command does one thing, keep the Cloud Controller API as "naked" as possible. 
