@@ -11,15 +11,15 @@ One of the pain points around the Ruby CLI was that it was really easy to distri
 
 Meanwhile, Golang has been gaining traction as a language that is designed for highly concurrent applications. Within Cloud Foundry we've already got several components that are written in Go: the router, distributed logging system, health manager, and we're working on more. Because Go is a language we already know, and has the great advantage of being able to create cross-compiled binaries, it seemed like the perfect match!
 
-## "Two Jobs is for Two People"
-> The Wisest Short-Order Cook Scott has ever known
+## Design Philosophy
+> "Two Jobs is for Two People" - the Wisest Short-Order Cook Scott has ever known
 
-The same is true of software and the Ruby CLI was no exception. Without a design philosophy, everything was fair game for the old CLI and it turned in to a tough codebase. In the rewrite we set out to have boundaries to inform our features and draw out a constructive compromise that accounted for code health.
+Without a design philosophy, everything was fair game for the Ruby CLI and it turned in to a tough codebase. In the rewrite we set out to have boundaries to inform our features and draw out a constructive compromise that accounted for code health.
 * Each command does one thing, keep the Cloud Controller API as "naked" as possible. 
 * Push as many data validations as possible up to the Cloud Controller
-* The exception is "The Golden On Ramp" where `login` and `push` are the two things every developer wants to do so the cli helps you out
+* The exceptions are  `login` and `push`, which form "The Golden Onramp" helping every developer to learn Cloud Foundry and quickly get deployed.
 
-Being a "dumb" client of the Cloud Controller means that when we felt we needed to be "smart" we could make a compelling case to push that functionality back in to the Cloud Controller. Our hope is that this makes it easier for other parties to write their own clients and IDE plugins. 
+Once we were committed to being a "dumb" client of the Cloud Controller, we discovered that whenever we felt the need to be "smart" we could instead make a compelling case that the functionality really belonged in the Cloud Controller. Our hope is that this will improve the API as well as the CLI, and make it easier for other parties to write their own clients and IDE plugins. 
 
 We struggled a lot with the high level of interactivity that `cf login` offers and the assumptions that `cf push` makes. It's a big deviation from the non-interactive, non-assuming style the other commands employ. In the end, we want users to be happy, we want to let them get on with their work, and we want to surprise them as little as the system allows. 
 
