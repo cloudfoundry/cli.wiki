@@ -35,7 +35,7 @@ In order to support scripting, we want to ensure that the CLI has a regular, pre
 Currently, there is one interactive command: `login`.  `login` prompts the user for any missing information, and attempts to automatically fill in values from the config file and Cloud Controller. This is helpful for humans, but may cause unexpected behavior for scripts.  Instead of `login`, script the sequence `api`, `auth`, `target`, to skip the magic.
 
 ## What's missing
-You may be quick to notice that, different from the Ruby CLI, there is no support for Plugins. Because we are moving away from requiring you to write Ruby, or any particular programing language, that also means moving away from the existing plugin system.  We are considering git-style plugins, and would like input from the community as to the specifics, and whether it is needed given that you can now easily script the CLI. 
+You may be quick to notice that unlike the Ruby CLI there is no support for plugins. Because we are moving away from requiring you to write Ruby - or any particular programing language - that also means moving away from the existing plugin system.  We are considering git-style plugins, and would like input from the community as to the specifics, and whether it is needed given that you can now easily script the CLI. 
 
 The Ruby CLI also had fairly extensive support for a YAML manifest file that accomplishes several things:
 * Cross space/org deployments
