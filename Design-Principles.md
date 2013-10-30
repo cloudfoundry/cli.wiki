@@ -44,7 +44,7 @@ The Ruby CLI also had fairly extensive support for a YAML manifest file that acc
 * Ease of deployment/bootstrapping such as an open source project that wants to make it easy to get started on Cloud Foundry.
 * Interaction-free pushing of apps
 
-We do plan to add support for Ruby CLI generated manifest files in the coming weeks. However, we feel that a YAML DSL will always be fundamentally limited in terms of what kinds of deployments can be accomplished, which is why we are focusing more on making a scriptable CLI.
+We do plan to add support for Ruby CLI generated manifest files in the coming weeks. However, many of us feel that a YAML DSL is currently limited in terms of what kinds of deployments can be accomplished relative to what is possible with an easily scriptable CLI.
 
 ## Getting Your Hands Dirty
 
