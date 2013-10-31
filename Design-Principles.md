@@ -7,12 +7,12 @@ We hadn't been happy with the [Ruby CLI](https://github.com/cloudfoundry/cf) for
 We decided to aim for a CLI that was easily scriptable so you can use it as part of your deploy scripts. This means that one command does one thing, and you can use it without being prompted for input. We also put a significant amount of effort in to an experience Ted calls "The Golden On-Ramp", meaning that the first-time users who need to login and push a new app receive help getting up and running. And lastly, we made it easy for you to get in and see what's going on in the code, so you can submit your own commands via Github pull requests.  
 
 ## Why we picked Golang
-One of the pain points around the Ruby CLI was that it was really easy to distribute to other Ruby developers, but painful otherwise. It relied on Rubygems, which required Ruby and a compiler, none of which ships on a Windows box. Even on OSX, prior to Mavericks the bundled Ruby version was unsupported. We worked around some of this using the ocra gem to package up the Ruby CLI in to a Windows binary, but we wanted something better. We decided the best course of action was to distribute a binary, instead of an interpreted environment.
+One of the pain points around the Ruby CLI was that it was really easy to distribute to other Ruby developers, but painful otherwise. It relied on Rubygems, which required Ruby and a compiler – none of which ships on a Windows box. Even on OSX, prior to Mavericks the bundled Ruby version was unsupported. We worked around some of this using the ocra gem to package up the Ruby CLI in to a Windows binary, but we wanted something better. We decided the best course of action was to distribute a binary, instead of an interpreted environment.
 
 Meanwhile, Golang has been gaining traction as a language that is designed for highly concurrent applications. Within Cloud Foundry we've already got several components that are written in Go: the router, distributed logging system, health manager, and we're working on more. Because Go is a language we already know, and has the great advantage of being able to create cross-compiled binaries, it seemed like the perfect match!
 
 ## Design Philosophy
-> "Two Jobs is for Two People" - the Wisest Short-Order Cook Scott has ever known
+> "Two Jobs is for Two People" – the Wisest Short-Order Cook Scott has ever known
 
 Without a design philosophy, everything was fair game for the Ruby CLI and it turned in to a tough codebase. In the rewrite we set out to have boundaries to inform our features and draw out a constructive compromise that accounted for code health.
 * Each command does one thing, keep the Cloud Controller API as "naked" as possible. 
@@ -35,7 +35,7 @@ In order to support scripting, we want to ensure that the CLI has a regular, pre
 Currently, there is one interactive command: `login`.  `login` prompts the user for any missing information, and attempts to automatically fill in values from the config file and Cloud Controller. This is helpful for humans, but may cause unexpected behavior for scripts.  Instead of `login`, script the sequence `api`, `auth`, `target`, to skip the magic.
 
 ## What's missing
-You may be quick to notice that unlike the Ruby CLI there is no support for plugins. Because we are moving away from requiring you to write Ruby - or any particular programing language - that also means moving away from the existing plugin system.  We are considering git-style plugins, and would like input from the community as to the specifics, and whether it is needed given that you can now easily script the CLI. 
+You may be quick to notice that unlike the Ruby CLI there is no support for plugins. Because we are moving away from requiring you to write Ruby – or any particular programing language – that also means moving away from the existing plugin system.  We are considering git-style plugins, and would like input from the community as to the specifics, and whether it is needed given that you can now easily script the CLI. 
 
 The Ruby CLI also had fairly extensive support for a YAML manifest file that accomplishes several things:
 * Cross space/org deployments
