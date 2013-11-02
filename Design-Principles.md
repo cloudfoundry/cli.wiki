@@ -24,7 +24,7 @@ Once we were committed to being a "dumb" client of the Cloud Controller, we disc
 We struggled a lot with the high level of interactivity that `cf login` offers and the assumptions that `cf push` makes. It's a big deviation from the non-interactive, non-assuming style the other commands employ. In the end, we want users to be happy, we want to let them get on with their work, and we want to surprise them as little as the system allows. 
 
 ## Written to be Scripted
-We realize we won't nail everyone's workflow, nor can we. We also want this to be a handy tool when you're writing your own Chef/Puppet/other deploy scripts. With the plugin system, you had to write Ruby, and we want you to be able to integrate Cloud Foundry with whatever your existing deployment technology happens to be (Chef, Puppet, Perl, Bash), especially since Cloud Foundry itself lets you deploy apps in any language.
+We realize we won't nail everyone's workflow, nor can we. We also want this to be a handy tool when you're writing your own deploy scripts. With the plugin system, you had to write Ruby, and we want you to be able to integrate Cloud Foundry with whatever your existing deployment technology happens to be, especially since Cloud Foundry itself lets you deploy apps in any language.
 
 In order to support scripting, we want to ensure that the CLI has a regular, predictable interface.  We've adopted the following patterns to facilitate this:
 
