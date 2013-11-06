@@ -1,4 +1,4 @@
-# Announcing Cloud Foundry cf v6  beta
+# Announcing Cloud Foundry cf v6
 You can find our new [Cloud Foundry CLI, written in Go on github](https://github.com/cloudfoundry/cli).
 
 ## A complete rewrite, and yes, we changed things
