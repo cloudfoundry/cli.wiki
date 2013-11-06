@@ -1,5 +1,5 @@
 * [Download cf v6]()
-* [Install cf v6]()
+* [Install cf v6](https://github.com/cloudfoundry/cli/blob/master/INSTALL.md)
 
 ### Beta notice
 cf v6 is currently in beta. During the beta period, the executable will be named `gcf` instead of `cf`. If you would prefer to completely switch to `gcf` now, you can use an alias to `cf`. 
