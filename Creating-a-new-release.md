@@ -5,6 +5,6 @@
 1. Update the CLAW. Inside the code for claw.rb, add the new version to the list of available versions.  Then, push the new version to github and run.pivotal.io
 1. Create the release notes.  There's a script to help you, named 'generate-release-notes', which takes the previous version as an argument.  EXAMPLE: `bin/generate-release-notes v6.2.0`
 1. Manually clean up the release notes, and put them in the Github release notes page.
-1. Also, update CHANGELOG.md with the release notes.
+1. Also, update CHANGELOG.md with the release notes. Use, e.g., `bin/generate-changelog v6.2.0 v6.3.0`.
 1. Update the brew formula.  Check out the pivotal homebrew repo at https://github.com/pivotal/homebrew-tap, and modify the link to the CLI in the CLI formula, bump the version number, and update the SHA1 with the SHA1 of the latest tarball.
 1. Crack a beer.
