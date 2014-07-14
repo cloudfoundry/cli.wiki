@@ -1,6 +1,6 @@
 1. Confirm that you have working code. 
 1. Tag our code by running the bin/bump-version script. EXAMPLE: `bin/bump-version minor`
-1. Push the commit and tags (e.g.: `cf push --tags`)
+1. Push the commit and tags (e.g.: `git push --tags`)
 1. Wait for the build to go green.  If it does, then the "build and release" job should notice the tag and create the appropriate assets in the releases directory on AWS.
 1. Update the CLAW. Inside the code for claw.rb, add the new version to the list of available versions.  Then, push the new CLAW.
 1. Create the release notes.  There's a script to help you, named 'generate-release-notes', which takes the previous version as an argument.  EXAMPLE: `bin/generate-release-notes 6.2.0`
