@@ -1,6 +1,6 @@
 1. Confirm that you have working code. 
+1. Update CHANGELOG.md with the release notes. Use, e.g., `bin/generate-changelog v6.2.0 v6.3.0`.
 1. Tag our code by running the bin/bump-version script. EXAMPLE: `bin/bump-version minor`
-1. Also, update CHANGELOG.md with the release notes. Use, e.g., `bin/generate-changelog v6.2.0 v6.3.0`.
 1. Push the bump commit 
 1. Push latest tags with `git push --tags`
 1. Wait for the build to go green.  If it does, then the "build and release" job should notice the tag and create the appropriate assets in the releases directory on S3.
