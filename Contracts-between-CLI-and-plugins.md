@@ -3,7 +3,7 @@
 * Run(cliConnection CliConnection, args []string)
 * GetMetadata() PluginMetadata
 
-###Plugin can interact with CLI with the following interfaces
+###Plugin interacts with CLI with the following interfaces
 * CliConnection interface
     * CliCommandWithoutTerminalOutput(args ...string) ([]string, error)
     * CliCommand(args ...string) ([]string, error)
