@@ -7,8 +7,12 @@ Plugin interfaces with CLI through the following functions:
     * CliCommandWithoutTerminalOutput(args ...string) ([]string, error)
     * CliCommand(args ...string) ([]string, error)
 
-* PluginMetadata interface
+* PluginMetadata struct{} interface
     * Name         string
     * Alias        string
     * HelpText     string
     * UsageDetails Usage
+
+* Usage struct{} interface
+    * Usage   string
+    * Options map[string]string
