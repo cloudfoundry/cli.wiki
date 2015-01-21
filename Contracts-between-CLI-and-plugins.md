@@ -8,6 +8,16 @@ Plugin interfaces with CLI through the following functions:
     * CliCommand(args ...string) ([]string, error)
 
 * PluginMetadata struct{} interface
+    * Name     string
+    * Version  VersionType
+    * Commands []Command
+
+* Version struct{} interface
+    * Major int
+    * Minor int
+    * Build int
+
+* Command struct{} interface
     * Name         string
     * Alias        string
     * HelpText     string
