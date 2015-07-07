@@ -10,4 +10,5 @@
 1. Manually clean up the release notes, and put them in the Github release notes page. Confirm the links to the CLAW work correctly.
 1. Update the brew formula.  Check out the pivotal homebrew repo at https://github.com/pivotal/homebrew-tap, and modify the link to the CLI in the CLI formula, bump the version number, and update the SHA1 with the SHA1 of the latest tarball. Then submit this change as a pull request.
 1. Update the [plugin-example](https://github.com/cloudfoundry/cli/tree/master/plugin_examples) README.md and CHANGELOG.md with the latest plugin changes
+1. Push a commit to erase the `tag` commit from the bump, to avoid pipeline accidentally re-publishing the release binary and change the sha1
 1. Crack a beer.
