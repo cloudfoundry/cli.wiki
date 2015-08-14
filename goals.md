@@ -25,22 +25,31 @@
 ----
 # Long Term
 
+  * Support declarative (manifest based) deployments
+  * Support imperative (command based) deployments
+  * Treat and document both imperative and declarative as valuable
+  * Support third-party development in PRs and Plugins
+  * Improve transparency of the project to the public, 3rd party developers and users
+  * Support the distributed committer model
+
 ## Commands: Easy to reason about, Easy to Implement
   * Commands do not require a lot of touch points to implement
   * You can easily read an existing command to implement a new one
   * Clear documentation on implementing and testing a command
   * Rentrent, Reusable and Concurrent
-  * Support the `golden onramp`
   * Support scripting deployments
 
 ## Manifest
-  * Design to use YAML Idioms
+Getting the manifest to support declarative deployments 
+  * Designed to use YAML Idioms
   * Deprecate default keys in favor of YAML idioms such as `Merge` and `Alias`
   * Well documented for new users and power users
-  * Simple templates to support scripts
+  * Simple templates to support an imperative/declarative mix
   * Capable of declaratively replacing most commands
   * Lint to help discover errors in the declaration
-  * Maintain support for user defined keys (extensible)
+  * Maintain support for user defined keys
+    * Extensible for app developers
+    * Extensible for plugin developers
 
 ## CI
   * Transparent status (public radiator)
