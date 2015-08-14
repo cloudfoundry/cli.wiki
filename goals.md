@@ -1,4 +1,4 @@
-# Long Term Goals
+# Long Term
 
 ## Commands: Easy to reason about, Easy to Implement
   * Commands do not require a lot of touch points to implement
