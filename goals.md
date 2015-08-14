@@ -1,3 +1,28 @@
+# Active
+
+# Support Diego
+   * Continue to support DEA backed apps
+   * Warn when commands are not applicable to target app
+   * Provide a plugin to support users transitioning from DEA to Diego
+   * Support Docker push
+   * Support Window (Garden Windows) push
+   * Radiate changes to the community
+
+# Improve CI
+  * Move to concourse
+  * Publicize concourse dashboard
+  * Radiate code metrics
+  * Integrate Pull requests into CI
+
+# Improve Onboarding
+  * Simple processes for onboarding new Core Committers
+  * Improve tooling to reduce uptake friction (simpler, more obvious tooling)
+
+# Explore distributed committer model
+  * Allow participants from multiple time zones
+  * Find great ways to communicate with, and include, developers spread across the globe.
+
+----
 # Long Term
 
 ## Commands: Easy to reason about, Easy to Implement
