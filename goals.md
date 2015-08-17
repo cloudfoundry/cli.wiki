@@ -13,6 +13,7 @@
   * Publicize concourse dashboard
   * Radiate code metrics
   * Integrate Pull requests into CI
+  * [New CI plan](CI plan)
 
 ## Improve Onboarding
   * Simple processes for onboarding new Core Committers
