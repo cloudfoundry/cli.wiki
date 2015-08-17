@@ -28,7 +28,7 @@ Currently our CI has some issues:
 ### Actor: github.com/cloudfoundry/cli-concourse-ci
 
 #### Responsibilities:
-  * Encapsulates deployments 
+  * Encapsulates deployment configurations:
     * AWS formation
     * Bosh-init to deploy director
     * Concourse bosh manifest
@@ -46,6 +46,8 @@ Currently our CI has some issues:
 
 #### Responsibilities:
   * Encapsulates private data
+  * Encapsulates instance specific data
+    * Bosh-init deployment metadata.
 
 
 
