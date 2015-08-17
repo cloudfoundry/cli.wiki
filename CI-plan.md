@@ -31,12 +31,14 @@ Currently our CI has some issues:
   * Encapsulates deployments 
     * AWS formation
     * Bosh-init to deploy director
-    * Concours bosh manifest
+    * Concourse bosh manifest
   * Encapsulates GATS and CATS tests
   * Enables consumer to select secrets.
+  * Encapsulates Concourse configuration
 
 #### Collaborators:
   * Secrets
+  * github.com/cloudfoundry/cli/ci
 
 ---
 
