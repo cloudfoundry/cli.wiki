@@ -23,6 +23,8 @@
   * Allow participants from multiple time zones
   * Find great ways to communicate with, and include, developers spread across the globe.
 
+[Discussion here](Distributed Committer Model)
+
 ----
 # Long Term
 
