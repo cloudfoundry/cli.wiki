@@ -13,5 +13,5 @@
   * Replace the unsigned installer on S3 with the new, signed installer
 1. Update the [CLAW](https://github.com/cloudfoundry/CLAW). Inside the code for claw.rb, add the new version to the list of available versions.  Then, push the new version to github and run.pivotal.io
 1. Create the release notes. Run 'bin/generate-release-notes' to create the links to the installers for the GitHub release notes. Append under "CHANGELOG" the release notes from the PM. Confirm the links to the CLAW work correctly.
-1. Update the brew formula.  Check out the pivotal homebrew repo at https://github.com/pivotal/homebrew-tap, and modify the link to the CLI in the CLI formula, bump the version number, and update the SHA1 with the SHA1 of the latest tarball. Then submit this change as a pull request.
+1. Update the brew formula.  Check out the cloudfoundry homebrew tap at https://github.com/cloudfoundry/homebrew-tap, and modify the link to the CLI in the cf-cli formula, bump the version number, and update the SHA1 with the SHA1 of the latest tarball.
 1. Update the [plugin-example](https://github.com/cloudfoundry/cli/tree/master/plugin_examples) README.md and CHANGELOG.md with the latest plugin changes
