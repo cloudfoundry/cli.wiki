@@ -72,9 +72,10 @@ This can be seen in any test which uses `testcmd.RunCliCommand()`. These tests a
 
 Many tests currently use dot imports of the packages under test. This makes it hard to find the definition of structs within the package under test (in vim-go at least), and also makes it hard to see which structs come from the package under test. It's a `golint` error to use dot imports in production code, as well, so I consider it bad practice to do so in tests. Yes, `ginkgo generate` gives you the dot import by default, but it should be removed.
 
-The only dot imports that should exist should be for ginkgo and gomega:
+The only dot imports that should exist should be for ginkgo and gomega, and other test harness packages, like :
 
 ```
+. "github.com/cloudfoundry/cli/testhelpers/matchers"
 . "github.com/onsi/ginkgo"
 . "github.com/onsi/gomega"
 ```
