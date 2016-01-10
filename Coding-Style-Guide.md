@@ -80,6 +80,20 @@ The only dot imports that should exist should be for ginkgo and gomega, and othe
 . "github.com/onsi/gomega"
 ```
 
+## Notes
+
+#### Untested code
+
+There is a lot of untested, or poorly tested code in the codebase. An example of this is the Create/Update/DeleteResource methods on `net.Gateway`. The unit tests for these methods don't nearly cover what the methods actually do, and it is only by chance that there is an acceptance test that covers the polling portion of those methods.
+
+You should be very, very careful about doing any sort of refactoring, even when there are unit tests in place, as the unit tests may not be up to snuff. To check whether you can rely on the unit tests for something, you should try commenting out or breaking the code you'd like to refactor, then run the tests. If nothing fails, walk away.
+
+#### CLI Acceptance Tests
+
+CLI Acceptance Tests ("GATS") is the high-level acceptance test suite for the CLI. It is sorely lacking in test coverage. You should always be thinking of adding tests to it. A good example of adding a test to this suite is when you want to perform a major refactoring of code which will require deleting all or many of the existing unit tests. The only way to ensure the CLI still works the way it used to after your refactoring is if there is a higher level test that covers the way it works.
+
+An exaple of writing an acceptance test to cover a major refactoring can be found [here](https://github.com/cloudfoundry/cli-acceptance-tests/commit/e42c027b5201317b17bde9d667d2176aed01cf2b). These tests made [this](https://github.com/cloudfoundry/cli/commit/085c8f4006672141a464bbe4bd0069b6296db0d9#diff-56) refactoring possible.
+
 #### Test pollution
 
 Many tests rely on test pollution to run properly. A lot of this was removed to allow the tests to be run in parallel, but some of it still remains. An example of this is command tests that rely on the global `command_registry.Commands` variable. It's desirable to remove any test pollution when you come across it, if possible, and not to add any test pollution.
