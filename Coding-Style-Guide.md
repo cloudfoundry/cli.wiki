@@ -30,7 +30,7 @@ There are many `golint` errors in the codebase. Here's a list of things to not d
 The top-level `Describe` should have a description of the struct under test. Each `Describe` within it should be for a method under test:
 
 ```
-Describe("ExportedStruct", func() {
+var _ = Describe("ExportedStruct", func() {
 	Describe("ExportedMethod", func() {
 		It("does things", func() {
 		})
@@ -60,7 +60,7 @@ No additions or modifications should be made to anything within the testnet pack
 
 It is a goal to get rid of `testnet` eventually, and the only way for this to happen is to stop adding new tests that use it and to remove old tests that use it.
 
-See [d2add9](https://github.com/cloudfoundry/cli/commit/d2add9efc327f86823fdfbf27556b57e4b30c387) for an example of switching a `testnet.Server` test to use `ghttp.Server`, and the `ghttp.Server` [documentation](https://onsi.github.io/gomega/#ghttp-testing-http-clients).
+See [d2add9](https://github.com/cloudfoundry/cli/commit/d2add9efc327f86823fdfbf27556b57e4b30c387) for an example of switching a `testnet.Server` test to use `ghttp.Server`. Read the `ghttp.Server` [documentation](https://onsi.github.io/gomega/#ghttp-testing-http-clients) for more information.
 
 #### Unit Tests for Commands
 
@@ -82,7 +82,7 @@ The only dot imports that should exist should be for ginkgo and gomega, and othe
 
 ## Notes
 
-#### Untested code
+#### Refactoring
 
 There is a lot of untested, or poorly tested code in the codebase. An example of this is the Create/Update/DeleteResource methods on `net.Gateway`. The unit tests for these methods don't nearly cover what the methods actually do, and it is only by chance that there is an acceptance test that covers the polling portion of those methods.
 
@@ -92,7 +92,7 @@ You should be very, very careful about doing any sort of refactoring, even when 
 
 CLI Acceptance Tests ("GATS") is the high-level acceptance test suite for the CLI. It is sorely lacking in test coverage. You should always be thinking of adding tests to it. A good example of adding a test to this suite is when you want to perform a major refactoring of code which will require deleting all or many of the existing unit tests. The only way to ensure the CLI still works the way it used to after your refactoring is if there is a higher level test that covers the way it works.
 
-An exaple of writing an acceptance test to cover a major refactoring can be found [here](https://github.com/cloudfoundry/cli-acceptance-tests/commit/e42c027b5201317b17bde9d667d2176aed01cf2b). These tests made [this](https://github.com/cloudfoundry/cli/commit/085c8f4006672141a464bbe4bd0069b6296db0d9#diff-56) refactoring possible.
+An example of writing an acceptance test to cover a major refactoring can be found [here](https://github.com/cloudfoundry/cli-acceptance-tests/commit/e42c027b5201317b17bde9d667d2176aed01cf2b). These tests made [this](https://github.com/cloudfoundry/cli/commit/085c8f4006672141a464bbe4bd0069b6296db0d9#diff-56) refactoring possible.
 
 #### Test pollution
 
