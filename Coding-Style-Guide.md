@@ -54,9 +54,13 @@ Nesting of contexts is not only acceptable, but encouraged.
 
 #### API tests
 
-The CLI project was begun prior to [ginkgo](https://github.com/onsi/ginkgo) having many of the things it has today, like `ghttp.Server`. This means there are many API  tests that use a hand-rolled test HTTP server, `testnet.NewServer()`.
+The CLI project was begun prior to [ginkgo](https://github.com/onsi/ginkgo) having many of the things it has today, like `ghttp.Server`. This means there are many API  tests that use a hand-rolled test HTTP server, `testnet.Server`.
 
-No additions or modifications should be made to anything within the testnet package; instead any test which uses `testnet` that needs to be modified (or added) should use `ghttp.NewServer()`. It is a goal to get rid of `testnet` eventually, and the only way for this to happen is to stop adding new tests that use it and to remove old tests that use it.
+No additions or modifications should be made to anything within the testnet package; instead any test which uses `testnet` that needs to be modified (or added) should use `ghttp.Server`.
+
+It is a goal to get rid of `testnet` eventually, and the only way for this to happen is to stop adding new tests that use it and to remove old tests that use it.
+
+See [d2add9](https://github.com/cloudfoundry/cli/commit/d2add9efc327f86823fdfbf27556b57e4b30c387) for an example of switching a `testnet.Server` test to use `ghttp.Server`, and the `ghttp.Server` [documentation](https://onsi.github.io/gomega/#ghttp-testing-http-clients).
 
 #### Unit Tests for Commands
 
