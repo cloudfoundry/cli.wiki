@@ -98,4 +98,4 @@ An example of writing an acceptance test to cover a major refactoring can be fou
 
 Many tests rely on test pollution to run properly. A lot of this was removed to allow the tests to be run in parallel, but some of it still remains. An example of this is command tests that rely on the global `command_registry.Commands` variable. It's desirable to remove any test pollution when you come across it, if possible, and not to add any test pollution.
 
-If you have multiple tests that generate a file in a top-level `BeforeEach`, for example, the filename should be made unique. See an example of using unique filenames in [bb9800f](https://github.com/cloudfoundry/cli/commit/bb9800ff7ceed136c1d7e95cb66a8448095718ca).
+If you have multiple tests that generate a file in a top-level `BeforeEach`, for example, the filename should be made unique. See an example of using unique filenames in [bb9800f](https://github.com/cloudfoundry/cli/commit/bb9800ff7ceed136c1d7e95cb66a8448095718ca#diff-1).
