@@ -80,6 +80,14 @@ Context("when there is an error finding the user", func() {
 
 Nesting of contexts is not only acceptable, but encouraged.
 
+#### Replace `Ω` with `Expect`
+
+Using `Ω` from Gomega as syntactic sugar for `Expect` is the old way of writing tests. Whenever you encounter a `Ω` in test, replace it with `Expect`.
+
+### Use `NotTo` instead of `ToNot`
+
+Team preference.
+
 #### API tests
 
 The CLI project was begun prior to [ginkgo](https://github.com/onsi/ginkgo) having many of the things it has today, like `ghttp.Server`. This means there are many API  tests that use a hand-rolled test HTTP server, `testnet.Server`.
