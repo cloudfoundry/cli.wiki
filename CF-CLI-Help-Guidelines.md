@@ -36,13 +36,15 @@ OPTIONS:
 
 Note:
 
-1. The help page for all commands start with a NAME section, the command name, space, ascii hyphen, space, followed by a short description of the command. The description starts with a capital letter if common for the locale, and does not end with a period unless it consists of multiple sentences separated by periods.
+1. The help page for all commands start with a NAME section, the command name, space, ascii hyphen, space, followed by a short description of the command.
+  1. The description starts with a capital letter if common for the locale.
+  1. The description does not end with a period unless it consists of multiple sentences separated by periods.
 
 1. NAME and SYNTAX sections are mandatory for each command; all other sections are optional.
 
 1. Sections are displayed in the order above.
 
-1. Section titles are localized and are always followed by an ascii colon and a newline: no multibyte colons, nor spaces around the colon, regardless of the locale
+1. Section titles are localized and are always followed by an ascii colon and a newline: no multibyte colons, nor spaces around the colon, regardless of the locale.
 
 1. Text in all sections start with 3 spaces for indentation. No tabs.
 
