@@ -49,3 +49,8 @@ Note:
 1. Text in all sections start with 3 spaces for indentation. No tabs.
 
 1. References to other cf commands in text (e.g. in usage or option descriptions, tips) are enclosed in single quotes and do not include the syntax of the other command. I.e. `
+
+1. Option descriptions are preferably short.
+  1. Options with aliases are separated by commas, long option first.
+  1. The option description starts with a capital letter if common for the locale.
+  1. The option description does not end with a period unless it consists of multiple sentences separated by periods.
