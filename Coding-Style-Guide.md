@@ -84,7 +84,7 @@ Nesting of contexts is not only acceptable, but encouraged.
 
 Using `Ω` from Gomega as syntactic sugar for `Expect` is the old way of writing tests. Whenever you encounter a `Ω` in test, replace it with `Expect`.
 
-### Use `NotTo` instead of `ToNot`
+#### Use `NotTo` instead of `ToNot`
 
 Team preference.
 
