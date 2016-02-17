@@ -14,7 +14,7 @@ USAGE:
    cf cmd ARG1 ARG2 [--option1]
 
 WARNING:
-   Providing your password as a command line option is highly discouraged
+   Providing your password as a command line option is highly discouraged. See also `cf auth`.
    Your password may be visible to others and may be recorded in your shell history
 
 EXAMPLE:
@@ -31,7 +31,7 @@ ALIAS:
 
 OPTIONS:
    -o                      Option's description
-   --long-option, -l       Please don't
+   --long-option, -l       Application health check type (e.g. 'port' or 'none')
 ```
 
 Note:
@@ -54,3 +54,6 @@ Note:
   1. Options with aliases are separated by commas, long option first.
   1. The option description starts with a capital letter if common for the locale.
   1. The option description does not end with a period unless it consists of multiple sentences separated by periods.
+
+1. Option values referred to in descriptions are enclosed in single quotes.
+
