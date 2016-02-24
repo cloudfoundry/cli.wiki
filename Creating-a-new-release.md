@@ -4,11 +4,11 @@
 1. Run `bin/commit-version-bump` to add the CHANGELOG to the tagged version bump.
 1. Push latest tags with `git push --tags`
 1. Push the bump commit 
-1. Wait for the build to go green.  If it does, then the "build and release" job should notice the tag and create the appropriate assets in the releases directory on S3.
+1. Wait for Concourse to run the `publish-final-release` job.
 1. Sign the OSX installer manually:
   * Download the newly-published, unsigned installer from S3 (LastPass: aws ci, S3 bucket: go-cli/$RELEASE_TAG)
   * Get [xar 1.6.1](http://mackyle.github.io/xar/)
-  * Follow [these](https://mackyle.github.io/xar/howtosign.html) steps:
+  * Follow [these](https://mackyle.github.io/xar/howtosign.html) steps, using the keys from the cli-ci repo.
 
           $ : | openssl dgst -sign developer-id-installer-private-key.pem -binary | wc -c > siglen.txt
           $ xar --sign -f cf-cli-installer_6.15.0_osx.pkg \
