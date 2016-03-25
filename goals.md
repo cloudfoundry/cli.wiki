@@ -9,7 +9,6 @@
    * Radiate changes to the community
 
 ## Improve CI
-  * Move to concourse
   * Publicize concourse dashboard
   * Radiate code metrics
   * Integrate Pull requests into CI
