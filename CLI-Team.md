@@ -3,14 +3,9 @@
 * [Code of conduct](https://www.cloudfoundry.org/foundation/culture/)
 
 ## Links!
-* [We are a distributed team](Distributed Team)
-* [Got questions, or answers](FAQ), about the CLI team?
-* [CLI Repositories](CLI Repositories)
+* [Repositories](Repositories)
 * Apps we host [on PWS](PWS Repositories)
 * [AWS accounts of import](aws)
-
-## Team members
-TODO: Describe this role
 
 ## Onboarding
 When a new member joins the team.
