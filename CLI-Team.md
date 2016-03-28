@@ -4,15 +4,3 @@
 
 ## Links!
 * [Repositories](Repositories)
-* Apps we host [on PWS](PWS Repositories)
-* [AWS accounts of import](aws)
-
-## Onboarding
-When a new member joins the team.
-* Create an [Onboarding Issue](Onboarding-Template)
-* File an [Onboarding ask ticket](Onboarding-Ask-Ticket)
-
-## Offboarding
-When a member leaves the team.
-* Create an [Offboarding Issue](Offboarding-Template)
-* File an [Offboarding ask ticket](Offboarding-Ask-Ticket)
