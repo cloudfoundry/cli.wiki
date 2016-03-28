@@ -9,7 +9,7 @@
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
 * [cli-plugin-repo](https://github.com/cloudfoundry-incubator/cli-plugin-repo/) - Site for hosting plugins
-* [sprout-cli](https://github.com/cloudfoundry-incubator/sproutwrap-cli)
+* [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 * [cf-cli-improvements](https://github.com/cloudfoundry-incubator/CF-CLI-Improvements)
 
 ## Cloudfoundry-Attic
