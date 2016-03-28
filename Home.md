@@ -9,9 +9,3 @@ In the spirit of the [Foundation's Guiding Principles](https://www.cloudfoundry.
 
 * [Long term goals](goals#long-term)
 * [Active goals](goals#active)
-
-## Important processes
-
-* CI process
-* Releasing
-* Promoting Acceptance tests
