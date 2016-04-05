@@ -7,7 +7,6 @@
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
 * [homebrew-tap](https://github.com/cloudfoundry/homebrew-tap)
 * [go-ccapi](https://github.com/cloudfoundry/go-ccapi)
-* [tools-cf-plugin](https://github.com/cloudfoundry/tools-cf-plugin)
 
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
@@ -18,6 +17,7 @@
 * [jibber_jabber](https://github.com/cloudfoundry/jibber_jabber)
 * [diego-cli-plugin](https://github.com/cloudfoundry-incubator/diego-cli-plugin)
 * [cf-cli-improvements](https://github.com/cloudfoundry-incubator/CF-CLI-Improvements)
+* [tools-cf-plugin](https://github.com/cloudfoundry/tools-cf-plugin)
 
 # Of interest
 * [cloudfoundry/cf-acceptance-tests](https://github.com/cloudfoundry/cf-acceptance-tests) - Smoke tests for cloud foundry, they need to pass with new versions of the CLI
