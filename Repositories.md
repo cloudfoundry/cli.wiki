@@ -10,11 +10,11 @@
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
 * [cli-plugin-repo](https://github.com/cloudfoundry-incubator/cli-plugin-repo/) - Site for hosting plugins
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
-* [cf-cli-improvements](https://github.com/cloudfoundry-incubator/CF-CLI-Improvements)
 
 ## Cloudfoundry-Attic
 * [jibber_jabber](https://github.com/cloudfoundry/jibber_jabber)
 * [diego-cli-plugin](https://github.com/cloudfoundry-incubator/diego-cli-plugin)
+* [cf-cli-improvements](https://github.com/cloudfoundry-incubator/CF-CLI-Improvements)
 
 # Of interest
 * [cloudfoundry/cf-acceptance-tests](https://github.com/cloudfoundry/cf-acceptance-tests) - Smoke tests for cloud foundry, they need to pass with new versions of the CLI
