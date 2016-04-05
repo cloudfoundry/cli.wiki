@@ -2,7 +2,7 @@
 
 ## Cloudfoundry
 * [cli](https://github.com/cloudfoundry/cli) - Our core product
-* [cli-acceptance-tests](https://github.com/cloudfoundry/GATS) - Extensive feature testing in the full-stack environment
+* [cli-acceptance-tests](https://github.com/cloudfoundry/cli-acceptance-tests) - Extensive feature testing in the full-stack environment
 * [CLAW](https://github.com/cloudfoundry/CLAW) - An app for deploying releases?
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
 * [homebrew-tap](https://github.com/cloudfoundry/homebrew-tap)
@@ -14,10 +14,10 @@
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 
 ## Cloudfoundry-Attic
-* [jibber_jabber](https://github.com/cloudfoundry/jibber_jabber)
-* [diego-cli-plugin](https://github.com/cloudfoundry-incubator/diego-cli-plugin)
-* [cf-cli-improvements](https://github.com/cloudfoundry-incubator/CF-CLI-Improvements)
-* [tools-cf-plugin](https://github.com/cloudfoundry/tools-cf-plugin)
+* [jibber_jabber](https://github.com/cloudfoundry-attic/jibber_jabber)
+* [diego-cli-plugin](https://github.com/cloudfoundry-attic/diego-cli-plugin)
+* [cf-cli-improvements](https://github.com/cloudfoundry-attic/CF-CLI-Improvements)
+* [tools-cf-plugin](https://github.com/cloudfoundry-attic/tools-cf-plugin)
 
 # Of interest
 * [cloudfoundry/cf-acceptance-tests](https://github.com/cloudfoundry/cf-acceptance-tests) - Smoke tests for cloud foundry, they need to pass with new versions of the CLI
