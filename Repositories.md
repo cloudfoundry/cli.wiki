@@ -13,7 +13,7 @@
 * [cli-plugin-repo](https://github.com/cloudfoundry-incubator/cli-plugin-repo/) - Site for hosting plugins
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 
-## Cloudfoundry-Attic
+## Cloudfoundry-Attic (retired, unsupported code)
 * [jibber_jabber](https://github.com/cloudfoundry-attic/jibber_jabber)
 * [diego-cli-plugin](https://github.com/cloudfoundry-attic/diego-cli-plugin)
 * [cf-cli-improvements](https://github.com/cloudfoundry-attic/CF-CLI-Improvements)
@@ -22,3 +22,9 @@
 # Of interest
 * [cloudfoundry/cf-acceptance-tests](https://github.com/cloudfoundry/cf-acceptance-tests) - Smoke tests for cloud foundry, they need to pass with new versions of the CLI
 * [cloudfoundry/docs-cf-cli](https://github.com/cloudfoundry/docs-cf-cli) - The Documentation team's repo for their concourse pipeline that generates our CLI command ref guide.
+
+# Adding a new repo
+
+* Email ask to setup the Pivotal Tracker github integration (used to create tracker comments when commits contain story number)
+* Update the [cfgitbot-config](https://github.com/pivotal-cf/cfgitbot-config) to include the new repo (used to mirror Github/Tracker issues/PRs/comments)
+* Verify dreddbot has been added as a webhook/collaborator (used to enforce CLAs on PRs)
