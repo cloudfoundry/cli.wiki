@@ -5,6 +5,8 @@
 * [cli-acceptance-tests](https://github.com/cloudfoundry/GATS) - Extensive feature testing in the full-stack environment
 * [CLAW](https://github.com/cloudfoundry/CLAW) - An app for deploying releases?
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
+* [homebrew-tap](https://github.com/cloudfoundry/homebrew-tap)
+* [go-ccapi](https://github.com/cloudfoundry/go-ccapi)
 
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
