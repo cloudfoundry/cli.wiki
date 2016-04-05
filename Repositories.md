@@ -7,6 +7,7 @@
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
 * [homebrew-tap](https://github.com/cloudfoundry/homebrew-tap)
 * [go-ccapi](https://github.com/cloudfoundry/go-ccapi)
+* [tools-cf-plugin](https://github.com/cloudfoundry/tools-cf-plugin)
 
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
