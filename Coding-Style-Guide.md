@@ -88,6 +88,24 @@ Using `Ω` from Gomega as syntactic sugar for `Expect` is the old way of writing
 
 Team preference.
 
+#### Use Counterfeiter fakes
+We use the [Counterfeiter](https://github.com/maxbrunsfeld/counterfeiter) to generate interface fakes. When we add new interfaces, we should add the following comment **two lines above** the interface:
+
+```
+//go:generate counterfeiter . Foo
+
+type Foo interface {
+....
+}
+```
+
+When creating these fakes in tests, we prefer to generate the right hand assignment using the `new` keyword as opposed to the `StructName{}` style.
+
+```
+var fake FakeFoo
+fake = new(FakeFoo)
+```
+
 #### API tests
 
 The CLI project was begun prior to [ginkgo](https://github.com/onsi/ginkgo) having many of the things it has today, like `ghttp.Server`. This means there are many API  tests that use a hand-rolled test HTTP server, `testnet.Server`.
