@@ -122,18 +122,9 @@ Many of the unit tests for the commands go above and beyond unit testing, as the
 
 This can be seen in any test which uses `testcmd.RunCliCommand()`. These tests assert only high-level things about the command's operation, which makes writing meaningful unit tests impossible. For example, it's not possible to write a unit test that says, given a specific targeted CC API verion, the test should (or should not) return a specific Requirement. The test harness will simply return true or false when running `Requirements()` on the command, which isn't even how the production code works (it presently `panic`s). See [bd7f241](https://github.com/cloudfoundry/cli/commit/bd7f24132ddd5dea9b3d8c2a305f2eea36f7ce42) for an example of how to rewrite tests that use `testcmd.RunCliComand()` to be proper unit tests.
 
-#### Dot imports in tests
+#### Constants in tests
 
-Many tests currently use dot imports of the packages under test. This makes it hard to find the definition of structs within the package under test (in vim-go at least), and also makes it hard to see which structs come from the package under test. It's a `golint` error to use dot imports in production code, as well, so I consider it bad practice to do so in tests. Yes, `ginkgo generate` gives you the dot import by default, but it should be removed.
-
-The only dot imports that should exist should be for ginkgo and gomega, and other test harness packages, like :
-
-```
-. "github.com/cloudfoundry/cli/testhelpers/matchers"
-. "github.com/onsi/ginkgo"
-. "github.com/onsi/gomega"
-```
-
+Tests should not assert against a constant. Constants in production code are implementation details. In TDD fashion you would write the test with a value before the constant is created. This enforces that you understand all the behavior that is changing when you update the code. Look at [670e393](https://github.com/cloudfoundry/cli/commit/670e393c7c9bc45b18895a7058da0fc69fff7556) as an example.
 ## Notes
 
 #### Refactoring
