@@ -12,6 +12,7 @@
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
 * [cli-plugin-repo](https://github.com/cloudfoundry-incubator/cli-plugin-repo/) - Site for hosting plugins
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
+* [cli-workstation](https://github.com/cloudfoundry-incubator/cli-workstation)
 
 ## Cloudfoundry-Attic (retired, unsupported code)
 * [jibber_jabber](https://github.com/cloudfoundry-attic/jibber_jabber)
