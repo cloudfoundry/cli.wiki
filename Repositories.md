@@ -11,7 +11,6 @@
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
 * [cli-plugin-repo](https://github.com/cloudfoundry-incubator/cli-plugin-repo/) - Site for hosting plugins
-* [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 * [cli-workstation](https://github.com/cloudfoundry-incubator/cli-workstation)
 
 ## Cloudfoundry-Attic (retired, unsupported code)
@@ -19,6 +18,7 @@
 * [diego-cli-plugin](https://github.com/cloudfoundry-attic/diego-cli-plugin)
 * [cf-cli-improvements](https://github.com/cloudfoundry-attic/CF-CLI-Improvements)
 * [tools-cf-plugin](https://github.com/cloudfoundry-attic/tools-cf-plugin)
+* [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 
 # Of interest
 * [cloudfoundry/cf-acceptance-tests](https://github.com/cloudfoundry/cf-acceptance-tests) - Smoke tests for cloud foundry, they need to pass with new versions of the CLI
