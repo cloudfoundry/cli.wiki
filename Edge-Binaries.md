@@ -5,4 +5,4 @@ We currently only provide tar'd binaries of our edge builds:
 
 | | Mac OS X 64 bit | Windows 64 bit | Linux 64 bit |
 | :---------------: | :---------------: |:---------------:| :------------:|
-| Binaries | [tgz](https://cli.run.pivotal.io/edge?release=macosx64-binary&source=github) | [zip](https://cli.run.pivotal.io/edge?release=windows64-exe&source=github) | [tgz](https://cli.run.pivotal.io/edge?release=linux64-binary&source=github) |
+| Binaries | [tgz](https://cli.run.pivotal.io/edge?arch=macosx64&source=github) | [zip](https://cli.run.pivotal.io/edge?arch=windows64&source=github) | [tgz](https://cli.run.pivotal.io/edge?arch=linux64&source=github) |
