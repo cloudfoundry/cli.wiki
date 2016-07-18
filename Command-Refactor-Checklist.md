@@ -1,7 +1,7 @@
 Follow this checklist for every command we refactor:
 
 ## Before working on the command:
-[] Confirm with the PM that the command does what you expect it
+[ ] Confirm with the PM that the command does what you expect it
 [] Add integration tests into GATs
 
 ## While working on the command:
