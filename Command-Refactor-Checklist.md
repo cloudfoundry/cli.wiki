@@ -7,6 +7,7 @@ Follow this checklist for every command we refactor:
 ### While working on the command:
 - [ ] Wrap any flavor text in a Flavor text printer
 - [ ] Is this the best set of API requests to make? Take time to talk to CAPI team as necessary.
+- [ ] CC Client requests always return back errors and warnings array
 
 ### After working on the command:
 - [ ] Confirm idempotence of command - Always exit 0 if action has already occurred/Warn as necessary
