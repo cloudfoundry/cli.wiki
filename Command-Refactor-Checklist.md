@@ -1,14 +1,14 @@
 Follow this checklist for every command we refactor:
 
-## Before working on the command:
+### Before working on the command:
 - [ ] Confirm with the PM that the command does what you expect it
 - [ ] Add integration tests into GATs
 
-## While working on the command:
+### While working on the command:
 - [ ] Wrap any flavor text in a Flavor text printer
 - [ ] Is this the best set of API requests to make? Take time to talk to CAPI team as necessary.
 
-## After working on the command:
+### After working on the command:
 - [ ] Confirm idempotence of command - Always exit 0 if action has already occurred/Warn as necessary
 - [ ] Confirm that the command does not have any user interaction by default (excluding destructive actions like `delete`)
 - [ ] Internationalized text is properly outputted
