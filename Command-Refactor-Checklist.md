@@ -13,3 +13,7 @@ Follow this checklist for every command we refactor:
 - [ ] Confirm idempotence of command - Always exit 0 if action has already occurred/Warn as necessary
 - [ ] Confirm that the command does not have any user interaction by default (excluding destructive actions like `delete`)
 - [ ] Internationalized text is properly outputted
+
+Useful links:
+* https://github.com/challiwill/demo-cli/blob/master/main.go gives an example of how to handle **custom help** and how to load in **translation files**
+* https://github.com/GarfieldIsAPhilosopher/furious-seven gives an example of how to break commands into **separate command structs** and pass along if the command is not found, and how to extract appropriate strings from **struct tags wiht 18n4go**
