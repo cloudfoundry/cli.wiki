@@ -20,4 +20,3 @@ Useful links:
 
 * https://github.com/cloudfoundry/cfdot 
 * https://github.com/concourse/fly
-* new bosh cli
