@@ -44,11 +44,11 @@ Note:
 
 1. Sections are displayed in the order above.
 
-1. Section titles are localized and are always followed by an ascii colon and a newline: no multibyte colons, nor spaces around the colon, regardless of the locale.
+1. Section titles are localized and are always followed by an ascii colon and a newline: no multibyte colons, nor spaces around the colon (except for in the French locale, which mandates a space before a colon).
 
 1. Text in all sections start with 3 spaces for indentation. No tabs.
 
-1. References to other cf commands in text (e.g. in usage or option descriptions, tips) are enclosed in single quotes and do not include the syntax of the other command. I.e. `
+1. References to other cf commands in text (e.g. in usage or option descriptions, tips) are enclosed in single quotes and do not include the syntax of the other command.
 
 1. Option descriptions are preferably short.
   1. Options with aliases are separated by commas, long option first.
