@@ -13,6 +13,7 @@ Follow this checklist for every command we refactor:
 - [ ] Confirm idempotence of command - Always exit 0 if action has already occurred/Warn as necessary
 - [ ] Confirm that the command does not have any user interaction by default (excluding destructive actions like `delete`)
 - [ ] Internationalized text is properly outputted
+- [ ] GoDoc is added to all Public Commands/Variables
 
 Useful links:
 * https://github.com/challiwill/demo-cli gives an example of how to handle **custom help** and how to load in **translation files**
