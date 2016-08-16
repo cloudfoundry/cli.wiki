@@ -32,6 +32,9 @@ ALIAS:
 OPTIONS:
    -o                      Option's description
    --long-option, -l       Application health check type (e.g. 'port' or 'none')
+
+SEE ALSO:
+   some-command, some-other-command
 ```
 
 Note:
