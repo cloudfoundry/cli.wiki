@@ -1,6 +1,6 @@
 <in progress>
 
-These guidelines should assist in making cf CLI help messages look consistent and also easy to generate online command reference guide pages from.
+These guidelines should assist in making cf CLI help messages look consistent and also easy to maintain generated [online command reference guide](http://cli.cloudfoundry.org/) pages from.
 Help text for new commands, and updates for existing commands should adhere to these guidelines; existing help pages that violate these guidelines will incrementally be updated.
 
 ## Help Page Overview
