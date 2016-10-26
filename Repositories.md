@@ -30,3 +30,5 @@
 * Email ask to setup the Pivotal Tracker github integration (used to create tracker comments when commits contain story number)
 * Update the [cfgitbot-config](https://github.com/pivotal-cf/cfgitbot-config) to include the new repo (used to mirror Github/Tracker issues/PRs/comments)
 * Verify dreddbot has been added as a webhook/collaborator (used to enforce CLAs on PRs)
+* Add LICENSE file (copy from http://www.apache.org/licenses/LICENSE-2.0.txt, inclusion of Appendix is optional)
+* Add NOTICE file. Instructions to link to when available. See our other CLI repo's for now.
