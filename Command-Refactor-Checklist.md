@@ -2,7 +2,7 @@ Follow this checklist for every command we refactor:
 
 ### Before working on the command:
 - [ ] Confirm with the PM that the command does what you expect it
-- [ ] Add integration tests into GATs
+- [ ] Add integration tests
 
 ### While working on the command:
 - [ ] Wrap any flavor text in a Flavor text printer
