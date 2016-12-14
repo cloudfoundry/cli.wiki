@@ -2,7 +2,7 @@
 
 ## Cloudfoundry
 * [cli](https://github.com/cloudfoundry/cli) - Our core product
-* [CLAW](https://github.com/cloudfoundry/CLAW) - An app for deploying releases?
+* [CLAW](https://github.com/cloudfoundry/CLAW) - An app to collect download stats on Google Analytics of cf CLI downloads
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
 * [go-ccapi](https://github.com/cloudfoundry/go-ccapi)
 
