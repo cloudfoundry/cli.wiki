@@ -17,3 +17,4 @@ Follow this checklist for every command we refactor:
 
 Useful links:
 * https://github.com/concourse/fly
+* https://github.com/concourse/go-concourse
