@@ -16,7 +16,4 @@ Follow this checklist for every command we refactor:
 - [ ] GoDoc is added to all Public Commands/Variables
 
 Useful links:
-* https://github.com/challiwill/demo-cli gives an example of how to handle **custom help** and how to load in **translation files**
-* https://github.com/GarfieldIsAPhilosopher/furious-seven gives an example of how to break commands into **separate command structs** and pass along if the command is not found, and how to extract appropriate strings from **struct tags wiht 18n4go**
-
 * https://github.com/concourse/fly
