@@ -5,7 +5,7 @@ Follow this checklist for every command we refactor:
 - [ ] Add integration tests
 
 ### While working on the command:
-- [ ] Wrap any flavor text in a Flavor text printer
+- [ ] Wrap any flavor text in a Flavor text function.
 - [ ] Is this the best set of API requests to make? Take time to talk to CAPI team as necessary.
 - [ ] CC Client requests always return back errors and warnings array
 
