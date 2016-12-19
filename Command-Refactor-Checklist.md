@@ -12,7 +12,7 @@ Follow this checklist for every command we refactor:
 ### After working on the command:
 - [ ] Confirm idempotence of command - Always exit 0 if action has already occurred/Warn as necessary
 - [ ] Confirm that the command does not have any user interaction by default (excluding destructive actions like `delete`)
-- [ ] Internationalized text is properly outputted
+- [ ] Internationalized text is properly outputted - **If new text is similar to old text, make it the same so we maintain the translation**
 - [ ] GoDoc is added to all Public Commands/Variables
 
 Useful links:
