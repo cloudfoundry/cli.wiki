@@ -14,6 +14,7 @@ Follow this checklist for every command we refactor:
 - [ ] Confirm that the command does not have any user interaction by default (excluding destructive actions like `delete`)
 - [ ] Internationalized text is properly outputted - **If new text is similar to old text, make it the same so we maintain the translation**
 - [ ] GoDoc is added to all Public Commands/Variables
+- [ ] code review previous implementation to make sure nothing was missed in the refactor
 
 Useful links:
 * https://github.com/concourse/fly
