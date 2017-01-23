@@ -32,4 +32,19 @@ It is the cf CLI team’s aim to deliver a CLI that can be used by all Cloud Fou
 
 As such, every cf CLI release aims to be compatible not only with the latest CF release out at the time the cf CLI is published, but also with every CF version before that.  
 
-That said, the cf CLI team does not have the time nor resources to perform compatibility testing with multiple CF releases, so it relies on the CF community to report any issues. The team does make some effort when refactoring existing commands to go through the published API documentation of older CF releases to confirm APIs were present in previous versions.
+That said, the cf CLI team does not have the time nor resources to perform compatibility testing with multiple CF releases, so it relies on the CF community to report any issues.  
+The team does make some effort when refactoring existing commands to go through the published API documentation of older CF releases to confirm APIs were present in previous versions.
+
+Also, over time the amount of branching code to work with both old and new CF releases has been growing, making the code base more and more complex. As branches for older CF releases are not covered in integration testing, it is difficult to safely refactor this code to keep it consistent with the rest of the code.  
+
+Hence, with the following considerations, old code branches will be gradually removed:
+- Any expected user impact, e.g. command `xxx` will stop working on CF <v100, will be documented in the cf CLI release notes;
+- We keep an eye out on what CF versions are still in use out there (mentioned on the CF Dev mailing list, known public CF deployments exposing their CC API version on /v2/info, etc.) and not break functionality for their users;
+- Related to the above, are there any Cloud Foundry Certified products or services that could be affected?
+- How much effort does it take, vs. what is the current cf CLI team size and workload, to keep supporting code used only to support a feature on an older CF release?
+
+For example, with these considerations, it was decided to remove code branches for CF <v203 from cf CLI 6.24.0 onwards:
+- Release notes of cf CLI 6.23.x have a note at the top with the expected impact of this change in 6.24.0;
+- There have been no questions or issues reported on CF Dev or the cf CLI tracker where users where on CF releases <v203, and all current known public CF aPaaS run later versions;
+- CF v203 was published in March 2015, so any CF Certification would have expired by now (CF Certifications expire after a year)
+- The Loggregator team deprecated the Loggregator Consumer library in favor of the Noaa library. The Noaa library only communicates with the Doppler endpoint, deemed reliable from CF v203. The cf CLI team cannot take over support of the deprecated library, hence the need to remove it.
