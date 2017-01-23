@@ -1,0 +1,26 @@
+# Versioning Policy of the cf CLI
+
+The cf CLI uses semantic versioning to give its users an idea of what to expect when upgrading, how much effort one can expect to need to put in investigating whether an upgrade could break scripts, accustomed workflows, written notes and instructions.  
+It offers confidence that commands and feature do not disappear between releases unexpectedly.
+
+The cf CLI's version format follows [SemVer](http://semver.org) 2.0.
+
+The SemVer specification defines a number of rules based around a defined "public API" of a package, with the purpose of dealing with dependency upgrades.  
+In the case of the cf CLI, these rules should be interpreted in relation to the commands and their syntax and behaviour.  
+Their is no interface supported for public use in the code base.
+
+The following sections discuss the impact of this policy in more detail.
+
+## Upgrading the cf CLI
+When upgrading the cf CLI to a higher patch release, e.g. from 6.23.0 to 6.23.1, one can expect the new release to primarily consist of bug fixes. It may also include improvements to help, flavor text, trace output and translations, but no new commands or options.
+Also, the information returned when running a command on different patch releases against the same API endpoint should not change, e.g. no columns in a table added or removed.
+
+When upgrading the cf CLI to a higher minor release, e.g. from 6.23.1 to 6.24.0, one can expect new features, including new commands and options, in addition to bug fixes and other changes expected in patch releases.
+
+When upgrading the cf CLI to a higher major release, e.g. from 6.23.1 to 7.0.0, one can expected major feature changes, including removal of deprecated commands, new workflows and other changes that likely would break existing scripts and plugins.
+
+Note that this policy does not offer protection against unintended changes in behaviour in releases that could cause regressions even in upgrades to patch releases. However, such regressions will be treated with priority and considered for resolution in the first upcoming release, or even cause an additional patch release to be scheduled ahead of the originally planned subsequent release.
+
+Also note that the versioning and policy apply to the cf CLI binaries, not to the installers:
+It is recommended to download installers from the published URLs or using one of the documented package managers.  
+Published URLs may redirect requests to URLs that may change over time, so may installer filenames change over time.
