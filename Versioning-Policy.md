@@ -7,7 +7,7 @@ The cf CLI's version format follows [SemVer](http://semver.org) 2.0.
 
 The SemVer specification defines a number of rules based around a defined "public API" of a package, with the purpose of dealing with dependency upgrades.  
 In the case of the cf CLI, these rules should be interpreted in relation to the commands and their syntax and behaviour.  
-Their is no interface supported for public use in the code base.
+There is no interface supported for public use in the code base.
 
 The following sections discuss the impact of this policy in more detail.
 
@@ -17,7 +17,7 @@ Also, the information returned when running a command on different patch release
 
 When upgrading the cf CLI to a higher minor release, e.g. from 6.23.1 to 6.24.0, one can expect new features, including new commands and options, in addition to bug fixes and other changes expected in patch releases.
 
-When upgrading the cf CLI to a higher major release, e.g. from 6.23.1 to 7.0.0, one can expected major feature changes, including removal of deprecated commands, new workflows and other changes that likely would break existing scripts and plugins.
+When upgrading the cf CLI to a higher major release, e.g. from 6.23.1 to 7.0.0, one can expect major feature changes, including removal of deprecated commands, new workflows and other changes that likely would break existing scripts and plugins.
 
 Note that this policy does not offer protection against unintended changes in behaviour in releases that could cause regressions even in upgrades to patch releases. However, such regressions will be treated with priority and considered for resolution in the first upcoming release, or even cause an additional patch release to be scheduled ahead of the originally planned subsequent release.
 
@@ -39,12 +39,12 @@ Also, over time the amount of branching code to work with both old and new CF re
 
 Hence, with the following considerations, old code branches will be gradually removed:
 - Any expected user impact, e.g. command `xxx` will stop working on CF <v100, will be documented in the cf CLI release notes;
-- We keep an eye out on what CF versions are still in use out there (mentioned on the CF Dev mailing list, known public CF deployments exposing their CC API version on /v2/info, etc.) and not break functionality for their users;
+- We keep an eye out on what CF versions are still in use out there (mentioned on the CF Dev mailing list, known public CF deployments exposing their CC API version on /v2/info, etc.) and avoid breaking functionality for their users;
 - Related to the above, are there any Cloud Foundry Certified products or services that could be affected?
 - How much effort does it take, vs. what is the current cf CLI team size and workload, to keep supporting code used only to support a feature on an older CF release?
 
 For example, with these considerations, it was decided to remove code branches for CF <v203 from cf CLI 6.24.0 onwards:
 - Release notes of cf CLI 6.23.x have a note at the top with the expected impact of this change in 6.24.0;
-- There have been no questions or issues reported on CF Dev or the cf CLI tracker where users where on CF releases <v203, and all current known public CF aPaaS run later versions;
+- There have been no questions or issues reported on CF Dev or the cf CLI tracker where users were on CF releases <v203, and all current known public CF PaaS run later versions;
 - CF v203 was published in March 2015, so any CF Certification would have expired by now (CF Certifications expire after a year)
 - The Loggregator team deprecated the Loggregator Consumer library in favor of the Noaa library. The Noaa library only communicates with the Doppler endpoint, deemed reliable from CF v203. The cf CLI team cannot take over support of the deprecated library, hence the need to remove it.
