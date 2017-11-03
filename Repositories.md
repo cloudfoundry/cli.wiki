@@ -2,6 +2,7 @@
 
 ## Cloudfoundry
 * [cli](https://github.com/cloudfoundry/cli) - Our core product
+* [cli-plugin-repo](https://github.com/cloudfoundry/cli-plugin-repo/) - Site for hosting plugins
 * [CLAW](https://github.com/cloudfoundry/CLAW) - An app to collect download stats on Google Analytics of cf CLI downloads
 * [ykk](https://github.com/cloudfoundry/ykk) - Zip/JAR file reader
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
@@ -9,7 +10,6 @@
 
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
-* [cli-plugin-repo](https://github.com/cloudfoundry-incubator/cli-plugin-repo/) - Site for hosting plugins
 * [cli-workstation](https://github.com/cloudfoundry-incubator/cli-workstation)
 
 ## Cloudfoundry-Attic (retired, unsupported code)
