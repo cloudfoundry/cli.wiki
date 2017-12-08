@@ -8,10 +8,10 @@
 * [gofileutils](https://github.com/cloudfoundry/gofileutils)
 * [go-ccapi](https://github.com/cloudfoundry/go-ccapi)
 * [cli-i18n](https://github.com/cloudfoundry/cli-i18n)
+* [cli-workstation](https://github.com/cloudfoundry/cli-workstation)
 
 ## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
-* [cli-workstation](https://github.com/cloudfoundry-incubator/cli-workstation)
 
 ## Cloudfoundry-Attic (retired, unsupported code)
 * [cli-acceptance-tests](https://github.com/cloudfoundry/cli-acceptance-tests) - Extensive feature testing in the full-stack environment
