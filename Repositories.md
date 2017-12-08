@@ -10,7 +10,7 @@
 * [cli-i18n](https://github.com/cloudfoundry/cli-i18n)
 * [cli-workstation](https://github.com/cloudfoundry/cli-workstation)
 
-## Cloudfoundry-Incubator (not yet promoted as part of the CF product)
+## Cloudfoundry-Incubator (where we should have any repos - migration in progress)
 * [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
 
 ## Cloudfoundry-Attic (retired, unsupported code)
