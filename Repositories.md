@@ -10,9 +10,6 @@
 * [cli-i18n](https://github.com/cloudfoundry/cli-i18n)
 * [cli-workstation](https://github.com/cloudfoundry/cli-workstation)
 
-## Cloudfoundry-Incubator (where we should have any repos - migration in progress)
-* [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
-
 ## Cloudfoundry-Attic (retired, unsupported code)
 * [cli-acceptance-tests](https://github.com/cloudfoundry/cli-acceptance-tests) - Extensive feature testing in the full-stack environment
 * [jibber_jabber](https://github.com/cloudfoundry-attic/jibber_jabber)
@@ -20,6 +17,7 @@
 * [cf-cli-improvements](https://github.com/cloudfoundry-attic/CF-CLI-Improvements)
 * [tools-cf-plugin](https://github.com/cloudfoundry-attic/tools-cf-plugin)
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
+* [diego-enabler](https://github.com/cloudfoundry-incubator/Diego-Enabler/) - Plugin to batch migrate apps to diego
 
 # Of interest
 * [cloudfoundry/cf-acceptance-tests](https://github.com/cloudfoundry/cf-acceptance-tests) - Smoke tests for cloud foundry, they need to pass with new versions of the CLI
