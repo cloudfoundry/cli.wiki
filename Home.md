@@ -1,1 +1,24 @@
-* [Code of conduct](https://www.cloudfoundry.org/code-of-conduct/)
+Before proceeding, please read the Cloud Foundry [Code of Conduct](https://www.cloudfoundry.org/code-of-conduct/)!
+
+## Repositories maintained by the CLI Team
+* [cli](https://github.com/cloudfoundry/cli) - Our core product
+* [cli-plugin-repo](https://github.com/cloudfoundry/cli-plugin-repo/) - Site for hosting plugins
+* [CLAW](https://github.com/cloudfoundry/CLAW) - An app to collect download stats on Google Analytics of cf CLI downloads
+* [ykk](https://github.com/cloudfoundry/ykk) - Zip/JAR file reader
+* [gofileutils](https://github.com/cloudfoundry/gofileutils)
+* [go-ccapi](https://github.com/cloudfoundry/go-ccapi)
+* [cli-i18n](https://github.com/cloudfoundry/cli-i18n)
+* [cli-workstation](https://github.com/cloudfoundry/cli-workstation)
+
+## Former repositories maintained by the CLI Team
+* [cli-acceptance-tests](https://github.com/cloudfoundry/cli-acceptance-tests) - Extensive feature testing in the full-stack environment
+* [jibber_jabber](https://github.com/cloudfoundry-attic/jibber_jabber)
+* [diego-cli-plugin](https://github.com/cloudfoundry-attic/diego-cli-plugin)
+* [cf-cli-improvements](https://github.com/cloudfoundry-attic/CF-CLI-Improvements)
+* [tools-cf-plugin](https://github.com/cloudfoundry-attic/tools-cf-plugin)
+* [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
+* [diego-enabler](https://github.com/cloudfoundry-attic/Diego-Enabler) - Plugin to batch migrate apps to diego
+
+## Related Repositories
+* [cloudfoundry/docs-cf-cli](https://github.com/cloudfoundry/docs-cf-cli) - The Documentation team's repo for their concourse pipeline that generates our CLI command ref guide.
+* [cloudfoundry/cli-docs-scripts](https://github.com/cloudfoundry/cli-docs-scripts) - The Documentation team's repo containing the CLI command ref guide CSS.
