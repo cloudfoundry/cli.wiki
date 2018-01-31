@@ -9,6 +9,10 @@ Before proceeding, please read the Cloud Foundry [Code of Conduct](https://www.c
 * [cli-i18n](https://github.com/cloudfoundry/cli-i18n)
 * [cli-workstation](https://github.com/cloudfoundry/cli-workstation)
 
+## Related Repositories
+* [cloudfoundry/docs-cf-cli](https://github.com/cloudfoundry/docs-cf-cli) - The Documentation team's repo for their concourse pipeline that generates our CLI command ref guide.
+* [cloudfoundry/cli-docs-scripts](https://github.com/cloudfoundry/cli-docs-scripts) - The Documentation team's repo containing the CLI command ref guide CSS.
+
 ## Former repositories maintained by the CLI Team
 * [cli-acceptance-tests](https://github.com/cloudfoundry/cli-acceptance-tests) - Extensive feature testing in the full-stack environment
 * [jibber_jabber](https://github.com/cloudfoundry-attic/jibber_jabber)
@@ -17,7 +21,3 @@ Before proceeding, please read the Cloud Foundry [Code of Conduct](https://www.c
 * [tools-cf-plugin](https://github.com/cloudfoundry-attic/tools-cf-plugin)
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 * [diego-enabler](https://github.com/cloudfoundry-attic/Diego-Enabler) - Plugin to batch migrate apps to diego
-
-## Related Repositories
-* [cloudfoundry/docs-cf-cli](https://github.com/cloudfoundry/docs-cf-cli) - The Documentation team's repo for their concourse pipeline that generates our CLI command ref guide.
-* [cloudfoundry/cli-docs-scripts](https://github.com/cloudfoundry/cli-docs-scripts) - The Documentation team's repo containing the CLI command ref guide CSS.
