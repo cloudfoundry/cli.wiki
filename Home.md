@@ -1,7 +1,6 @@
 Before proceeding, please read the Cloud Foundry [Code of Conduct](https://www.cloudfoundry.org/code-of-conduct/)!
 
 ## Repositories maintained by the CLI Team
-* [cli](https://github.com/cloudfoundry/cli) - Our core product
 * [cli-plugin-repo](https://github.com/cloudfoundry/cli-plugin-repo/) - Site for hosting plugins
 * [CLAW](https://github.com/cloudfoundry/CLAW) - An app to collect download stats on Google Analytics of cf CLI downloads
 * [ykk](https://github.com/cloudfoundry/ykk) - Zip/JAR file reader
