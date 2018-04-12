@@ -40,7 +40,7 @@ Also, over time the amount of branching code to work with both old and new CF re
 Hence, with the following considerations, old code branches will be gradually removed:
 - Any expected user impact, e.g. command `xxx` will stop working on CF <v100, will be documented in the cf CLI release notes;
 - We keep an eye out on what CF versions are still in use out there (mentioned on the CF Dev mailing list, known public CF deployments exposing their CC API version on /v2/info, etc.) and avoid breaking functionality for their users;
-- Related to the above, are there any Cloud Foundry Certified products or services that could be affected?
+- Our policy for supported versions is that we will support only the current year's certification plus several months' buffer to allow for users to upgrade. 
 - How much effort does it take, vs. what is the current cf CLI team size and workload, to keep supporting code used only to support a feature on an older CF release?
 
 For example, with these considerations, it was decided to remove code branches for CF <v203 from cf CLI 6.24.0 onwards:
