@@ -21,6 +21,7 @@ We currently only provide tar'd binaries of our edge builds:
 ## Related Repositories
 * [cloudfoundry/docs-cf-cli](https://github.com/cloudfoundry/docs-cf-cli) - The Documentation team's repo for their concourse pipeline that generates our CLI command ref guide.
 * [cloudfoundry/cli-docs-scripts](https://github.com/cloudfoundry/cli-docs-scripts) - The Documentation team's repo containing the CLI command ref guide CSS.
+* [slack-attachment-resource](https://github.com/cloudfoundry-incubator/slack-attachment-resource) - CF CLI's concourse resource for scanning files in slack
 
 ## Former repositories maintained by the CLI Team
 * [cli-acceptance-tests](https://github.com/cloudfoundry/cli-acceptance-tests) - Extensive feature testing in the full-stack environment
