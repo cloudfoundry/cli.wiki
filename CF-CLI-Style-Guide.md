@@ -1,0 +1,415 @@
+# Purpose of this Document	 	 	
+
+The purpose of this document is to promote a shared understanding of the user experience for the Cloud Foundry Command Line Interface (cf CLI), so that contributors to the CLI can provide a simple and consistent user experience. The audience for this document includes:	 	 	
+
+* Developers contributing cf CLI pull requests
+
+* CF/PCF development teams
+
+* cf CLI plug-in authors 
+
+* The cf CLI team 
+
+# Mission Statement
+
+The cf CLI embodies the diversity, friendliness, and openness of the Cloud Foundry Community. The CLI strives to provide a consistent and predictable experience for end users of CF. 
+
+# General Principles
+
+The following section describes the patterns we consider to be best practices for the cf CLI user experience. While not every existing command follows all of these patterns, our intent is to revise existing commands and create new commands so that they do.
+
+* When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). 	
+
+* Any updates or new commands must be optional additive or fully **transparent** to the 	user with all changes behind the scenes. It must also provide system feedback. 	
+
+* Idempotent (true for all commands except for create command)
+
+* All creates, deletes, lists, etc should act in a similar fashion; see more information below
+
+* Each command should only perform one function; for example, if it is a linking command, it should only create a link, it should not create additional objects.
+
+* Targeting requirements should be consistent across new commands
+
+## System Feedback & Transparency
+
+We intend to provide users with the following interactions on cf CLI commands:
+
+* Feedback about initiating a process
+
+* Feedback when a process completes
+
+* Quick access to the state of an object
+
+* Quick access to the state process
+
+The following sequence of commands and output shows examples of how the cf CLI delivers the four interactions mentioned above.
+
+<img src="https://www.dropbox.com/s/f6zjzobe7221ssx/Screen%20Shot%202018-05-10%20at%2014.40.18.png?raw=1" />
+
+Commands that make API calls first give the user feedback that they are about to start something:
+
+1. The action about to take place;
+
+2. The resource it is taken on (when applicable);
+
+3. The org and space the resource is in (when applicable);
+
+4. The identity (username) assumed on the remote system for the API call;
+
+5. A final "..." to indicate more output is coming.
+
+6. A short "OK", after which the command exits with exit code 0.
+
+7. The result of the action (information in table and/or key-value lists)
+
+8. (Start message/tip of a subsequent process or step that is about to/should be initiated.)
+
+### Outputs
+
+* The output that follows feedback text depends on the action of the command and the API response:
+
+    * "List" commands display a table with the retrieved information. They follow the table design guidelines defined elsewhere in this guide.
+
+    * "Get" commands display a key-value list with the retrieved information. For resources that include collections within, they may also display a table. For example, `app` displays a key-value list specific to an app followed by tables with instance details for each process. The key-list design guidelines are defined elsewhere in this guide.
+
+    * "Create"/”delete” and “update” commands display “OK” to clarify the action completed successfully:
+
+        * "Delete" commands on a resource that could not be found display a “Resource X does not exist” warning message together with the “OK” status message that the desired state is considered reached (the resource is gone) but brings attention to the user that they may want to double check the right resource was specified to the command.
+
+        * "Create" or “update” commands may display additional information that the user would need to proceed. For example, `create-route … --random-port` should display the port number that was generated for the route so the user can proceed to map it to an app.
+
+* Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a tip that an app restart is required for the change to take effect.
+
+* Commands that orchestrate others (e.g. `push` and `login`) should display new feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
+Unlike the initial feedback text, subsequent feedback does not require the resource, org/space and user details, but does require the final "..." ending.
+
+* The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
+
+    * An error message, (eventually) leading to the command aborting with "FAILED" and exit code 1.
+
+    * A short "OK", possibly with a tip or warning message, after which the command exits with exit code 0.
+
+    * All errors and warnings should go to STDERR, and should be in plain text
+
+* Outside of flavour text, we avoid displaying colours unless they are headers/keys. In some critical cases, we display colour: for example, if you have an app that's down we show status and instances in color. 
+
+* Fields, rows, headers, should not disappear - if it exists, it should always display (if we decide to add a column, for example) - for scripting reasons we should stay consistent
+
+* Idempotent command that doesn't actually run an operation, should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
+
+#### Output formats
+
+Command output is first and foremost optimized for human readers.
+
+Some commands are optimized for scripting (e.g. `ssh-code`) or support flags that optimize output for scripting (e.g. `app myapp --guid`).
+
+Colors can be disabled using a `cf config` flag or environment variable, and are disabled when the CLI detects it is not in a tty session.
+
+Information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
+
+#### Showing/Hiding Fields in Output
+
+Avoid removing lines just because they don't have an associated value. Adding/Removing attributes from a key/value table only because it's empty adversely affects a developer's ability to learn about the attributes of an object (e.g., an app). Perhaps knowing the value is empty gives the developer an opportunity to troubleshoot or rectify an issue because they can see an attribute is not defined. Perhaps a developer can discover a feature because the attribute is presented, which gives them an opportunity to explore its purpose.
+
+### Inputs
+
+Arguments are used to specify the resource on which the action is performed. If there is no ambiguity what resource the action is intended for, or if there is a reasonable default, there is no need for an argument. All other required information should be provided using options with reasonable defaults.
+
+* Args versus flags
+
+    * Args are required (For example, bind-service - you always need the app name and service name)
+
+    * flags are optional/supplementary to an arg (For bind-service, you could also provide a -c (for json), or -binding-name flags.
+
+    * if you are not 100% that args are not going to be required in the future, then make them flags - even if they are required right now
+
+    * Flags are tab completed; args do not do tab completion
+
+* Raw Inputs versus Files
+
+    * Input file versus raw command line (bind name is raw json where security groups is a file that contains json). Always make it a file for simplicity. 
+
+## Command Prerequisites
+
+Commands may have prerequisites, such as that the user needs to be logged in, targeting an API endpoint, an org, a space, or an API endpoint of a certain minimum version.
+
+The user should be notified immediately when a prerequisite is not satisfied. In this case, the command should abort with an error message clarifying what prerequisite was not met and what the user could do about it. The command shall abort with exit code 1.
+
+*Aborting should happen before the initial command feedback text is displayed.*
+
+<img src= "https://www.dropbox.com/s/v7idfcwjiru14jc/Screen%20Shot%202018-05-10%20at%2015.06.39.png?raw=1" />
+
+When multiple subsequent prerequisites are not met, the user should be informed of the most restrictive one. For example, if a command requires the user to be targeting an org and space, the user should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
+
+<img src= "https://www.dropbox.com/s/xn21633jice0f6v/Screen%20Shot%202018-05-10%20at%2015.06.55.png?raw=1" />
+
+
+Some commands require a minimum version of an API endpoint; these include newer commands such as `bind-service`, and `buildpacks`. Commands with minimum version requirements should output information such as, where possible, the minimum API version, and the version of the API the user is currently on. The command should exit with `Failed` and exit code `1`. 
+
+<img src= "https://www.dropbox.com/s/n88xq4u95w9oa9l/Screen%20Shot%202018-05-10%20at%2015.11.25.png?raw=1" />
+
+## Command Structure 
+
+### Common Command types
+
+Most CF CLI commands fall into five types. To give users a predictable and consistent experience, follow these patterns for each command type.
+
+1. **Create/Add:**
+
+    * Patterns:
+
+        *  Display the name of the new item to confirm it was created.
+
+        *  If there are additional actions required after the resource is created, add a tip at the end of the output.
+
+        * If the resource already exists, the command should return output to say the resource already exists.
+
+    * Examples: create-service, bind-service, share-service, create-space, create-user
+
+	
+      <img src= "https://www.dropbox.com/s/q8x8md91lme70e2/Screen%20Shot%202018-05-10%20at%2015.16.55.png?raw=1" />
+
+      <img src= "https://www.dropbox.com/s/icsedgdgbjbwfbh/Screen%20Shot%202018-05-10%20at%2015.17.07.png?raw=1" />
+
+2. **Delete:**
+
+    * Patterns:
+
+        * Provide a prompt to ask the user to confirm the deletion
+
+        * Display the name of the item to be deleted.
+
+    * Examples: delete-service, unbind-service, unshare-service, delete-space
+
+ 
+      <img src= "https://www.dropbox.com/s/yoh3h13mmzpafcq/Screen%20Shot%202018-05-10%20at%2015.36.36.png?raw=1" />
+
+
+3. **List:**
+
+    * Patterns:
+
+        * Display the name of the item to be displayed.
+
+        * A `OK` is not required since the returned list or table is confirmation of a successful status
+
+    * Examples: apps, marketplace, services, orgs, spaces
+
+      <img src="https://www.dropbox.com/s/uxyt4l4ndslfgew/Screen%20Shot%202018-05-10%20at%2015.39.38.png?raw=1" />
+
+
+4. **Summary:**
+
+    * Patterns:
+
+        * Simple key values are displayed for one to one or one to many relationships. For many to many relationships, a table is displayed.
+
+        * Key values are aligned to the longest key name (first column) plus three spaces. Tables are consistent with the section below.
+
+    * Examples: app, service
+
+    * Anti-patterns: scale, target 
+
+	
+      <img src= "https://www.dropbox.com/s/67auhdyhlpcdx3f/Screen%20Shot%202018-05-10%20at%2015.42.41.png?raw=1" />
+
+
+5. **Rename/Update:**
+
+    * Patterns:
+
+        * Input is old value then new value. 
+
+        * Ok should always be displayed.
+
+    * Examples: rename (app), rename-service, rename-org, update-service, update-buildpack
+
+		
+      <img src ="https://www.dropbox.com/s/4bft7aecniw13b1/Screen%20Shot%202018-05-10%20at%2015.51.16.png?raw=1" />
+
+6. **Link:**
+
+    * Patterns: 
+
+        * See the Command Naming Conventions below for VERB-NOUN imperatives. Consistency in naming should be adhered to.
+
+      <img src ="https://www.dropbox.com/s/mdeg8xocu38vf7s/Screen%20Shot%202018-05-10%20at%2015.51.25.png?raw=1" />
+
+
+### Command Naming Conventions
+
+Generally, cf CLI’s commands are named in VERB-NOUN, or ACTION-RESOURCE order.
+
+This allows them to be read like an imperative or request: "Computer, start app!", “Delete app helloworld, please”, “Set space role of user@example.com in myorg and myspace to SpaceManager”, etc.
+
+Sometimes, adjectives are included: E.g. `restart-app-instance`, `set-health-check` or `set-default-isolation-segment`.
+
+When a command is about a more granular control of the app deployment process (i.e., not just a `cf push`), we include `-app` in the command, e.g., `cf create-app`. (This also ensures command tab completion for `cf cr<tab>` takes the user to the long list of "create" commands without needing to enter an additional `-[tab]` step.)
+
+Exceptions:
+
+* The noun `app` is omitted from command names when the action is on an app, as the main purpose of the cf CLI is to push and manage apps.
+
+* For commands that list resources, or show details of a particular resource, the verb is omitted.
+
+* A few common commands to set up the local environment are single-noun for quick configuration: `api`, `target`, `config`.
+
+* `list-plugin-repos` does not omit "list". Maybe to disambiguate with `repo-plugins`, or simply by error.
+
+### Naming of Commands 
+
+The command’s verb should match the action taken.
+
+To make it easy for experienced users to remember command names, new commands should not unnecessarily introduce new verbs when an existing command with a suitable synonymous verb exists.
+
+Commands with opposite actions should use antonyms to make it easy for the user to predict the name of the one command from seeing the other. For example, `start` and`stop`, `bind-service` and `unbind-service`, `map-route` and `unmap-route`, `install-plugin` and `uninstall-plugin`, etc.
+
+Some flexibility is allowed when a slight variation of the antonym better matches the action, or consequence of an action. For example, `reset-space-isolation-segment` clears a previously set isolation segment, which causes app placement to default to the org level configured segment.
+
+
+
+## Command Help
+
+### Help index
+
+When the `cf` command is run without arguments, or with the `help` subcommand or `-h` or `--help` options, an overview of common app developer commands is returned.
+
+This help text is aligned with man page conventions:
+
+1. The first line returns the command name and version, followed by its short description.
+
+2. The second line returns its usage.
+
+   <img src="https://www.dropbox.com/s/lvpq0dwdb39dbrt/Screen%20Shot%202018-05-10%20at%2015.54.40.png?raw=1" />
+
+Thereafter, the commands are grouped in sections (Examples, Alias, Options, See Also).
+
+Each section has a header title displayed in bold and all caps, ending with a colon.
+
+Common global environment variables (if any) or options are displayed last, followed by a closing line to advise users how to find a full list of commands.
+
+### Help on command
+
+Every CLI command has its own help page, retrievable using `cf cmd -h`, `cf help cmd`, `cf cmd --help`). Guidelines for this help page are [here](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Help-Guidelines). They are inspired by man page conventions.
+
+## Compatibility with CF releases
+
+The cf CLI has a policy regarding supporting a range of CF deployment versions [here](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version).
+
+Users are notified when executing a command for a feature not available in their targeted CF endpoint. The CLI aborts with an error that states the required API version for the command, flag or value specified, and if available and relevant, the current API version. ADD EXAMPLE
+
+## Using Env Vars
+
+Environment variables are only used in select cases, and used sparsely - at times only passwords are set as environment variables. For example, you can set `export CF_USERNAME="$USERNAME"` and `export CF_PASSWORD="$PASSWORD"` and run `cf auth` to log in.
+
+## Machine Output Format
+
+Make sure when not in a tty session, do not output colours. All other output should be identical. Moving forward, we will attempt to make this easier to parse. 
+
+## Tables or Key/Value Pairs
+
+*Guidance:*
+
+Simple key values are displayed for one to one or one to many relationships. For many to many relationships, a table is displayed.
+
+* Use tables when returning attributes for multiple objects.
+
+* Use key/value pairs when returning attributes for one object.
+
+### Tables
+
+*Guidance:*
+
+When displaying a table:
+
+* Column headers are bold and lowercase (top row)
+
+* Columns are separated by at least three spaces (such as data row 1)
+
+* If there isn’t a value for a field, it’s left empty (such as "urls" in data row 1)
+
+* If there are no values for a table, it’s replaced with a text explanation.
+
+*Example - populated table missing one value:*
+
+  <img src="https://www.dropbox.com/s/2n8n1lrahhe5kjz/Screen%20Shot%202018-05-10%20at%2015.56.21.png?raw=1" />
+
+*Example - service instance sharing, populated table with all values:*
+
+  <img src="https://www.dropbox.com/s/ymql06btm8j3rel/Screen%20Shot%202018-05-10%20at%2015.56.32.png?raw=1" />
+
+*Example - table with no values:*
+
+  <img src="https://www.dropbox.com/s/ga0asgoa6emu57c/Screen%20Shot%202018-05-10%20at%2015.56.39.png?raw=1" />
+
+### Key/Value Pair Output
+
+*Guidance:*
+
+When displaying a key/value pair:
+
+* Key value (in left column) is always lowercase
+
+* The value of every field is aligned; columns are separated by at least three spaces from the longest key (such as "requested state")
+
+* If there isn’t a value for a field, the key is displayed but the value is left empty (such as "routes")
+
+  <img src="https://www.dropbox.com/s/gbhjpwda6i02gk0/Screen%20Shot%202018-05-10%20at%2015.59.54.png?raw=1" />
+
+
+
+## Time Format
+
+[current time formats](https://docs.google.com/a/pivotal.io/document/d/16Qp6ilcL0DC_jzetQpr2RkPTjHyRxO29Ng_qprG4HCM/edit?usp=sharing) cf version 6.23.1+a70deb38f.2017-01-13
+
+The format for displaying time depends on how the user expects to use this information.
+
+
+Guideline
+
+<table>
+  <tr>
+    <td>Location</td>
+    <td>Purpose</td>
+    <td>Desired format</td>
+    <td>Example</td>
+  </tr>
+  <tr>
+    <td>"Last timestamp" in `cf app myapp`</td>
+    <td>Was the app pushed recently? Was it last Friday morning or last month?</td>
+    <td>- CLI user’s TZ
+- Localized
+- Include weekday</td>
+    <td>Thu 03 May 16:24:50 PDT 2018</td>
+  </tr>
+  <tr>
+    <td>`cf logs myapp`</td>
+    <td>Compare log time entries, correlate with other logs</td>
+    <td>- Compact
+- Consistent width
+- App/Server TZ</td>
+    <td>2018-05-08T15:43:12.41-0700</td>
+  </tr>
+</table>
+
+
+## Colors
+
+* Do bold headers
+
+* Don't add flavour text to anything outside of flavour text (intro text, oks, failures are red)
+
+* Accessibility is important
+
+Color blind friendly colors:
+
+<img src="https://www.dropbox.com/s/r93hceapo0loqw5/Screen%20Shot%202018-05-10%20at%2016.02.09.png?raw=1" />
+
+<img src="https://www.dropbox.com/s/19ypp23syjldzi7/Screen%20Shot%202018-05-10%20at%2016.02.19.png?raw=1" />
+
+<img src="https://www.dropbox.com/s/2ed3qhb013dkhj1/Screen%20Shot%202018-05-10%20at%2016.02.32.png?raw=1" />
+
+
+## Plugins
+
+For information regarding developing plugins, see [Developing cf CLI Plugins](https://docs.cloudfoundry.org/cf-cli/develop-cli-plugins.html).
