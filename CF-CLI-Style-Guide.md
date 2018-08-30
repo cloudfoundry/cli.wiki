@@ -405,8 +405,6 @@ Color blind friendly colors:
 
 <img src="https://www.dropbox.com/s/r93hceapo0loqw5/Screen%20Shot%202018-05-10%20at%2016.02.09.png?raw=1" />
 
-<img src="https://www.dropbox.com/s/19ypp23syjldzi7/Screen%20Shot%202018-05-10%20at%2016.02.19.png?raw=1" />
-
 <img src="https://www.dropbox.com/s/2ed3qhb013dkhj1/Screen%20Shot%202018-05-10%20at%2016.02.32.png?raw=1" />
 
 
