@@ -85,7 +85,7 @@ Unlike the initial feedback text, subsequent feedback does not require the resou
 
 * The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
 
-    * An error message, (eventually) leading to the command aborting with "FAILED" and exit code 1. Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
+    * An error message, (eventually) leading to the command aborting with "FAILED" and exit code `1`. We display the "FAILED" message on the last line of the output. Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
 
     * A short "OK", possibly with a tip or warning message, after which the command exits with exit code 0.
 
