@@ -397,7 +397,12 @@ Guideline
 
 * Do bold headers
 
-* Don't add flavour text to anything outside of flavour text (intro text, oks, failures are red)
+* Don't add flavour text to anything outside of flavour text:
+ - intro text - org, space, role, user are in blue
+ - `cf push` - app name is in blue in output 
+ - `OK` is green
+ - `Failed` is red
+ - table output - headers are in white and bold (see refactored code such as `cf push` for reference
 
 * Accessibility is important
 
