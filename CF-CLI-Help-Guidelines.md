@@ -63,6 +63,7 @@ Notes pertaining to all sections:
 
 1. Usage follows the recommendations from http://docopt.org/. It also follows man page conventions of displaying only synopsis, no explanatory text.  
      _Compare [great example](http://cli.cloudfoundry.org/en-US/cf/push.html) to [not so](http://cli.cloudfoundry.org/en-US/cf/create-service.html)._
+1. `...` is used to signify that an option can be used more than once.
 
 ### Section: OPTIONS
 
