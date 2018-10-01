@@ -1,4 +1,10 @@
-# Page under construction. Need to fill in the following
+## Page under construction.
+
+# CF CLI Architecture Diagram
+<iframe width="640" height="360" src="https://realtimeboard.com/app/embed/o9J_kzabeoE=/?" frameborder="0" scrolling="no" allowfullscreen></iframe>
+
+
+Need to fill in the following
 - V6 vs V7
 - Legacy vs Rewrite
 
