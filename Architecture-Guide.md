@@ -1,7 +1,59 @@
-## Page under construction.
+**Page under construction.**
 
 # CF CLI Architecture Diagram
-<iframe width="640" height="360" src="https://realtimeboard.com/app/embed/o9J_kzabeoE=/?" frameborder="0" scrolling="no" allowfullscreen></iframe>
+[[https://github.com/cloudfoundry/cli/blob/master/doc/cf-cli-architecture.jpg|alt=CLI Architecture]]
+
+# Two CLIs in One Repository
+
+In order for the CF CLI V7 to be a superset of the CF CLI V6, the CLI repository is structured in a way for both the V6 and V7 CLIs to co-exist on `master`. This results in certain packages (aka directories) exclusively being used by the V6 and V7 CLIs.
+
+## V6 CLI Packages
+```
+├── main.go
+├── actor
+│   ├── actionerror
+│   ├── cfnetworkingaction
+│   ├── pluginaction
+│   ├── pushaction
+│   ├── sharedaction
+│   ├── v2action
+│   ├── v2v3action
+│   └── versioncheck
+├── api
+│   ├── cloudcontroller
+│   │   ├── ccerror
+│   │   ├── ccv2
+│   │   ├── ccv3
+│   │   ├── ccversion
+│   │   └── wrapper
+│   ├── plugin/*
+│   └── uaa/*
+├── cf/*
+├── command
+│   ├── common
+│   ├── flag
+│   ├── plugin
+│   ├── translatableerror
+│   └── v6
+├── i18n
+│   └── resources
+├── plugin/*
+├── strings
+├── types
+├── util/*
+└── version
+```
+
+## V7 CLI Packages
+
+The V7 CLI uses all the V6 packages in addition to:
+```
+├── main.go
+├── actor
+│   └── v3actor
+└── command
+    └── v7
+```
 
 
 Need to fill in the following
