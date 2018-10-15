@@ -1,106 +1,33 @@
 **Page under construction.**
 
 # CF CLI Architecture Diagram
+The CF CLI `master` branch contains both the V6 and V7 CLIs:
+
 [[https://github.com/cloudfoundry/cli/blob/master/doc/cf-cli-architecture.jpg|alt=CLI Architecture]]
+
+### Definition:
+- Command List:
+- Command Package:
+- Actor Package:
+- API Package:
 
 # Two CLIs in One Repository
 
 In order for the CF CLI V7 to be a superset of the CF CLI V6, the CLI repository is structured in a way for both the V6 and V7 CLIs to co-exist on `master`. This results in certain packages (aka directories) exclusively being used by the V6 and V7 CLIs.
 
-## V6 CLI Packages
-```
-├── main.go
-├── actor
-│   ├── actionerror
-│   ├── cfnetworkingaction
-│   ├── pluginaction
-│   ├── pushaction
-│   ├── sharedaction
-│   ├── v2action
-│   ├── v2v3action
-│   └── versioncheck
-├── api
-│   ├── cloudcontroller
-│   │   ├── ccerror
-│   │   ├── ccv2
-│   │   ├── ccv3
-│   │   ├── ccversion
-│   │   └── wrapper
-│   ├── plugin
-│   └── uaa
-├── cf
-├── command
-│   ├── common
-│   │   ├── command_list_v6.go
-│   │   ├── help_command.go
-│   │   ├── install_plugin_command.go
-│   │   ├── internal
-│   │   │   ├── help_all_display_v6.go
-│   │   │   ├── help_common_display_v6.go
-│   │   │   └── help_display.go
-│   │   └── version_command.go
-│   ├── flag
-│   ├── plugin
-│   ├── translatableerror
-│   └── v6
-├── i18n
-│   └── resources
-├── plugin
-├── strings
-├── types
-├── util
-└── version
-```
-
-## V7 CLI Packages
-
+## V7 Exclusive Packages/Files
 Outside of the `command/common` package (which uses GoLang Build tags), the V7 CLI uses all the V6 packages with the addition of `actor/v3action` and `command/v7`:
 ```
-├── main.go
 ├── actor
-│   ├── actionerror
-│   ├── cfnetworkingaction
-│   ├── pluginaction
-│   ├── pushaction
-│   ├── sharedaction
-│   ├── v2action
-│   ├── v2v3action
-│   ├── v3action # Additional V3 only logic
-│   └── versioncheck
-├── api
-│   ├── cloudcontroller
-│   │   ├── ccerror
-│   │   ├── ccv2
-│   │   ├── ccv3
-│   │   ├── ccversion
-│   │   └── wrapper
-│   ├── plugin
-│   └── uaa
-├── cf
-├── command
-│   ├── common
-│   │   ├── command_list_v7.go # Different Command list
-│   │   ├── help_command.go
-│   │   ├── install_plugin_command.go
-│   │   ├── internal
-│   │   │   ├── help_all_display_v7.go # Different help list
-│   │   │   ├── help_common_display_v7.go # Different help list
-│   │   │   └── help_display.go
-│   │   └── version_command.go
-│   ├── flag
-│   ├── plugin
-│   ├── translatableerror
-│   ├── v6
-│   └── v7 # Over written V7 versions of V6 commands
-├── i18n
-│   └── resources
-├── plugin
-├── strings
-├── types
-├── util
-└── version
+│   └── v7actor
+└── command
+    ├── common
+    │   ├── command_list_v7.go # Different Command list
+    │   └── internal
+    │       ├── help_all_display_v7.go # Different help list
+    │       └── help_common_display_v7.go # Different help list
+    └── v7 # Over written V7 versions of V6 commands
 ```
-
 
 Need to fill in the following
 - V6 vs V7
