@@ -60,12 +60,12 @@ The following is a list of files **exclusive** to the V7 CLI:
 ```
 
 
-##Refactored vs. Legacy Code
+## Refactored vs. Legacy Code
 
 The CLI architecture described above is our Refactored code. Our unrefactored Legacy code lives in the `cf` directory. Our legacy code does not follow our layered Command/Actor/API paradigm. Legacy commands are in the process of being refactored into the new architecture. 
 
-##CLI Timeline
+### CLI Timeline
 [[https://github.com/cloudfoundry/cli/blob/master/doc/cli-timeline.png]]
 
-##Layered Architecture
+### Layered Architecture
 [[https://github.com/cloudfoundry/cli/blob/master/doc/cli-layered-arch.png]]
