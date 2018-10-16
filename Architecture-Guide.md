@@ -11,6 +11,7 @@ The CF CLI `master` branch contains both the V6 and V7 CLIs:
 - Command Packages (Yellow): These packages manage the UX/UI logic for each individual command.
 - Actor Packages (Teal): These packages manage the business logic for the entire CLI. The V6 CLI actors are divided by Cloud Controller API version; the push and V2/V3 actors are required to mitigate the complexity of integrating the V2 and V3 API versions. The V7 CLI utilizes the V7 Actor package for V7 specific commands.
 - API Packages (Green): These packages manage the API requests made to the Cloud Controller/UAA/Networking/etc. These API requests do not contain any business logic; they are _simple_ abstractions of individual API requests.
+- Plugin Packages/Legacy Code (Red): These packages manage the CLI Plugin interface as well as the Legacy CLI code. The plugin interface **exclusively** talks to the Legacy Code, and the Legacy Code only interacts with the Cloud Controller V2 API, UAA API, and the Routing API.
 
 ## General Command Flow
 When a CLI command runs, the following process occurs to execute the requested action:
