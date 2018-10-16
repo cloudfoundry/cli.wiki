@@ -25,6 +25,7 @@ When a CLI command runs, the following process occurs to execute the requested a
    1. Calls appropriate Actor function(s) to perform command's action. (See step #5 for more information)
    1. Displays output of Actor methods depending on command's intent.
 1. When an Actor function is called, one or more API calls are made to the Cloud Controller, UAA, Networking API, etc. in order to perform the desired action. Any complex logic regarding the return of these APIs are handled within the Actor function, returning the final result of said API calls or an error indicating why the Actor function could not proceed.
+1. When a command has returned from it's execution, any changes to the CLI config are written to disk.
 
 
 ## V7 Exclusive Packages/Files
