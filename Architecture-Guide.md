@@ -58,3 +58,5 @@ The following is a list of files **exclusive** to the V7 CLI:
     │       └── help_common_display_v7.go # Different help list
     └── v7 # Over written V7 versions of V6 commands
 ```
+
+TODO: Refactor VS Legacy
