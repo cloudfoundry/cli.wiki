@@ -13,8 +13,19 @@ The CF CLI `master` branch contains both the V6 and V7 CLIs:
 - API Packages (Green): These packages manage the API requests made to the Cloud Controller/UAA/Networking/etc. These API requests do not contain any business logic; they are _simple_ abstractions of individual API requests.
 
 ## General Command Flow
-When a CLI command runs, the following process occurs to execute the provided command:
-1. parse in goflags
+When a CLI command runs, the following process occurs to execute the requested action:
+1. All the command line arguments (aka `os.Args`) are provided to the [go-flags](https://github.com/jessevdk/go-flags) package with the appropriate command list.
+1. Based on the `command` tag from the command list and the command line arguments, go-flags will instantiate the correct command struct, populating the `struct`'s fields based off of the provided `short`/`long` flags listed in the command `struct`'s tags.
+1. The command's `Setup` method is called with a preloaded UI and an in memory copy of the CLI config. This `Setup` method creates all the necessary API clients and Actors required for the command.
+1. The command's `Execute` method is called; the `Execute` method [generally] runs through the following:
+   1. Validates/sanitizes the user provided input.
+   1. API version checking based on provided input.
+   1. Verifies API targets based on command requirements.
+   1. Outputs "flavor" text to indicate to the user that desired action is about to be processed.
+   1. Calls appropriate Actor function(s) to perform command's action. (See step #5 for more information)
+   1. Displays output of Actor methods depending on command's intent.
+1. When an Actor function is called, one or more API calls are made to the Cloud Controller, UAA, Networking API, etc. in order to perform the desired action. Any complex logic regarding the return of these APIs are handled within the Actor function, returning the final result of said API calls or an error indicating why the Actor function could not proceed.
+
 
 ## V7 Exclusive Packages/Files
 Outside of the `command/common` package (which uses GoLang Build tags), the V7 CLI uses all the V6 packages with the addition of `actor/v3action` and `command/v7`:
