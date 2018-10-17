@@ -62,10 +62,4 @@ The following is a list of files **exclusive** to the V7 CLI:
 
 ## Refactored vs. Legacy Code
 
-The CLI architecture described above is our Refactored code. Our unrefactored Legacy code lives in the `cf` directory. Our legacy code does not follow our layered Command/Actor/API paradigm. Legacy commands are in the process of being refactored into the new architecture. 
-
-### CLI Timeline
-[[https://github.com/cloudfoundry/cli/blob/master/doc/cli-timeline.png]]
-
-### Layered Architecture
-[[https://github.com/cloudfoundry/cli/blob/master/doc/cli-layered-arch.png]]
+The CLI architecture described above is the Refactored code. The unrefactored Legacy Code lives in the `cf` directory and does not follow the layered Command/Actor/API paradigm. Legacy commands are in the process of being refactored into this new architecture. To determine which CLI command triggers the Legacy Code, the command will raise an `UnrefactoredCommandError` which is caught by `main.go`; once `main.go` catches the error, the command line arguments are rerun/reprocessed entirely through the Legacy Code.
