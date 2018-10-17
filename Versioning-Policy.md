@@ -51,22 +51,13 @@ For example, with these considerations, it was decided to remove code branches f
 
 ### CF CLI Minimum Supported Version
 
-In order to focus our resources on the most valuable features and bug fixes, the CF CLI team periodically announces the end of support for older Cloud Controller (CC) API versions. The current CF CLI is backwards compatible to CF 203 / CC API 1.23, from March 2015.
+In order to focus our resources on the most valuable features and bug fixes, the CF CLI team periodically announces the end of support for older Cloud Controller (CC) API versions. See the table below for the currently supported minimum.
 
 Going forward, we want to give users a more predictable annual cycle for cf CLI version support cut-offs so you can plan accordingly. We also want to tighten up this timeline so the CF CLI team can narrow its focus to fewer CC API versions without unduly disrupting your use of CF. 
 
 To this end, CF CLI will only maintain support as far back as the previous year’s CF Certification, and we've also add additional cushion to enable a more seamless upgrade process. Older CF CLI versions compatible with older CF releases will continue to be available. However, upon the new year, the first CLI release of that year will remove all code pertaining to unsupported releases. 
 
-
-Starting in 2018, CF CLI will only support:
-
-* Previous Year’s CF Certification: CF Certification 2017
-
-* CF Release in January 2017: v251 (CAPI Release: 1.15.0 (APIs 2.69.0 and 3.4.0)
-
-
-Starting in 2019, CF CLI will only support:
-
-* Previous Year’s CF Certification: CF Certification 2018
-
-* CF-Deployment Release in January 2018: v1.7.0. (CF Release in January 2018: v284) CAPI Release on January 1st, 2018: 1.46.0 (APIs 2.100.0 and 3.35.0)
+| Start of Support Window | Minimum CF Deployment/Release | Minimum Cloud Controller API Version | Minimum CAPI Release |
+|-------------------------|-------------------------------|--------------------------------------|----------------------|
+|Jan 1, 2018|CF Release v251|2.69.0/3.4.0|1.15.0|
+|Jan 1, 2019|CF Deployment v1.7.0/CF Release v284|2.100.0/3.35.0|1.46.0|
