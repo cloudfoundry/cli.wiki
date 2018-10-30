@@ -1,5 +1,3 @@
-**Page under construction.**
-
 # CF CLI Architecture Diagram
 The CF CLI `master` branch contains both the V6 and V7 CLIs:
 
