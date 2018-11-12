@@ -97,6 +97,12 @@ Unlike the initial feedback text, subsequent feedback does not require the resou
 
 * Idempotent command that doesn't actually run an operation, should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
 
+* Error message for when two flag options cannot be used together: 
+```
+Option '-s' requires CF API version 2.112.0 or higher. Your target is 2.69.0.
+FAILED
+```
+
 #### Output formats
 
 Command output is first and foremost optimized for human readers.
