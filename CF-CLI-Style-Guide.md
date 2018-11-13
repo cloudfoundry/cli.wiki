@@ -97,11 +97,22 @@ Unlike the initial feedback text, subsequent feedback does not require the resou
 
 * Idempotent command that doesn't actually run an operation, should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
 
-* Error message for when two flag options cannot be used together: 
+* When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. This is the error message we print for when two flag options cannot be used together: 
+```
+Incorrect Usage: The following arguments cannot be used together: -p, --assign-stack
+FAILED
+
+NAME:
+   update-buildpack - Update a buildpack
+...
+```
+
+* This is the output we print for the api minimum version error: 
 ```
 Option '-s' requires CF API version 2.112.0 or higher. Your target is 2.69.0.
 FAILED
 ```
+
 
 #### Output formats
 
