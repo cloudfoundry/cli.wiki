@@ -5,9 +5,10 @@ Before proceeding, please read the Cloud Foundry [Code of Conduct](https://www.c
 
 We currently only provide tar'd binaries of our edge builds:
 
-| | Mac OS X 64 bit | Windows 64 bit | Linux 64 bit |
-| :---------------: | :---------------: |:---------------:| :------------:|
-| Binaries | [tgz](https://cli.run.pivotal.io/edge?arch=macosx64&source=github) | [zip](https://cli.run.pivotal.io/edge?arch=windows64&source=github) | [tgz](https://cli.run.pivotal.io/edge?arch=linux64&source=github) |
+|                  | Mac OS X 64 bit        | Windows 64 bit           | Linux 64 bit           |
+| :--------------: | :--------------------: |:-----------------------: | :--------------------: |
+| v6 Binaries      | [tgz][binary-v6-macos] | [zip][binary-v6-windows] | [tgz][binary-v6-linux] |
+| v7-beta Binaries | [tgz][binary-v7-macos] | [zip][binary-v7-windows] | [tgz][binary-v7-linux] |
 
 # Repositories maintained by the CLI Team
 * [cli-plugin-repo](https://github.com/cloudfoundry/cli-plugin-repo/) - Site for hosting plugins
@@ -31,3 +32,10 @@ We currently only provide tar'd binaries of our edge builds:
 * [tools-cf-plugin](https://github.com/cloudfoundry-attic/tools-cf-plugin)
 * [sprout-cli](https://github.com/cloudfoundry-incubator/sprout-cli)
 * [diego-enabler](https://github.com/cloudfoundry-attic/Diego-Enabler) - Plugin to batch migrate apps to diego
+
+[binary-v6-linux]: https://cli.run.pivotal.io/edge?arch=linux64&source=github
+[binary-v6-macos]: https://cli.run.pivotal.io/edge?arch=macosx64&source=github
+[binary-v6-windows]: https://cli.run.pivotal.io/edge?arch=windows64&source=github
+[binary-v7-linux]: https://cli.run.pivotal.io/edge?version=v7&arch=linux64&source=github
+[binary-v7-macos]: https://cli.run.pivotal.io/edge?version=v7&arch=macosx64&source=github
+[binary-v7-windows]: https://cli.run.pivotal.io/edge?version=v7&arch=windows64&source=github
