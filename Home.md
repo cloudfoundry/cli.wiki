@@ -1,7 +1,11 @@
 Before proceeding, please read the Cloud Foundry [Code of Conduct](https://www.cloudfoundry.org/code-of-conduct/)!
 
 # Edge Binaries
-*These are the latest edge (nightly) builds of the CF CLI. These are primarily meant for testing purposes only. While these builds have gone through our entire testing pipeline, we cannot promise any form of stability or correctness within these builds.* **Use at your own risk!**
+_These are the latest edge (nightly) builds of the CF CLI.
+These are primarily meant for testing purposes only.
+While these builds have gone through our entire testing pipeline,
+we cannot promise any form of stability or correctness within these builds._
+**Use at your own risk!**
 
 We currently only provide tar'd binaries of our edge builds:
 
