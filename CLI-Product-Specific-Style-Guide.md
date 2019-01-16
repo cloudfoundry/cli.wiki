@@ -16,6 +16,7 @@ Because this document is meant to provide a snapshot of user-facing CLI output, 
 [Prompts](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#prompts) <br/>
 [How We Display Details About a Specific Resource - Table and Key Value Display](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-details-about-a-specific-resource) <br/>
 [Favor Text](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#flavor-text) <br/>
+[Progress Bars](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#progress-bars)
 
 
 ## Types of Happy Path Output We Display
@@ -143,7 +144,7 @@ Incorrect Usage: A space must be provided when an org is provided, but the '-s' 
      1. add a `TIP` - this is usually reserved for calling out other commands that will help them understand their error, or if there is additional actions they need to take, for example, restaging their app. See the flavor text section below for display information. 
 
 ```
-$ ./cf create-buildpack acceptance100 https://github.com/cloudfoundry/staticfile-buildpack/releases/download/v1.4.29/staticfile-buildpack-v1.4.29.zip 0 --enable
+$ cf create-buildpack acceptance100 https://github.com/cloudfoundry/staticfile-buildpack/releases/download/v1.4.29/staticfile-buildpack-v1.4.29.zip 0 --enable
 Creating buildpack acceptance100 as admin...
 
 Buildpack acceptance100 already exists without a stack.
