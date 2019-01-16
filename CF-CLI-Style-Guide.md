@@ -10,6 +10,9 @@ The purpose of this document is to promote a shared understanding of the user ex
 
 * The cf CLI team 
 
+**Note:** 
+- Because this document was published in 2018, some of the user-facing output examples may be out of date. If you are a contributor, please reference the CLI Product Specific Style Guide if you require specific and more up to date output examples. 
+
 # Mission Statement
 
 The cf CLI embodies the diversity, friendliness, and openness of the Cloud Foundry Community. The CLI strives to provide a consistent and predictable experience for end users of CF. 
