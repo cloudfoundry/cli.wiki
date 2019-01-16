@@ -6,7 +6,7 @@ Because this document is meant to provide a snapshot of user-facing CLI output, 
 
 **Note:** 
 - Where possible, these examples reference refactored CLI commands, which displays the newer CLI style of output. 
-- This document is a work in progress as we work to move toward consistency and predictability. 
+- This is a living document as the CLI team works toward consistency and predictability. 
 
 ## Table of Contents
 [Types of Happy Path Output We Display](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-happy-path-output) <br/>
