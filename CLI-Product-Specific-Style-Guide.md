@@ -161,7 +161,33 @@ FAILED
 
 
 ## How We Display New Lines
-- No space in the output message if one operation is being executed
+- No space in the output message if only **one** resource is being created/updated; if the output contains a `TIP`, a new line should separate `OK` and the `TIP`
+```
+$ cf create-user bar user
+Creating user bar...
+OK
+
+TIP: Assign roles with 'cf set-org-role' and 'cf set-space-role'.
+```
+- If **multiple** resources are being created/updated (in this example `buildpack` and `stack`):
+```
+$ cf update-buildpack abby-delete-delete --assign-stack windows2012R2 -i 1
+Assigning stack windows2012R2 to abby-delete-delete as admin...
+
+Updating buildpack abby-delete-delete with stack windows2012R2 as admin...
+OK
+```
+- If **multiple** resources are being created/updated **AND** multiple operations are invoked (in this example, `buildpack` is being renamed, `stack` is being reassigned, and the `buildpack` position is updated:
+```
+$ ./cf update-buildpack old_buildpack -p ~/Downloads/modstatic --rename new_buildpack --assign-stack cflinuxfs2 -i 5`
+Renaming buildpack old_buildpack to new_buildpack in org bar / space dodo as admin...
+
+Assigning stack cflinuxfs2 to new_buildpack as admin...
+
+Updating buildpack new_buildpack with stack cflinuxfs2 as admin...
+OK
+```
+
 - Display newline between flavor text and tip, flavor text and table
 - Do not display newline between flavor text and error.
 
@@ -183,7 +209,7 @@ $ cf scale nora -k 256m
 This will cause the app to restart. Are you sure you want to scale nora?>
 ```
 ```
-Abbys-MBP-2:dora achau$ ./cf delete-org org1
+$ cf delete-org org1
 Really delete the org org1, including its spaces, apps, service instances, routes, private domains and space-scoped service brokers? [yN]: y
 Deleting org org1 as admin...
 OK
@@ -224,7 +250,18 @@ description:   Cloud Foundry Linux-based filesystem
 - for `TIP`, if we specify a command for them to run, the command should be blue. The resource they are attempting to update should also be in blue. (see the TIP for `cf create-buildpack` without specifying a stack name)
 
 
+### Progress Bars
+```
+$ cf create-buildpack abby ~/Downloads/modstatic.zip  1
+Creating buildpack abby as admin...
+OK
 
+Uploading buildpack abby as admin...
+ 170 B / 170 B [==============================================================================================================================================================================================================================================================================================================================================] 100.00% 1s
+
+Done uploading
+OK
+```
 
 
 ## Commands that allow you to retrieve a list when you are not targeted
