@@ -1,8 +1,10 @@
 # Product Style Guide
 
-This document is meant to provide a snapshot of user-facing CLI output. The goal of this guide is to provide Contributors with an easy-to-reference document to promote product consistency. 
+The goal of this guide is to provide Contributors with an easy-to-reference document to promote product consistency. Because this document is meant to provide a snapshot of user-facing CLI output, please also reference the main [CF CLI Style Guide](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide) for more in depth information. 
 
-**Note:** Where possible, these examples reference refactored CLI commands, which displays the newer CLI style of output. 
+**Note:** 
+- Where possible, these examples reference refactored CLI commands, which displays the newer CLI style of output. 
+- This document is a work in progress as we work to move toward consistency and predictability. 
 
 ## Types of happy path messages we display
 ### Creating a resource
