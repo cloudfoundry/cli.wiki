@@ -8,7 +8,17 @@ Because this document is meant to provide a snapshot of user-facing CLI output, 
 - Where possible, these examples reference refactored CLI commands, which displays the newer CLI style of output. 
 - This document is a work in progress as we work to move toward consistency and predictability. 
 
-## Types of happy path messages we display
+## Table of Contents
+[Types of Happy Path Output We Display](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-happy-path-output) <br/>
+[Types of Sad Path Output We Display (error cases](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-sad-path-output-we-display-error-cases) <br/>
+[How We Display New Lines](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-new-lines) <br/>
+[How Do We Display Enabling a Resource](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-new-lines) <br/>
+[Prompts](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#prompts) <br/>
+[How We Display Details About a Specific Resource - Table and Key Value Display](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-details-about-a-specific-resource) <br/>
+[Favor Text](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#flavor-text) <br/>
+
+
+## Types of Happy Path Output We Display
 ### Creating a resource
 ```
 $ ./cf create-org abby3
@@ -40,12 +50,18 @@ Updating buildpack delete-me with stack cflinuxfs2 as admin...
 OK
 ```
 
+### Deleting a resource
+```
+$ cf delete-space delete
+Really delete the space delete? [yN]: y
+Deleting space delete in org bar as admin...
+OK
+```
 
 
 
 
-
-## Types of error messages we display
+## Types of Sad Path Output We Display (error cases)
 
 ### Flags that cannot be used together (exit `1`)
 ```
@@ -144,12 +160,12 @@ FAILED
 
 
 
-## How we display new lines
-
+## How We Display New Lines
+- No space in the output message if one operation is being executed
 - Display newline between flavor text and tip, flavor text and table
 - Do not display newline between flavor text and error.
 
-## How do we display enabling a resource
+## How Do We Display Enabling a Resource
 ```
 $ ./cf enable-org-isolation abby persistent_isolation_segment
 Enabling isolation segment persistent_isolation_segment for org abby as admin...
@@ -157,15 +173,25 @@ OK
 ```
 
 
-## If a command will incur app downtime, we should add a prompt:
+## Prompts
+- Display them if a command will incur app downtime or if running the command is destructive (deletes more than one resource (examples include `delete-org`)
+- Commands which display a prompt can and do include a `--force` flag, giving the user the ability to override the prompt
+
 ```
 $ cf scale nora -k 256m
 
 This will cause the app to restart. Are you sure you want to scale nora?>
 ```
+```
+Abbys-MBP-2:dora achau$ ./cf delete-org org1
+Really delete the org org1, including its spaces, apps, service instances, routes, private domains and space-scoped service brokers? [yN]: y
+Deleting org org1 as admin...
+OK
+```
 
 
-## How we display details about a specific resource 
+## How We Display Details About a Specific Resource (Table and Key Value)
+
 ### This can be displayed as a key value:
 ```
 $ cf org abby
@@ -205,7 +231,6 @@ description:   Cloud Foundry Linux-based filesystem
 - cf orgs
 
 
-## Commands should be idempotent and exit `0`
-- cf enable-feature-flag
+
 
 
