@@ -10,7 +10,7 @@ Because this document is meant to provide a snapshot of user-facing CLI output, 
 
 ## Table of Contents
 [Types of Happy Path Output We Display](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-happy-path-output) <br/>
-[Types of Sad Path Output We Display (error cases](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-sad-path-output-we-display-error-cases) <br/>
+[Types of Sad Path Output We Display (error cases)](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-sad-path-output-we-display-error-cases) <br/>
 [How We Display New Lines](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-new-lines) <br/>
 [How Do We Display Enabling a Resource](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-new-lines) <br/>
 [Prompts](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#prompts) <br/>
