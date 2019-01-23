@@ -94,7 +94,7 @@ Unlike the initial feedback text, subsequent feedback does not require the resou
 
     * All errors and warnings should go to STDERR, and should be in plain text
 
-* Outside of flavour text, we avoid displaying colours unless they are headers/keys. In some critical cases, we display colour: for example, if you have an app that's down we show status and instances in color. 
+* Outside of flavor text, we avoid displaying colors unless they are headers/keys. In some critical cases, we display color: for example, if you have an app that's down we show status and instances in color. 
 
 * Fields, rows, headers, should not disappear - if it exists, it should always display (if we decide to add a column, for example) - for scripting reasons we should stay consistent
 
@@ -324,7 +324,7 @@ Environment variables are only used in select cases, and used sparsely - at time
 
 ## Machine Output Format
 
-Make sure when not in a tty session, do not output colours. All other output should be identical. Moving forward, we will attempt to make this easier to parse. 
+Make sure when not in a tty session, do not output colors. All other output should be identical. Moving forward, we will attempt to make this easier to parse. 
 
 ## Tables or Key/Value Pairs
 
@@ -417,7 +417,7 @@ Guideline
 
 * Do bold headers
 
-* Don't add flavour text to anything outside of flavour text:
+* Don't add flavor text to anything outside of flavor text:
  - intro text - org, space, role, user are in blue
  - `cf push` - app name is in blue in output 
  - `OK` is green
