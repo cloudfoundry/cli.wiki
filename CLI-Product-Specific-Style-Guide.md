@@ -32,6 +32,21 @@ OK
 TIP: Use 'cf target -o "abby3"' to target new org
 ```
 
+### Creating a resource (if it is a multi-step process)
+
+```
+$ cf create-buildpack v3-delete13 ~/Downloads/modstatic 1
+Creating buildpack v3-delete13 as admin...
+OK
+
+Uploading buildpack v3-delete13 as admin...
+ 12.16 MiB / 12.16 MiB [=======================================================================================================] 100.00% 2s
+OK
+
+Processing uploaded buildpack v3-delete13...
+OK
+```
+
 ### Reading a resource
 ```
 $ ./cf stacks
