@@ -156,24 +156,39 @@ Incorrect Usage: A space must be provided when an org is provided, but the '-s' 
   1. if the CLI is required to wrap the error message for some reason, then ensure you detail the exact error: 
      1. identify where in the command the validation failed
      1. provide a helpful message so that they can fix the issue
-     1. add a `TIP` - this is usually reserved for calling out other commands that will help them understand their error, or if there is additional actions they need to take, for example, restaging their app. See the flavor text section below for display information. 
+
+
+##TIPS
+     - Add a `TIP` - this is usually reserved for calling out other commands that will help them understand their error, or if there is additional actions they need to take, for example, restaging their app. 
+     - for `TIP`, if we specify a command for them to run, the command should be in single quotes. The resource they are attempting to update should also be in blue and single quotes. 
 
 ```
-$ cf create-buildpack acceptance100 https://github.com/cloudfoundry/staticfile-buildpack/releases/download/v1.4.29/staticfile-buildpack-v1.4.29.zip 0 --enable
-Creating buildpack acceptance100 as admin...
+$ cf create-buildpack v3-delete12 ~/Downloads/modstatic 1
+Creating buildpack v3-delete12 as admin...
+OK
 
-Buildpack acceptance100 already exists without a stack.
+Uploading buildpack v3-delete12 as admin...
+ 12.16 MiB / 12.16 MiB [========================================================================================================] 100.00% 1s
+OK
 
-TIP: Use 'cf buildpacks' and 'cf delete-buildpack' to delete buildpack acceptance100 without a stack.
-```
+Processing uploaded buildpack v3-delete12...
+OK
+wlan-10-81-130-246:dora achau$ ./cf7 create-buildpack v3-delete12 ~/Downloads/modstatic 1
+Creating buildpack v3-delete12 as admin...
+OK
 
-```
-$ cf create-service overview-service simple no-permsmy-instance-noper -c valid.json -t "{no,error}"
+Uploading buildpack v3-delete12 as admin...
+ 12.16 MiB / 12.16 MiB [========================================================================================================] 100.00% 2s
+OK
 
-Invalid configuration provided for -c flag. Please provide a valid JSON object or path to a file containing a valid JSON object.
+Processing uploaded buildpack v3-delete12...
+
+The buildpack name v3-delete12 is already in use for the stack cflinuxfs2
+
+TIP: Buildpack  'v3-delete12' with a nil stack has been created. Use 'delete-buildpack' or 'cf update-buildpack' to delete or modify the buildpack.
+
 FAILED
 ```
-
 
 
 ## How We Display New Lines
@@ -263,7 +278,7 @@ description:   Cloud Foundry Linux-based filesystem
 - flavour text highlights the resource being retrieved and who the user is
 - we display flavor text for output information for `resource`, `org` name, `space` name, and `user`
 - for tables, no color for the table itself. The headers are in white and in bold. 
-- for `TIP`, if we specify a command for them to run, the command should be blue. The resource they are attempting to update should also be in blue. (see the TIP for `cf create-buildpack` without specifying a stack name)
+
 
 
 ### Progress Bars
