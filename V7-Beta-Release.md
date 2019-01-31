@@ -1,3 +1,7 @@
+# Release Notes
+
+<!-- release-notes-next -->
+
 INFO
 
 
