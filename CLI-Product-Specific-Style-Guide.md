@@ -274,7 +274,7 @@ description:   Cloud Foundry Linux-based filesystem
 ```
 
 ### Providing filters to a list command:
-- A few commands allow you to filter a list if you provide flag options. The list that is returned must satisfy **ALL** given requirements. If not all requirements are met, the command should return an empty list. 
+- A few commands (`service-access`) allow you to filter a list if you provide flag options. The list that is returned must satisfy **ALL** given requirements. If not all requirements are met, the command should return an empty list. 
 
 
 ## Flavor Text
