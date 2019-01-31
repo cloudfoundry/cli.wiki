@@ -158,7 +158,7 @@ Incorrect Usage: A space must be provided when an org is provided, but the '-s' 
      1. provide a helpful message so that they can fix the issue
 
 
-##TIPS
+## TIPS
      - Add a `TIP` - this is usually reserved for calling out other commands that will help them understand their error, or if there is additional actions they need to take, for example, restaging their app. 
      - for `TIP`, if we specify a command for them to run, the command should be in single quotes. The resource they are attempting to update should also be in blue and single quotes. 
 
