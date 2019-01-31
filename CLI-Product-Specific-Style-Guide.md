@@ -163,17 +163,7 @@ Incorrect Usage: A space must be provided when an org is provided, but the '-s' 
      - for `TIP`, if we specify a command for them to run, the command should be in single quotes. The resource they are attempting to update should also be in blue and single quotes. 
 
 ```
-$ cf create-buildpack v3-delete12 ~/Downloads/modstatic 1
-Creating buildpack v3-delete12 as admin...
-OK
-
-Uploading buildpack v3-delete12 as admin...
- 12.16 MiB / 12.16 MiB [========================================================================================================] 100.00% 1s
-OK
-
-Processing uploaded buildpack v3-delete12...
-OK
-wlan-10-81-130-246:dora achau$ ./cf7 create-buildpack v3-delete12 ~/Downloads/modstatic 1
+$ ./cf create-buildpack v3-delete12 ~/Downloads/modstatic 1
 Creating buildpack v3-delete12 as admin...
 OK
 
