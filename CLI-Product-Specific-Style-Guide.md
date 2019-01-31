@@ -247,7 +247,7 @@ OK
 ```
 
 
-## How We Display Details About a Specific Resource (Table and Key Value)
+## How We List/Display Details About a Specific Resource (Table and Key Value)
 
 ### This can be displayed as a key value:
 ```
@@ -272,6 +272,9 @@ Getting info for stack cflinuxfs2 as admin...
 name:          cflinuxfs2
 description:   Cloud Foundry Linux-based filesystem
 ```
+
+### Providing filters to a list command:
+- A few commands allow you to filter a list if you provide flag options. The list that is returned must satisfy **ALL** given requirements. If not all requirements are met, the command should return an empty list. 
 
 
 ## Flavor Text
