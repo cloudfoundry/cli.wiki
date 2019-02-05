@@ -61,6 +61,7 @@ The following services commands were removed from v7 CLI for the following reaso
 
 
 ## CF PUSH
+- We are still building `cf push` and so this release is missing some core `push` functionality including flag parity, and some manifest properties (docker, path, multiple app support) is not yet supported. 
 - `--health-check-type none` removed from `cf push` in favor of `--health-check-type process` [story](https://www.pivotaltracker.com/story/show/159289869)
 (https://www.pivotaltracker.com/story/show/159289266)
 - Pushing with the `--no-route` flag no longer unbinds all existing routes associated with the application; now using `no-route` only skips route creation [story](https://www.pivotaltracker.com/story/show/158702837)
