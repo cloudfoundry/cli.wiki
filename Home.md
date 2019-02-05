@@ -7,14 +7,14 @@ While these builds have gone through our entire testing pipeline,
 we cannot promise any form of stability or correctness within these builds._
 **Use at your own risk!**
 
-**Important Note**: The CF CLI v7-beta binaries are currently in the process of development and are therefore dynamic in nature - features and commands are subject to change. We welcome feedback on the beta releases - reach us via email (cf-cli-eng@pivotal.io) or on Cloud Foundry Slack (#v3-acceleration-team). 
+
 
 We currently only provide tar'd binaries of our edge builds:
 
 |                  | Mac OS X 64 bit        | Windows 64 bit           | Linux 64 bit           |
 | :--------------: | :--------------------: |:-----------------------: | :--------------------: |
 | v6 Binaries      | [tgz][binary-v6-macos] | [zip][binary-v6-windows] | [tgz][binary-v6-linux] |
-| v7-beta Binaries | [tgz][binary-v7-macos] | [zip][binary-v7-windows] | [tgz][binary-v7-linux] |
+
 
 # Repositories maintained by the CLI Team
 * [cli-plugin-repo][] -
