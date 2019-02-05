@@ -100,7 +100,7 @@ help text for the command
   - `cf unset-env`
     - no changes
   - `cf set-health-check`
-    - supports a new `--process` flag so that app developers can scale select an app process to scale (Default: web)
+    - supports a new `--process` flag so that app developers can select which app process the health check belongs to. (Default: web)
     - supports a new `--invocation-timeout` flag, allowing app devs to set per invocation timeouts for http and port health checks for individual health checks
   - `cf get-health-check`
     - the output has been updated to a table instead of a key value display so that users can more easily view related information including details about invocation timeout
