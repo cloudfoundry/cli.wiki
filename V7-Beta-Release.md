@@ -1,5 +1,7 @@
 # 7.0.0-beta.12
 
+**Important Note**: The CF CLI v7-beta binaries are currently in the process of development and are therefore dynamic in nature - features and commands are subject to change. We welcome feedback on the beta releases - reach us via email (cf-cli-eng@pivotal.io) or on Cloud Foundry Slack (#v3-acceleration-team). 
+
 ## Package Manager Installation
 - [homebrew](https://github.com/cloudfoundry/cli#installing-using-a-package-manager) - Note: `cf7-cli` is the formula name for the V7 Beta.
 
