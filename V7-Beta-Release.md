@@ -14,7 +14,104 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.12&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.12&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
 
----
+As the V7 CLI is currently under development, we've attempted to list any (major or minor) changes here so that app developers can track any changes which might impact their workflows and deployment strategies. However, since we are supporting a new V3 CC API, there may be additional behavioral changes we have not noted. For instance, in V3, deleting an app is now done asynchronously. 
+
+## Backwards Compatibility
+So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.12` is an edge release of the CC API: `capi-1.77.0-rc.17-4ad377`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
+
+## Commands now backed by the V3 API
+- `cf stacks` [V3 API documentation](http://v3-apidocs.cloudfoundry.org/version/3.66.0/index.html#stacks)
+- buildpacks-related commands (`create-buildpack`, `update-buildpack`, `delete-buildpack`)
+
+## Commands removed from v7 CLI 
+- `cf rename-buildpack` has been removed in favour of a new `--rename` flag which has been added to `cf update-buildpack` [story](https://www.pivotaltracker.com/story/show/163073636)
+- `cf files` removed since the command only worked with [DEAs](https://www.cloudfoundry.org/blog/eol-timeline-for-legacy-dea-backend/), which has no longer been supported since 2016
+
+The following services commands were removed from v7 CLI for the following reason: these commands were for interacting with service brokers that implemented the V1 Broker API, which has not been supported since at least January 2015:
+- `cf create-service-auth-token`
+- `cf delete-service-auth-token`
+- `cf update-service-auth-token`
+- `cf service-auth-tokens`
+- `cf migrate-service-instances`
+
+
+
+
+## Deprecated manifest properties have been removed in V7
+- in CF CLI [`v6.34.0`](https://www.pivotaltracker.com/story/show/163439025), several manifest-related features and properties were deprecated, in CLI `V7` deprecated properties `domain`, `domains`, `host`, `hosts`, and `no-hostname` have been removed in favor of `routes`
+- removed `health-check-type: none`, which was [deprecated](https://github.com/cloudfoundry/cli/releases/tag/v6.24.0) since at least February 2017 in favor of using `health-check-type: process`
+
+
+## CLI no longer ignores additional arguments
+- when additional arguments are provided to CLI commands, the CLI exits `1` and provides a useful error message. For additional background regarding this change, see the release notes for [`CLI v6.42.0`](https://github.com/cloudfoundry/cli/releases/tag/v6.42.0).  [story](https://www.pivotaltracker.com/story/show/162975536)
+
+
+## Manifest related changes:
+- if using `cf create-app-manifest` to download the manifest, the manifest now includes default information for app processes [story](https://www.pivotaltracker.com/story/show/158081564)
+  - the disk default is not in megabytes instead of gigabytes
+  - `health-check-type` now appears for each process
+
+
+## Exit codes
+- `create-buildpack` now exits with `1` if you attempt to create a buildpack and stack association which already exists **AND** a database entry for buildpack with a `nil` stack association **is created** in the CC API. An improved error message is outputted to help users update or delete the database entry for the buildpack with a `nil` stack
+- `create-buildpack` exits with `1` if attempting to create a buildpack with a `nil` stack and a buildpack with a `nil` stack already exists
+
+
+
+
+## CF PUSH
+- `--health-check-type none` removed from `cf push` in favor of `--health-check-type process` [story](https://www.pivotaltracker.com/story/show/159289869)
+(https://www.pivotaltracker.com/story/show/159289266)
+- Pushing with the `--no-route` flag no longer unbinds all existing routes associated with the application; now using `no-route` only skips route creation [story](https://www.pivotaltracker.com/story/show/158702837)
+- Applying a manifest to an app is now done at a space level, rather than at the app level. This change should not impact user-facing behavior.  [story](https://www.pivotaltracker.com/story/show/162514867)
+
+## CF Buildpacks
+- updated `cf buildpacks` table display to reorder columns for clarity [story](https://www.pivotaltracker.com/story/show/162358194)
+- removed `--enable` from the `create-buildpack` command as creating a buildpack by default enables it, and there is no supported way to disable a buildpack upon creation [story](https://www.pivotaltracker.com/story/show/162400828)
+- `cf update-buildpack` now supports use of `--path` and `--unlock` so that users can upload new bits and simultaneously unlock their buildpack [story](https://www.pivotaltracker.com/story/show/162358227)
+- now using `cf update-buildpack` with `assign-stack` if you only have one buildpack with that name results in an idempotent response, previously the command would error and exit `1` [story](https://www.pivotaltracker.com/story/show/162358227)
+- changes to output text to promote consistency and to provide a `TIP` where it is helpful to do so
+
+
+## Global changes to v3 prefixed commands:
+- removal of experimental text and warnings
+- all previously prefixed commands (see list below) are now all backed by the v3 API
+output for all commands now are consistent with our style guide
+- polling information for certain commands have been either reduced or removed for a cleaner user experience
+- Changes to these commands include: 
+  - `cf env` 
+    - changes include cleaning up the output such that `OK` and environmental variables are outputted as per our style guide
+help text for the command
+  - `cf set-env`
+    - no changes
+  - `cf delete`
+    - currently does not support the `-r` flag. We plan to support this flag in a future beta release 
+  - `cf scale`
+    - supports a new `--process` flag so that app developers can scale select an app process to scale (Default: web)
+    - the output for this command has been updated to the app view, allowing app devs to instantly view app details
+    - no longer outputs information about app starting and command information
+    - polling information has been removed including app starting and running information and command-related output; now users can obtain this information from viewing the app details which is now outputted for this command
+  - `cf ssh`
+    - supports a new `--process` flag (to specify the app process) and a new environmental variable `all_proxy=` (to specify a proxy server to enable proxying for all requests)
+  - `cf unset-env`
+    - no changes
+  - `cf set-health-check`
+    - supports a new `--process` flag so that app developers can scale select an app process to scale (Default: web)
+    - supports a new `--invocation-timeout` flag, allowing app devs to set per invocation timeouts for http and port health checks for individual health checks
+  - `cf get-health-check`
+    - the output has been updated to a table instead of a key value display so that users can more easily view related information including details about invocation timeout
+
+
+## UX Changes
+- Updated command output for clarity
+- Updated commands to display the new "refactored" style including standardizing UI output (for example, warnings and errors will consistently be outputted to stderr instead of stdout, no flavor text in table display, reordering of error messages)
+- Long form flags have been added to commands with their short form counterparts
+
+
+
+## Minor Enhancements
+
+- `cf target` now displays the `V3` API version you are targeted to, `V2` API information is no longer displayed [story](https://www.pivotaltracker.com/story/show/159704266)
+
  
