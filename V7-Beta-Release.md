@@ -77,7 +77,7 @@ The following services commands were removed from v7 CLI for the following reaso
 - changes to output text to promote consistency and to provide a `TIP` where it is helpful to do so
 
 
-## Global changes to v3 prefixed commands:
+## Changes to v3 prefixed commands:
 - removal of experimental text and warnings
 - all previously prefixed commands (see list below) are now all backed by the v3 API
 output for all commands now are consistent with our style guide
