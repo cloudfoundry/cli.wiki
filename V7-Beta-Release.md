@@ -1,5 +1,7 @@
 # 7.0.0-beta.13
 
+**Important Note**: The CF CLI v7-beta binaries are currently in the process of development and are therefore dynamic in nature - features and commands are subject to change. We welcome feedback on the beta releases - reach us via email (cf-cli-eng@pivotal.io) or on Cloud Foundry Slack (#v3-acceleration-team). 
+
 ## Package Manager Installation
 - [homebrew](https://github.com/cloudfoundry/cli#installing-using-a-package-manager) - Note: `cf7-cli` is the formula name for the V7 Beta.
 
@@ -14,7 +16,10 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.13&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.13&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
+- No Changes
+
+## Backwards Compatibility
+So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.13` is an edge release of the CC API: `capi-1.77.0-rc.23-850836`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
 
 ---
 # 7.0.0-beta.12
