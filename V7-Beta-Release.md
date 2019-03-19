@@ -21,7 +21,7 @@
 - Push supports manifests with multiple private docker images with the same password ([story](https://www.pivotaltracker.com/story/show/164314371))
 
 ## Backwards Compatibility
-So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.16` is an edge release of the CC API: `capi-1.78.0-rc.43-871337`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
+So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.16` is an edge release of the CC API: `capi-1.79.0-rc.35-6e675c`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
 
 ---
 # 7.0.0-beta.16
