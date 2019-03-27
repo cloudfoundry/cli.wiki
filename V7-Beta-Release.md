@@ -1,5 +1,7 @@
 # 7.0.0-beta.18
 
+**Important Note**: The CF CLI v7-beta binaries are currently in the process of development and are therefore dynamic in nature - features and commands are subject to change. We welcome feedback on the beta releases - reach us via email (cf-cli-eng@pivotal.io) or on Cloud Foundry Slack (#v3-acceleration-team). 
+
 ## Package Manager Installation
 - [homebrew](https://github.com/cloudfoundry/cli#installing-using-a-package-manager) - Note: `cf7-cli` is the formula name for the V7 Beta.
 
@@ -14,7 +16,15 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.18&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.18&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
+- Application manifests support pushing public docker images ([story](https://www.pivotaltracker.com/story/show/160967870))
+- Application manifests support paths to application source  ([story](https://www.pivotaltracker.com/story/show/162562575))
+- Application manifests support the `no-route` property ([story](https://www.pivotaltracker.com/story/show/163040937))
+- Push uses resource matching to speed up pushing the same files multiple times ([story](https://www.pivotaltracker.com/story/show/161830343))
+- Push detects manifests in current directory ending with `.yaml` extension ([story](https://www.pivotaltracker.com/story/show/164821411))
+- Push detects manifests ending with `.yaml` extension in directory specified by `-f` flag ([story](https://www.pivotaltracker.com/story/show/164821372))
+
+## Backwards Compatibility
+So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.18` is an edge release of the CC API: `capi-1.79.0-rc.58-30b9d1`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
 
 ---
 # 7.0.0-beta.17
@@ -40,7 +50,7 @@
 - Push supports manifests with multiple private docker images with the same password ([story](https://www.pivotaltracker.com/story/show/164314371))
 
 ## Backwards Compatibility
-So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.16` is an edge release of the CC API: `capi-1.79.0-rc.35-6e675c`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
+So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.17` is an edge release of the CC API: `capi-1.79.0-rc.35-6e675c`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
 
 ---
 # 7.0.0-beta.16
