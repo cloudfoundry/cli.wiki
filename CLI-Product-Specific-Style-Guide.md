@@ -108,6 +108,7 @@ FAILED
 ```
 $ cf org nope
 Getting info for org nope as admin...
+
 Organization 'nope' not found.
 FAILED
 ```
