@@ -61,7 +61,7 @@ Commands that make API calls first give the user feedback that they are about to
 
 5. A final "..." to indicate more output is coming.
 
-6. A short "OK", after which the command exits with exit code 0.
+6. For "Create"/"delete" and "update" commands a short "OK", after which the command exits with exit code 0.
 
 7. The result of the action (information in table and/or key-value lists)
 
