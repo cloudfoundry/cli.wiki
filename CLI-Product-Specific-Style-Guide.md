@@ -224,8 +224,14 @@ OK
 ## Prompts
 - Display them if a command will incur app downtime or if running the command is destructive (deletes more than one resource (examples include `delete-org`)
 - Commands which display a prompt can and do include a `--force` flag, giving the user the ability to override the prompt
-
 ```
+$ ./cf7 delete-org delete
+Really delete the org delete, including its spaces, apps, service instances, routes, private domains and space-scoped service brokers? [yN]: y
+Deleting org delete as admin...
+OK
+```
+
+
 $ cf scale nora -k 256m
 
 This will cause the app to restart. Are you sure you want to scale nora?>
