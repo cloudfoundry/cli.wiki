@@ -232,18 +232,6 @@ OK
 ```
 
 
-$ cf scale nora -k 256m
-
-This will cause the app to restart. Are you sure you want to scale nora?>
-```
-```
-$ cf delete-org org1
-Really delete the org org1, including its spaces, apps, service instances, routes, private domains and space-scoped service brokers? [yN]: y
-Deleting org org1 as admin...
-OK
-```
-
-
 ## How We List/Display Details About a Specific Resource (Table and Key Value)
 
 ### This can be displayed as a key value:
