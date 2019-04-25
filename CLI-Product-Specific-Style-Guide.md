@@ -2,8 +2,6 @@
 
 The goal of this guide is to provide Contributors with an easy-to-reference document to promote product consistency. This document is meant for Contributors to CLI to reference when creating and updating CLI command output.
 
-Because this document is meant to provide a snapshot of user-facing CLI output, please also reference the main [CF CLI Style Guide](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide) for more in depth information. 
-
 **Note:** 
 - Where possible, these examples reference refactored CLI commands, which displays the newer CLI style of output. 
 - This is a living document as the CLI team works toward consistency and predictability. 
@@ -32,6 +30,7 @@ OK
 TIP: Use 'cf target -o "abby3"' to target new org
 ```
 
+
 ### Creating a resource (if it is a multi-step process)
 
 ```
@@ -44,6 +43,14 @@ Uploading buildpack v3-delete13 as admin...
 OK
 
 Processing uploaded buildpack v3-delete13...
+OK
+```
+
+### Creating **AND** updating a resource (usurp commands)
+- Do not print the environment variable or the labels being set in the output, especially for the former which might contain sensitive data. 
+- Examples of these commands: `cf set-env`, `cf set-label`:
+```
+Setting label(s) for app dodo in org odod / space development as achau@pivotal.io...
 OK
 ```
 
