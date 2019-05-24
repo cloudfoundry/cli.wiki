@@ -17,6 +17,12 @@ The goal of this guide is to provide Contributors with an easy-to-reference docu
 [Progress Bars](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#progress-bars)
 
 
+## How Do We Display Color
+- `resource name`, `org name`, `space name`, and `user name` in cyan
+- `Ok` in green flavor text
+- `Fail` in red flavor text
+
+
 ## Types of Happy Path Output We Display
 ### Creating a resource
 ```
