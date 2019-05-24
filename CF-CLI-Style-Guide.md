@@ -21,7 +21,7 @@ The cf CLI embodies the diversity, friendliness, and openness of the Cloud Found
 
 The following section describes the patterns we consider to be best practices for the cf CLI user experience. While not every existing command follows all of these patterns, our intent is to revise existing commands and create new commands so that they do.
 
-* When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). 	
+* When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). Per Semver, backwards compatibility should be maintained for minor releases, not necessarily for major releases. 	
 
 * Any updates or new commands must be optional additive or fully **transparent** to the 	user with all changes behind the scenes. It must also provide system feedback. 	
 
@@ -53,19 +53,19 @@ Commands that make API calls first give the user feedback that they are about to
 
 1. The action about to take place;
 
-2. The resource it is taken on (when applicable);
+2. The resource it is taken on (when applicable and in cyan flavor text);
 
-3. The org and space the resource is in (when applicable);
+3. The org and space the resource is in (when applicable and in cyan flavor text);
 
-4. The identity (username) assumed on the remote system for the API call;
+4. The identity (username) assumed on the remote system for the API call (when applicable and in cyan flavor text);
 
 5. A final "..." to indicate more output is coming.
 
 6. For "Create"/"delete" and "update" commands a short "OK", after which the command exits with exit code 0.
 
-7. The result of the action (information in table and/or key-value lists)
+7. Output to the user to indicate a subsequent process or step that is about to/should be initiated to confirm the state of the operation. 
 
-8. (Start message/tip of a subsequent process or step that is about to/should be initiated.)
+8. Optionally, a `TIP` to indicate which commands to run next and/or a list command that can be retrieved in a subsequent system call in a table and/or key-value display. Add a `TIP` if the operation, for some reason, is not as transparent to the user as it should be - an example of this is the `update-buildpack` command, which unbeknownst to the user, can create a buildpack resource with a nil stack.
 
 ### Outputs
 
