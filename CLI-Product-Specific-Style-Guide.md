@@ -120,6 +120,7 @@ FAILED
 
 ### User is logged in but not targeted to an org (exit `1`)
 ```
+$ cf bind-route-service domain foo
 No org and space targeted, use 'cf target -o ORG -s SPACE' to target an org and space
 ```
 
