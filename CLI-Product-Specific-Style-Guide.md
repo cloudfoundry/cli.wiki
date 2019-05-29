@@ -118,6 +118,11 @@ Not logged in. Use 'cf login' to log in.
 FAILED
 ```
 
+### User is logged in but not targeted to an org (exit `1`)
+```
+No org and space targeted, use 'cf target -o ORG -s SPACE' to target an org and space
+```
+
 ### Providing resource that does not exist/not accessible due to permissions (exit `1`)
 ```
 $ cf org nope
@@ -126,6 +131,7 @@ Getting info for org nope as admin...
 Organization 'nope' not found.
 FAILED
 ```
+
 
 
 ```
