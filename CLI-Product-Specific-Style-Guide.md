@@ -270,6 +270,9 @@ isolation segments:
 
 ### This can also be displayed as a table:
 - `name` is used as a column for the resource
+- column headers are lower case
+- headers are in white text, bolded
+- alphabetize the list
 - we do not display the `OK` message
 - if this is a minor or point release, do not add a new column in the middle of a table; it must be added as the last column in the sequence
 ```
