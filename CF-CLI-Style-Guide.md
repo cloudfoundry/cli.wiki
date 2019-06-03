@@ -50,10 +50,7 @@ The following sequence of commands and output shows examples of how the cf CLI d
 <img src="https://www.dropbox.com/s/6zhvd4eyopy0v2d/sequence%20commands.png?raw=1" />
 
 
-
-
-
-Commands that make API calls first give the user feedback that they are about to start something:
+Commands which act on resources that make API calls first give the user feedback that they are about to start something:
 
 1. The action about to take place;
 
@@ -71,6 +68,9 @@ Commands that make API calls first give the user feedback that they are about to
 
 8. Optionally, a `TIP` to indicate which commands to run next and/or a list command that can be retrieved in a subsequent system call in a table and/or key-value display. Add a `TIP` if the operation, for some reason, is not as transparent to the user as it should be - an example of this is the `update-buildpack` command, which unbeknownst to the user, can create a buildpack resource with a nil stack.
 
+**Note**
+- For commands that do not act on a resource, `cf login`, for example, should not display initial feedback text and does not require the resource, org/space and user details. However does require the final "..." ending and a `OK` to confirm the operation completed successfully.
+
 ### Outputs
 
 * The output that follows feedback text depends on the action of the command and the API response:
@@ -81,14 +81,14 @@ Commands that make API calls first give the user feedback that they are about to
 
     * "Create"/”delete” and “update” commands display “OK” to clarify the action completed successfully:
 
-        * "Delete" commands on a resource that could not be found display a “Resource X does not exist” warning message together with the “OK” status message that the desired state is considered reached (the resource is gone) but brings attention to the user that they may want to double check the right resource was specified to the command.
+        * "Delete" commands on a resource that could not be found display a “Resource 'X' does not exist” warning message together with the “OK” status message that the desired state is considered reached (the resource is gone) but brings attention to the user that they may want to double check the right resource was specified to the command - the command exits with `0` for the same reason. 
 
         * "Create" or “update” commands may display additional information that the user would need to proceed. For example, `create-route … --random-port` should display the port number that was generated for the route so the user can proceed to map it to an app.
 
 * Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a tip that an app restart is required for the change to take effect.
 
 * Commands that orchestrate others (e.g. `push` and `login`) should display new feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
-Unlike the initial feedback text, subsequent feedback does not require the resource, org/space and user details, but does require the final "..." ending.
+
 
 * The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
 
