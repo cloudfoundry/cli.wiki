@@ -87,32 +87,24 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a tip that an app restart is required for the change to take effect.
 
-* Commands that orchestrate others (e.g. `push` and `login`) should display new feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
+* Commands that orchestrate others (e.g. `push`) should display new feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
 
 
 * The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
 
     * An error message, (eventually) leading to the command aborting with "FAILED" and exit code `1`. We display the "FAILED" message on the last line of the output. Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
 
-    * A short "OK", possibly with a tip or warning message, after which the command exits with exit code 0.
+    * A short "OK", possibly with a tip or warning message, after which the command exits with exit code `0`. Tips should only be used if the transaction was non-transparent or if there's an additional action the user might want to take on the resource. 
 
     * All errors and warnings should go to STDERR, and should be in plain text
 
-* Outside of flavor text, we avoid displaying colors unless they are headers/keys. In some critical cases, we display color: for example, if you have an app that's down we show status and instances in color. 
+* Outside of flavor text (see above), we avoid displaying colors. In some critical cases, we display color: for example, if you have an app that's down we show status and instances in color. 
 
-* Fields, rows, headers, should not disappear - if it exists, it should always display (if we decide to add a column, for example) - for scripting reasons we should stay consistent
+* Fields, rows, headers, should not disappear unless it is a major bump of the CLI - if it exists, it should always display (if we decide to add a column, for example) - for scripting reasons we should stay consistent
 
 * Idempotent command that doesn't actually run an operation, should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
 
-* When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. This is the error message we print for when two flag options cannot be used together: 
-```
-Incorrect Usage: The following arguments cannot be used together: -p, --assign-stack
-FAILED
-
-NAME:
-   update-buildpack - Update a buildpack
-...
-```
+* When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. 
 
 * This is the output we print for the api minimum version error: 
 ```
