@@ -20,8 +20,10 @@ The goal of this guide is to provide Contributors with an easy-to-reference docu
 ## How Do We Display Color
 - `resource name`, `org name`, `space name`, and `user name` in cyan
 - `Ok` in green flavor text
-- `Fail` in red flavor text
+- `Fail` in red flavor text 
+- `down` apps in the `cf app` display in red flavor text 
 - warnings, error messages, `TIP` in plain text
+
 
 
 ## Types of Happy Path Output We Display
