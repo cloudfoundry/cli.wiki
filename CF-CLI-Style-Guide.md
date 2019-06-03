@@ -47,7 +47,11 @@ We intend to provide users with the following interactions on cf CLI commands:
 
 The following sequence of commands and output shows examples of how the cf CLI delivers the four interactions mentioned above.
 
-<img src="https://www.dropbox.com/s/f6zjzobe7221ssx/Screen%20Shot%202018-05-10%20at%2014.40.18.png?raw=1" />
+<img src="https://www.dropbox.com/s/6zhvd4eyopy0v2d/sequence%20commands.png?raw=1" />
+
+
+
+
 
 Commands that make API calls first give the user feedback that they are about to start something:
 
