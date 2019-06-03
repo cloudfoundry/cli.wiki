@@ -21,7 +21,7 @@ The cf CLI embodies the diversity, friendliness, and openness of the Cloud Found
 
 The following section describes the patterns we consider to be best practices for the cf CLI user experience. While not every existing command follows all of these patterns, our intent is to revise existing commands and create new commands so that they do.
 
-* When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). Per Semver, backwards compatibility should be maintained for minor releases, not necessarily for major releases. 	
+* When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). Per Semver, backwards compatibility should be maintained for minor releases.	
 
 * Any updates or new commands must be optional additive or fully **transparent** to the 	user with all changes behind the scenes. It must also provide system feedback. 	
 
