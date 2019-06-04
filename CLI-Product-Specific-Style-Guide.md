@@ -73,6 +73,13 @@ cflinuxfs2      Cloud Foundry Linux-based filesystem (Ubuntu 14.04)
 cflinuxfs3      Cloud Foundry Linux-based filesystem (Ubuntu 18.04)
 windows2012R2   windows
 ```
+- If no resources exists:
+```
+$ cf7 spaces
+Getting spaces in org abby as admin...
+
+No spaces found.
+```
 
 
 ### Updating a resource
