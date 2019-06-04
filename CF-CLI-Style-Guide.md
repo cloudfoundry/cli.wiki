@@ -92,9 +92,9 @@ Commands which act on resources that make API calls first give the user feedback
 
 * The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
 
-    * An error message, (eventually) leading to the command aborting with "FAILED" and exit code `1`. We display the "FAILED" message on the last line of the output. Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
+    * An error message, (eventually) leading to the command aborting with `FAILED` and exit code `1`. We display the `FAILED` message on the last line of the output. Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
 
-    * A short "OK", possibly with a tip or warning message, after which the command exits with exit code `0`. Tips should only be used if the transaction was non-transparent or if there's an additional action the user might want to take on the resource. 
+    * A short `OK`, possibly with a tip or warning message, after which the command exits with exit code `0`. Tips should only be used if the transaction was non-transparent or if there's an additional action the user might want to take on the resource. 
 
     * All errors and warnings should go to STDERR, and should be in plain text
 
@@ -115,13 +115,13 @@ FAILED
 
 #### Output formats
 
-Command output is first and foremost optimized for human readers.
+* Command output is first and foremost optimized for human readers.
 
-Some commands are optimized for scripting (e.g. `ssh-code`) or support flags that optimize output for scripting (e.g. `app myapp --guid`).
+* Some commands are optimized for scripting (e.g. `ssh-code`) or support flags that optimize output for scripting (e.g. `app myapp --guid`).
 
-Colors can be disabled using a `cf config` flag or environment variable, and are disabled when the CLI detects it is not in a tty session.
+* Colors can be disabled using a `cf config` flag or environment variable, and are disabled when the CLI detects it is not in a tty session.
 
-Information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
+* Information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
 
 #### Showing/Hiding Fields in Output
 
@@ -135,29 +135,30 @@ Arguments are used to specify the resource on which the action is performed. If 
 
     * Args are required (For example, bind-service - you always need the app name and service name)
 
-    * flags are optional/supplementary to an arg (For bind-service, you could also provide a -c (for json), or -binding-name flags.
+    * flags are optional/supplementary to an arg (For bind-service, you could also provide a `-c` (for json), or `--binding-name` flags.
 
-    * if you are not 100% that args are not going to be required in the future, then make them flags - even if they are required right now
+    * if you are not 100% sure that args are not going to be required in the future, then make them flags - even if they are required right now
 
     * Flags are tab completed; args do not do tab completion
 
 * Raw Inputs versus Files
 
-    * Input file versus raw command line (bind name is raw json where security groups is a file that contains json). Always make it a file for simplicity. 
+    * Input file versus raw command line (for `cf bind-service`, it takes both a valid JSON object either in-line or in a file. `create-security-group`, on the other hand, only takes a file that contains json). Always make it a file for simplicity.
 
 ## Command Prerequisites
 
-Commands may have prerequisites, such as that the user needs to be logged in, targeting an API endpoint, an org, a space, or an API endpoint of a certain minimum version.
+Commands may have prerequisites - for example, the user is required to be logged in, an API endpoint, org, and space must be targeted, or an API endpoint of a certain [minimum version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version).
 
-The user should be notified immediately when a prerequisite is not satisfied. In this case, the command should abort with an error message clarifying what prerequisite was not met and what the user could do about it. The command shall abort with exit code 1.
+The user should be notified immediately when a prerequisite is not satisfied. In this case, the command should abort with an error message clarifying what prerequisite was not met and what the user could do about it. The command shall abort with exit code `1`.
 
-*Aborting should happen before the initial command feedback text is displayed.*
+Aborting should happen before the initial command feedback text is displayed. For example:
 
-<img src= "https://www.dropbox.com/s/v7idfcwjiru14jc/Screen%20Shot%202018-05-10%20at%2015.06.39.png?raw=1" />
+<img src= "https://www.dropbox.com/s/t16usrux8mryyt2/Screen%20Shot%202019-06-03%20at%2015.25.16.png?raw=1" />
+
 
 When multiple subsequent prerequisites are not met, the user should be informed of the most restrictive one. For example, if a command requires the user to be targeting an org and space, the user should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
 
-<img src= "https://www.dropbox.com/s/xn21633jice0f6v/Screen%20Shot%202018-05-10%20at%2015.06.55.png?raw=1" />
+<img src= "https://www.dropbox.com/s/bajk51bgy4rxavt/Screen%20Shot%202019-06-03%20at%2015.29.14.png?raw=1" width="400"/>
 
 
 Some commands require a minimum version of an API endpoint; these include newer commands such as `bind-service`, and `buildpacks`. Commands with minimum version requirements should output information such as, where possible, the minimum API version, and the version of the API the user is currently on. The command should exit with `Failed` and exit code `1`. 
