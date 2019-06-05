@@ -105,7 +105,16 @@ Really delete the space delete? [yN]: y
 Deleting space delete in org bar as admin...
 OK
 ```
-
+**Idempotent (Exits with `0` to indicate the app state has not changed.)**
+```
+$cf7 delete-route acceptance.com
+This action impacts all apps using this route.
+Deleting the route will remove associated apps which will make apps with this route unreachable.
+Really delete the route acceptance.com? [yN]: y
+Deleting route acceptance.com...
+Unable to delete. Route with domain 'acceptance.com' not found.
+OK
+```
 
 
 
