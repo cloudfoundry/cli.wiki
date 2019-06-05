@@ -89,6 +89,15 @@ Updating buildpack delete-me with stack cflinuxfs2 as admin...
 OK
 ```
 
+**Idempotent (Exits with `0` to indicate the app state has not changed.)**
+```
+$ cf7 stop bart
+Stopping app bart in org abby / space abby as admin...
+App bart is already stopped.
+OK
+```
+
+
 ### Deleting a resource
 ```
 $ cf delete-space delete
