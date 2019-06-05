@@ -62,6 +62,13 @@ OK
 Setting label(s) for app dodo in org odod / space development as achau@pivotal.io...
 OK
 ```
+```
+$cf7 set-env loddy no new
+Setting env variable no for app loddy in org abby / space abby as admin...
+OK
+
+TIP: Use 'cf v3-stage loddy' to ensure your env variable changes take effect.
+```
 
 ### Reading a resource
 ```
