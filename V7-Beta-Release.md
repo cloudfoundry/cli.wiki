@@ -14,7 +14,18 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.21&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.21&source=github-rel) (zip)
 
 ## Change Log
+
+### CF Push
 - Push resource matching works if all of an application's files are already cached ([story](https://www.pivotaltracker.com/epic/show/4130824))
+- Support for all v6 flags `push` flags except for `--random-route` and `--route-path`
+  - **Changes**: 
+    - adds a new `--endpoint` flag to support a path for setting a health check type
+    - setting a `--health-check-type` for an HTTP health check now requires an endpoint flag
+    - specifying `--no-route` no longer unmaps routes from the app
+  - added short form and long form support (For example, `-t` now has a long form name: `--app-start-timeout`) for flags
+
+
+### Domains
 - `create-shared-domain` command uses the v3 API ([story](https://www.pivotaltracker.com/story/show/162997997))
   - **Breaking:** Removes support for router groups
 
