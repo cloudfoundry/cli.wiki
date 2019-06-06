@@ -14,7 +14,9 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.21&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.21&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
+- Push resource matching works if all of an application's files are already cached ([story](https://www.pivotaltracker.com/epic/show/4130824))
+- `create-shared-domain` command uses the v3 API ([story](https://www.pivotaltracker.com/story/show/162997997))
+  - **Breaking:** Removes support for router groups
 
 ---
 # 7.0.0-beta.20
@@ -53,10 +55,7 @@
 - Mac OS X [64 bit](https://packages.cloudfoundry.org/stable?release=macosx64-binary&version=7.0.0-beta.19&source=github-rel) (tgz)
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.19&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.19&source=github-rel) (zip)
 
-## Change Log
-- Push resource matching works if all of an application's files are already cached ([story](https://www.pivotaltracker.com/story/show/164837999))
-- `create-shared-domain` command uses the v3 API ([story](https://www.pivotaltracker.com/story/show/162997997))
-  - **Breaking:** Removes support for router groups
+
 
 ## Backwards Compatibility
 So that we may rapidly develop the new major version of the CLI, CLI `v7-beta` is not compatible with older versions of the CC API. During beta development, the CLI `V7 beta` releases will **only be compatible** with the CC API release it was developed and tested against which in this case for `7.0.0-beta.19` is an edge release of the CC API: `capi-1.79.0-rc.90-3ec83a`. We plan to start supporting older versions of the CC API once we GA the `V7` CLI. 
