@@ -15,7 +15,8 @@
 
 ## Change Log
 
-### CF Push
+### CF Push [epic](https://www.pivotaltracker.com/epic/show/4091285)
+- Support for server-side manifests [epic](https://www.pivotaltracker.com/epic/show/4112079)
 - Push resource matching works if all of an application's files are already cached ([story](https://www.pivotaltracker.com/epic/show/4130824))
 - Support for all v6 flags `push` flags except for `--random-route` and `--route-path`
   - **Changes**: 
@@ -23,11 +24,12 @@
     - setting a `--health-check-type` for an HTTP health check now requires an endpoint flag
     - specifying `--no-route` no longer unmaps routes from the app
   - added short form and long form support (For example, `-t` now has a long form name: `--app-start-timeout`) for flags
+ 
 
 
 ### Domains
-- `create-shared-domain` command uses the v3 API ([story](https://www.pivotaltracker.com/story/show/162997997))
-  - **Breaking:** Removes support for router groups
+- `create-shared-domain`, `create-private-domain`, `domains` uses the v3 API ([epic](https://www.pivotaltracker.com/epic/show/4176916))
+  - **Breaking:** Removes support for router groups and tcp routing.
 
 ---
 # 7.0.0-beta.20
