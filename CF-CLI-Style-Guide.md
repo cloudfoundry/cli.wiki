@@ -107,10 +107,8 @@ Commands which act on resources that make API calls first give the user feedback
 * When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. 
 
 * This is the output we print for the api minimum version error: 
-```
-Option '-s' requires CF API version 2.112.0 or higher. Your target is 2.69.0.
-FAILED
-```
+
+<img src="https://www.dropbox.com/s/tdrtijpbp09vpaa/Screen%20Shot%202019-06-13%20at%2016.01.21.png?raw=1" />
 
 
 #### Output formats
