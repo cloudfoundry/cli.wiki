@@ -181,7 +181,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
     * Examples: create-service, bind-service, share-service, create-space, create-user
 
 	
-      <img src= "https://www.dropbox.com/s/q8x8md91lme70e2/Screen%20Shot%202018-05-10%20at%2015.16.55.png?raw=1" />
+      <img src= "https://www.dropbox.com/s/8du45m6039v5xjb/Screen%20Shot%202019-06-13%20at%2016.25.06.png?raw=1" />
 
       <img src= "https://www.dropbox.com/s/icsedgdgbjbwfbh/Screen%20Shot%202018-05-10%20at%2015.17.07.png?raw=1" />
 
