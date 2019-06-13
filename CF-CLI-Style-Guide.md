@@ -106,9 +106,8 @@ Commands which act on resources that make API calls first give the user feedback
 
 * When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. 
 
-* This is the output we print for the api minimum version error: 
+* For some commands, we check for minimum api versions and display an error when the user's version of the API is below the minimum required to use a specific feature. See below for more information.
 
-<img src="https://www.dropbox.com/s/tdrtijpbp09vpaa/Screen%20Shot%202019-06-13%20at%2016.01.21.png?raw=1" />
 
 
 #### Output formats
@@ -119,7 +118,7 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Colors can be disabled using a `cf config` flag or environment variable, and are disabled when the CLI detects it is not in a tty session.
 
-* Information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
+* The v6 CLI strives for the following: information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
 
 #### Showing/Hiding Fields in Output
 
