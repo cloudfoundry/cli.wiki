@@ -47,10 +47,11 @@
 
 
 ### Domains
-- `create-shared-domain`, `create-private-domain`, `domains`, `unshared-private-domain`, `delete-shared-domain` uses the v3 API ([epic](https://www.pivotaltracker.com/epic/show/4176916))
+- `create-shared-domain`, `create-private-domain`, `domains`, `share-private-domain``unshared-private-domain`, `delete-shared-domain` uses the v3 API ([epic](https://www.pivotaltracker.com/epic/show/4176916))
   - **Breaking:** 
     - Removes support for router groups and tcp routing.
     - `domains` table changes including renaming column headers (`status` to `availability`), and text to indicate a private domain from `own` to `private`, removal of `type` column
+    - Renamed `create-domain` to `create-private-domain` to explicitly call out that the command creates a private domain
 
 ---
 # 7.0.0-beta.20
