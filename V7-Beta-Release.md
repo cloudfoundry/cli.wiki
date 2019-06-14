@@ -14,7 +14,13 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.22&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.22&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
+
+### Domains
+- `delete-private-domain` uses the v3 API ([epic](https://www.pivotaltracker.com/epic/show/4176916))
+  - **Breaking:** 
+    - Removes support for router groups and tcp routing.
+    - Renamed `delete-domain` to `delete-private-domain` to explicitly call out that the command deletes a private domain
+
 
 ---
 # 7.0.0-beta.21
