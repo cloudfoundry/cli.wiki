@@ -47,8 +47,10 @@
 
 
 ### Domains
-- `create-shared-domain`, `create-private-domain`, `domains` uses the v3 API ([epic](https://www.pivotaltracker.com/epic/show/4176916))
-  - **Breaking:** Removes support for router groups and tcp routing.
+- `create-shared-domain`, `create-private-domain`, `domains`, `unshared-private-domain`, `delete-shared-domain` uses the v3 API ([epic](https://www.pivotaltracker.com/epic/show/4176916))
+  - **Breaking:** 
+    - Removes support for router groups and tcp routing.
+    - `domains` table changes including renaming column headers (`status` to `availability`), and text to indicate a private domain from `own` to `private`, removal of `type` column
 
 ---
 # 7.0.0-beta.20
@@ -67,7 +69,7 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.20&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.20&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
+
 
 ---
 # 7.0.0-beta.19
