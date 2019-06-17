@@ -21,6 +21,22 @@
     - Removes support for router groups and tcp routing.
     - Renamed `delete-domain` to `delete-private-domain` to explicitly call out that the command deletes a private domain
 
+### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
+- `create-route` is backed by the v3 API. Supports `
+ - **Breaking:** 
+    - Space is no longer a required argument. The command defaults to the current targeted space. 
+    - Support for TCP Routing removed in favor of using an upcoming Istio solution. 
+- `cf routes` is backed by the v3 API. 
+ - **Breaking:** 
+    - Display changes including removing `port` and `type` from the table. 
+
+### CF Push
+- adds support for `--droplet` [story](https://www.pivotaltracker.com/story/show/163922908)
+
+### Service Brokers
+- `cf service-brokers` is backed by the v3 API
+
+
 
 ---
 # 7.0.0-beta.21
