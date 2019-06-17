@@ -25,7 +25,7 @@
 - `create-route` is backed by the v3 API. Supports `
  - **Breaking:** 
     - Space is no longer a required argument. The command defaults to the current targeted space. 
-    - Support for TCP Routing removed in favor of using an upcoming Istio solution. 
+    - Support for TCP Routing removed in favor of using an upcoming Istio solution. Support for `--random-port` and `--port` have been removed.
 - `cf routes` is backed by the v3 API. 
  - **Breaking:** 
     - Display changes including removing `port` and `type` from the table. 
@@ -35,6 +35,29 @@
 
 ### Service Brokers
 - `cf service-brokers` is backed by the v3 API
+
+
+### Other Updates 
+
+- prefixed `v3` commands on v6 are now the default command on v7 [epic](https://www.pivotaltracker.com/epic/show/4070199):
+  - `cf apps`
+      - **Breaking:** 
+    - Updates the app display to display information about `processes`. The `url` field renamed to `routes`. Removes display information about `instances`, `memory`, and `disk`. And now the command lists apps alphabetically. 
+  - `cf start` 
+     - **Breaking:** 
+    - `cf start` no longer stages an app. We will introduce a new `--stage` flag in an upcoming release.
+  - `cf restart-app-instance`
+    - Supports a new `--process` flag
+  - `cf create-package`
+  - `cf restart`
+  - `cf packages`
+    - Updated to display the most recent package in the list in descending order.  
+  - `cf create-app`
+  - `cf set-droplet`
+  - `cf droplets`
+  - `cf stop`
+
+
 
 
 
