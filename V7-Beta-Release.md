@@ -14,7 +14,8 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.23&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.23&source=github-rel) (zip)
 
 ## Change Log
-- final prefixed `v3` command `cf stage` backed by the v3 API [story](https://www.pivotaltracker.com/story/show/166524701)
+- `cf stage` backed by the v3 API [story](https://www.pivotaltracker.com/story/show/166524701)
+- `cf apply-manifest` backed by the v3 API; also changes the behavior whereby if no flags are passed, the command defaults to using the manifest located in their pwd
 
 
 ### Rolling Deployments [epic](https://www.pivotaltracker.com/story/show/163206256)
@@ -22,7 +23,9 @@
 - Adds support for a `--no-wait` flag to `push`; when used, the command exits when the one instance of one oprocess becomes 
 
 ### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
-- `routes` is backed by the v3 API. The services column has not yet been implemented.
+- routes-related CLI commands are backed by v3
+  - **Breaking:** 
+    - `routes` - the services column has not yet been implemented.
 - `map-route` is backed by the v3 API.
 - `unmap-route` is backed by the v3 API.
 ---
