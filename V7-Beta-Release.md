@@ -20,10 +20,11 @@
 
 ### Rolling Deployments [epic](https://www.pivotaltracker.com/story/show/163206256)
 - Now app developers using `cf push` can use a new `--strategy` flag on `cf push` to deploy their applications without down time. `cf push app_name --strategy rolling` exits when at least one instance of each process is healthy [story](https://www.pivotaltracker.com/story/show/165891378)
-- Adds support for a `--no-wait` flag to `push`; when used, the command exits when the one instance of one oprocess becomes 
+- Adds support for a `--no-wait` flag to `push`; when used, the command exits when the one instance of one process becomes healthy
+- Adds support for a `cf cancel-deployment` command; when a rolling deployment is in progress, the command will reset the current droplet to be the previously deployed droplet. [story](https://www.pivotaltracker.com/story/show/166907894)
 
 ### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
-- routes-related CLI commands are backed by v3 (`delete-route`, `routes`, `map-route`, `unmap-route`,`)
+- routes-related CLI commands are backed by v3 (`delete-route`, `routes`, `map-route`, `unmap-route`,`check-route`, `delete-orphaned-routes`)
   - **Breaking:** 
     - `routes` - the services column has not yet been implemented.
 
