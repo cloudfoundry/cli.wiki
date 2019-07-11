@@ -23,11 +23,13 @@
 - Adds support for a `--no-wait` flag to `push`; when used, the command exits when the one instance of one oprocess becomes 
 
 ### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
-- routes-related CLI commands are backed by v3
+- routes-related CLI commands are backed by v3 (`delete-route`, `routes`, `map-route`, `unmap-route`,`)
   - **Breaking:** 
     - `routes` - the services column has not yet been implemented.
-- `map-route` is backed by the v3 API.
-- `unmap-route` is backed by the v3 API.
+
+
+### support for `create-service-broker --space-scoped` (Thanks, SAPI team, for this work.) [story](https://www.pivotaltracker.com/story/show/167067427)
+
 ---
 # 7.0.0-beta.22
 
