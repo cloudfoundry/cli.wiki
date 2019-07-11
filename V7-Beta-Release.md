@@ -28,8 +28,8 @@
     - `routes` - the services column has not yet been implemented.
 
 
-### `create-service-broker` 
-- support for `--space-scoped`(Thanks, SAPI team, for this work.) [story](https://www.pivotaltracker.com/story/show/167067427)
+### create-service-broker 
+- support for `create-service-broker --space-scoped`(Thanks, SAPI team, for this work.) [story](https://www.pivotaltracker.com/story/show/167067427)
 
 ---
 # 7.0.0-beta.22
