@@ -14,8 +14,17 @@
 - Windows [64 bit](https://packages.cloudfoundry.org/stable?release=windows64-exe&version=7.0.0-beta.23&source=github-rel) / [32 bit](https://packages.cloudfoundry.org/stable?release=windows32-exe&version=7.0.0-beta.23&source=github-rel) (zip)
 
 ## Change Log
-- ALL THE NEW BUGS GO HERE!
+- final prefixed `v3` command `cf stage` backed by the v3 API [story](https://www.pivotaltracker.com/story/show/166524701)
 
+
+### Rolling Deployments [epic](https://www.pivotaltracker.com/story/show/163206256)
+- Now app developers using `cf push` can use a new `--strategy` flag on `cf push` to deploy their applications without down time. `cf push app_name --strategy rolling` exits when at least one instance of each process is healthy [story](https://www.pivotaltracker.com/story/show/165891378)
+- Adds support for a `--no-wait` flag to `push`; when used, the command exits when the one instance of one oprocess becomes 
+
+### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
+- `routes` is backed by the v3 API. The services column has not yet been implemented.
+- `map-route` is backed by the v3 API.
+- `unmap-route` is backed by the v3 API.
 ---
 # 7.0.0-beta.22
 
@@ -41,7 +50,7 @@
     - Renamed `delete-domain` to `delete-private-domain` to explicitly call out that the command deletes a private domain
 
 ### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
-- `create-route` is backed by the v3 API. Supports `
+- `create-route` is backed by the v3 API. 
  - **Breaking:** 
     - Space is no longer a required argument. The command defaults to the current targeted space. 
     - Support for TCP Routing removed in favor of using an upcoming Istio solution. Support for `--random-port` and `--port` have been removed.
