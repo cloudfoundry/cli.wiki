@@ -24,7 +24,7 @@
 - Adds support for a `cf cancel-deployment` command; when a rolling deployment is in progress, the command will reset the current droplet to be the previously deployed droplet. [story](https://www.pivotaltracker.com/story/show/166907894)
 
 ### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
-- routes-related CLI commands are backed by v3 (`delete-route`, `routes`, `map-route`, `unmap-route`,`check-route`, `delete-orphaned-routes`)
+- routes-related CLI commands are backed by v3 (`delete-route`, `routes`, `map-route`, `unmap-route`,`check-route` (no longer requires a backslash), `delete-orphaned-routes`)
   - **Breaking:** 
     - `routes` - the services column has not yet been implemented.
 
