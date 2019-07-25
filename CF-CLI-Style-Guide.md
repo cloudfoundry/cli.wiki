@@ -294,9 +294,12 @@ Some flexibility is allowed when a slight variation of the antonym better matche
 
 ### Help index
 
-When the `cf` command is run without arguments, or with the `help` subcommand or `-h` or `--help` options, an overview of common app developer commands is returned.
+When the `cf` command is run without arguments, or with the `help` subcommand or `-h`, `--help`, `cf h -a` options, an overview of common app developer commands is returned.
 
-This help text is aligned with man page conventions:
+### Help on command
+
+Every CLI command has its own help page, retrievable using `cf cmd -h`, `cf help cmd`, `cf cmd --help`). Guidelines for this help page are [here](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Help-Guidelines). They are inspired by man page conventions.
+
 
 1. The first line returns the command name and version, followed by its short description.
 
@@ -313,9 +316,8 @@ If required, you may also display a TIP after the USAGE information (see `update
 
 In rare occasions, a WARNING section may appear - see `cf login -h` - to alert users of any security-related information they should be aware of.
 
-### Help on command
+In cases where a required argument is not provided, if too many args are provided for a command, the CLI will exit immediately and return the help text for the command. 
 
-Every CLI command has its own help page, retrievable using `cf cmd -h`, `cf help cmd`, `cf cmd --help`). Guidelines for this help page are [here](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Help-Guidelines). They are inspired by man page conventions.
 
 ## Compatibility with CF releases
 
