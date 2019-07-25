@@ -158,9 +158,7 @@ When multiple subsequent prerequisites are not met, the user should be informed 
 <img src= "https://www.dropbox.com/s/bajk51bgy4rxavt/Screen%20Shot%202019-06-03%20at%2015.29.14.png?raw=1" width="400"/>
 
 
-Some commands require a minimum version of an API endpoint; these include newer commands such as `bind-service`, and `buildpacks`. Commands with minimum version requirements should output information such as, where possible, the minimum API version, and the version of the API the user is currently on. The command should exit with `Failed` and exit code `1`. 
 
-<img src= "https://www.dropbox.com/s/n88xq4u95w9oa9l/Screen%20Shot%202018-05-10%20at%2015.11.25.png?raw=1" />
 
 ## Command Structure 
 
@@ -323,7 +321,13 @@ In cases where a required argument is not provided, if too many args are provide
 
 The cf CLI has a policy regarding supporting a range of CF deployment versions [here](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version).
 
-Users are notified when executing a command for a feature not available in their targeted CF endpoint. The CLI aborts with an error that states the required API version for the command, flag or value specified, and if available and relevant, the current API version. ADD EXAMPLE
+Some commands require a minimum version of an API endpoint; these include newer commands such as `bind-service`, and assigning a stack to `update-buildpack`. 
+
+Users are notified when executing a command for a feature not available in their targeted CF endpoint. The CLI aborts with `Failed` and exit code `1`, and states the required API version for the command, flag or value specified, and if available and relevant, the current API version. 
+
+<img src= "https://www.dropbox.com/s/n88xq4u95w9oa9l/Screen%20Shot%202018-05-10%20at%2015.11.25.png?raw=1" />
+
+
 
 ## Using Env Vars
 
