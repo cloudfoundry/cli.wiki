@@ -212,6 +212,8 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
         * A `OK` is not required since the returned list or table is confirmation of a successful status
 
+        * See the flavor text output below and the conventions for styling: the headers are lowercase. The list is alphabetized.
+
     * Examples: apps, marketplace, services, orgs, spaces
 
       <img src="https://www.dropbox.com/s/doy3chxa1kr4dc3/Screen%20Shot%202019-07-25%20at%2014.12.09.png?raw=1" />
