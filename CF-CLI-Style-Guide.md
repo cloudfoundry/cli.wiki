@@ -363,7 +363,9 @@ When displaying a table:
 
 *Example - populated table missing one value:*
 
-  <img src="https://www.dropbox.com/s/2n8n1lrahhe5kjz/Screen%20Shot%202018-05-10%20at%2015.56.21.png?raw=1" />
+  <img src="https://www.dropbox.com/s/nuayic8lr32yw4n/Screen%20Shot%202019-07-25%20at%2016.19.11.png?raw=1" />
+
+
 
 *Example - service instance sharing, populated table with all values:*
 
