@@ -300,14 +300,16 @@ This help text is aligned with man page conventions:
 
 1. The first line returns the command name and version, followed by its short description.
 
-2. The second line returns its usage. 
-Thereafter, the commands are grouped in sections (Examples, Alias, Options, See Also). Each section has a header title displayed in bold and all caps, ending with a colon.
+2. The second line returns its Usage. 
+Thereafter, the commands are grouped in sections (Examples, Alias (if applicable), Options, See Also). Each section has a header title displayed in bold and all caps, ending with a colon.
 
    <img src="https://www.dropbox.com/s/drjgyppaq3lg1jt/Screen%20Shot%202019-07-25%20at%2015.00.56.png?raw=1" />
 
 
 
-Common global environment variables (if any) or options are displayed last, followed by a closing line to advise users how to find a full list of commands.
+Common global environment variables (if any) are displayed last, for example, see the `push` help text.
+
+If required, you may also display a TIP after the USAGE information (see `update-buildpack`) if there are important gotchas that the user should be aware of.
 
 ### Help on command
 
