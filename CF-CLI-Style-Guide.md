@@ -183,7 +183,9 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 	
       <img src= "https://www.dropbox.com/s/8du45m6039v5xjb/Screen%20Shot%202019-06-13%20at%2016.25.06.png?raw=1" />
 
-      <img src= "https://www.dropbox.com/s/icsedgdgbjbwfbh/Screen%20Shot%202018-05-10%20at%2015.17.07.png?raw=1" />
+      <img src= "https://www.dropbox.com/s/qy70e5fgfbuucdz/Screen%20Shot%202019-07-25%20at%2012.21.06.png?raw=1" />
+
+
 
 2. **Delete:**
 
