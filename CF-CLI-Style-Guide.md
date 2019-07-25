@@ -300,13 +300,12 @@ This help text is aligned with man page conventions:
 
 1. The first line returns the command name and version, followed by its short description.
 
-2. The second line returns its usage.
+2. The second line returns its usage. 
+Thereafter, the commands are grouped in sections (Examples, Alias, Options, See Also). Each section has a header title displayed in bold and all caps, ending with a colon.
 
-   <img src="https://www.dropbox.com/s/lvpq0dwdb39dbrt/Screen%20Shot%202018-05-10%20at%2015.54.40.png?raw=1" />
+   <img src="https://www.dropbox.com/s/drjgyppaq3lg1jt/Screen%20Shot%202019-07-25%20at%2015.00.56.png?raw=1" />
 
-Thereafter, the commands are grouped in sections (Examples, Alias, Options, See Also).
 
-Each section has a header title displayed in bold and all caps, ending with a colon.
 
 Common global environment variables (if any) or options are displayed last, followed by a closing line to advise users how to find a full list of commands.
 
