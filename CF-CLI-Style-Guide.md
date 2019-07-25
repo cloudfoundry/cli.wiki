@@ -191,7 +191,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
     * Patterns:
 
-        * Provide a prompt to ask the user to confirm the deletion if the deletion is destructive: it recursively deletes resources. If the user enters 'no' at the prompt, confirm to the . user that the resource was not deleted.
+        * Provide a prompt to ask the user to confirm the deletion if the deletion is destructive: it recursively deletes resources. If the user enters 'no' at the prompt, confirm to the user that the resource was not deleted.
 
       <img src= "https://www.dropbox.com/s/o6khqxl3mkoxhjg/Screen%20Shot%202019-07-25%20at%2013.48.16.png?raw=1" />
 
@@ -201,7 +201,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
     * Examples: delete-service, unbind-service, unshare-service, delete-space
 
  
-      <img src= "https://www.dropbox.com/s/yoh3h13mmzpafcq/Screen%20Shot%202018-05-10%20at%2015.36.36.png?raw=1" />
+      <img src= "https://www.dropbox.com/s/rw69s76v889rage/Screen%20Shot%202019-07-25%20at%2013.59.48.png?raw=1" />
 
 
 3. **List:**
