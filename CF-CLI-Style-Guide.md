@@ -311,6 +311,8 @@ Common global environment variables (if any) are displayed last, for example, se
 
 If required, you may also display a TIP after the USAGE information (see `update-buildpack`) if there are important gotchas that the user should be aware of.
 
+In rare occasions, a WARNING section may appear - see `cf login -h` - to alert users of any security-related information they should be aware of.
+
 ### Help on command
 
 Every CLI command has its own help page, retrievable using `cf cmd -h`, `cf help cmd`, `cf cmd --help`). Guidelines for this help page are [here](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Help-Guidelines). They are inspired by man page conventions.
