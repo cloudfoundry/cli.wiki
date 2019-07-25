@@ -214,8 +214,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
     * Examples: apps, marketplace, services, orgs, spaces
 
-      <img src="https://www.dropbox.com/s/uxyt4l4ndslfgew/Screen%20Shot%202018-05-10%20at%2015.39.38.png?raw=1" />
-
+      <img src="https://www.dropbox.com/s/doy3chxa1kr4dc3/Screen%20Shot%202019-07-25%20at%2014.12.09.png?raw=1" />
 
 4. **Summary:**
 
