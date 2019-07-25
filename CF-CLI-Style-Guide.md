@@ -355,25 +355,17 @@ When displaying a table:
 
 * Column headers are bold and lowercase (top row)
 
-* Columns are separated by at least three spaces (such as data row 1)
+* Columns are separated by at least three spaces 
 
-* If there isn’t a value for a field, it’s left empty (such as "urls" in data row 1)
-
-* If there are no values for a table, it’s replaced with a text explanation.
-
-*Example - populated table missing one value:*
+* If there isn’t a value for a field, it’s left empty 
 
   <img src="https://www.dropbox.com/s/nuayic8lr32yw4n/Screen%20Shot%202019-07-25%20at%2016.19.11.png?raw=1" />
 
+* If there are no values for a table, it’s replaced with a text explanation.
+
+  <img src="https://www.dropbox.com/s/9zn89hs9wuxu7qu/Screen%20Shot%202019-07-25%20at%2016.30.20.png?raw=1" />
 
 
-*Example - service instance sharing, populated table with all values:*
-
-  <img src="https://www.dropbox.com/s/ymql06btm8j3rel/Screen%20Shot%202018-05-10%20at%2015.56.32.png?raw=1" />
-
-*Example - table with no values:*
-
-  <img src="https://www.dropbox.com/s/ga0asgoa6emu57c/Screen%20Shot%202018-05-10%20at%2015.56.39.png?raw=1" />
 
 ### Key/Value Pair Output
 
@@ -385,9 +377,10 @@ When displaying a key/value pair:
 
 * The value of every field is aligned; columns are separated by at least three spaces from the longest key (such as "requested state")
 
-* If there isn’t a value for a field, the key is displayed but the value is left empty (such as "routes")
+* If there isn’t a value for a field, the key is displayed but the value is left empty (such as "binding name")
 
-  <img src="https://www.dropbox.com/s/gbhjpwda6i02gk0/Screen%20Shot%202018-05-10%20at%2015.59.54.png?raw=1" />
+  <img src="https://www.dropbox.com/s/xwik9c869o9suf1/Screen%20Shot%202019-07-25%20at%2016.38.07.png?raw=1" />
+
 
 
 
