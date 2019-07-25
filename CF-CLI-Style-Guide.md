@@ -231,7 +231,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
     * Anti-patterns: scale, target 
 
 	
-      <img src= "https://www.dropbox.com/s/67auhdyhlpcdx3f/Screen%20Shot%202018-05-10%20at%2015.42.41.png?raw=1" />
+      <img src= "https://www.dropbox.com/s/fdwu6lrvppus97s/Screen%20Shot%202019-07-25%20at%2014.31.46.png?raw=1" />
 
 
 5. **Rename/Update:**
