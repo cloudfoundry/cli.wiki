@@ -245,7 +245,9 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
     * Examples: rename (app), rename-service, rename-org, update-service, update-buildpack
 
 		
-      <img src ="https://www.dropbox.com/s/4bft7aecniw13b1/Screen%20Shot%202018-05-10%20at%2015.51.16.png?raw=1" />
+      <img src ="https://www.dropbox.com/s/dtyu1oe33zathha/Screen%20Shot%202019-07-25%20at%2014.39.47.png?raw=1" />
+
+
 
 6. **Link:**
 
