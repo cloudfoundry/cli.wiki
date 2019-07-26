@@ -167,6 +167,7 @@ When multiple subsequent prerequisites are not met, the user should be informed 
 Most CF CLI commands fall into five types. To give users a predictable and consistent experience, follow these patterns for each command type.
 
 1. **Create/Add:**
+**Examples**: create-buildpack, create-space, create-user, create-service
 
     * Patterns:
 
@@ -176,11 +177,15 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
         * If the resource already exists, the command should return output to say the resource already exists.
 
-    * Examples: create-service, bind-service, share-service, create-space, create-user
-
-	
+**Example**: Single resource happy path:
       <img src= "https://www.dropbox.com/s/8du45m6039v5xjb/Screen%20Shot%202019-06-13%20at%2016.25.06.png?raw=1" />
 
+
+**Example**: Multi-step resource creation (creating and uploading):
+      <img src= "https://www.dropbox.com/s/uxgc6i4fzkqh29v/Screen%20Shot%202019-07-25%20at%2017.51.09.png?raw=1" />
+
+
+**Example**: The resource already exists:
       <img src= "https://www.dropbox.com/s/qy70e5fgfbuucdz/Screen%20Shot%202019-07-25%20at%2012.21.06.png?raw=1" />
 
 
@@ -248,6 +253,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
 
 6. **Link:**
+Examples: bind-service, share-service
 
     * Patterns: 
 
