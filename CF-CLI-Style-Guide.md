@@ -222,7 +222,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
         * Simple key values are displayed for one to one or one to many relationships. For many to many relationships, a table is displayed.
 
-        * Key values are aligned to the longest key name (first column) plus three spaces. Tables are consistent with the section below.
+        * Key values are aligned to the longest key name (first column) plus three spaces. Tables are consistent with the section below. Also see the [Key/Value Pair Output section](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide#keyvalue-pair-output) for more information.
 
     * Examples: app, service
 
@@ -377,7 +377,7 @@ When displaying a key/value pair:
 
 * The value of every field is aligned; columns are separated by at least three spaces from the longest key (such as "requested state")
 
-* If there isn’t a value for a field, the key is displayed but the value is left empty (such as "binding name")
+* If there isn’t a value for a field, the key is displayed but the value is left empty (such as "isolation segment" and "space quota")
 
   <img src="https://www.dropbox.com/s/xwik9c869o9suf1/Screen%20Shot%202019-07-25%20at%2016.38.07.png?raw=1" />
 
@@ -421,22 +421,26 @@ Guideline
 
 ## Colors
 
-* Do bold headers
+The CF CLI design team reviewed flavor text and provided guidance below after a round of research for accessibility. 
 
-* Don't add flavor text to anything outside of flavor text:
- - intro text - org, space, role, user are in blue
- - `cf push` - app name is in blue in output 
+
+* Don't add flavor text to anything outside of the following convention:
+ - intro output text - `resource` to be acted upon (app name, for example), `org name`, `space name`, `role` (admin, for example), `user name` are in cyan
  - `OK` is green
  - `Failed` is red
- - table output - headers are in white and bold (see refactored code such as `cf push` for reference
+ - `Down` apps in the `cf app` display in red flavor text 
+ - table output - headers are in white and bold
 
 * Accessibility is important
 
-Color blind friendly colors:
+Example of color blind friendly colors as described above:
 
-<img src="https://www.dropbox.com/s/r93hceapo0loqw5/Screen%20Shot%202018-05-10%20at%2016.02.09.png?raw=1" />
+<img src="https://www.dropbox.com/s/gb2ikigq7js3xx1/Screen%20Shot%202019-07-25%20at%2017.31.20.png?raw=1" />
 
-<img src="https://www.dropbox.com/s/2ed3qhb013dkhj1/Screen%20Shot%202018-05-10%20at%2016.02.32.png?raw=1" />
+Warnings, error messages, `TIP` are in plain text.
+
+
+
 
 
 ## Plugins
