@@ -258,8 +258,7 @@ Examples: bind-service, share-service
     * Patterns: 
 
         * See the Command Naming Conventions below for VERB-NOUN imperatives. Consistency in naming should be adhered to.
-
-      <img src ="https://www.dropbox.com/s/mdeg8xocu38vf7s/Screen%20Shot%202018-05-10%20at%2015.51.25.png?raw=1" />
+        * Linking commands should only create a link, it should not create additional objects.
 
 
 ### Command Naming Conventions
