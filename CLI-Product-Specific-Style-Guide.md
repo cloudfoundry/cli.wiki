@@ -80,16 +80,9 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 <img src= "https://www.dropbox.com/s/42mg9yzul3amol2/Screen%20Shot%202019-07-30%20at%2015.39.45.png?raw=1" />
 
 **Idempotent (Exits with `0` to indicate the app state has not changed.)**
-```
-$cf7 delete-route acceptance.com
-This action impacts all apps using this route.
-Deleting the route will remove associated apps which will make apps with this route unreachable.
-Really delete the route acceptance.com? [yN]: y
-Deleting route acceptance.com...
-Unable to delete. Route with domain 'acceptance.com' not found.
-OK
-```
 
+
+<img src= https://www.dropbox.com/s/zvhrzilosn06mrt/Screen%20Shot%202019-07-30%20at%2015.42.21.png?raw=1" />
 
 
 ## Types of Sad Path Output We Display (error cases)
