@@ -1,6 +1,8 @@
 # Product Style Guide
 
-The goal of this guide is to provide Contributors with an easy-to-reference document to promote product consistency. This document is meant for Contributors to CLI to reference when creating and updating CLI command output.
+While the official [CF CLI Style Guide](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide) is a more detailed guide, this document is a companion to the official style guide.
+
+The goal of this guide is to provide Contributors of the cf CLI with an  quick reference document to promote product consistency. 
 
 **Note:** 
 - Where possible, these examples reference refactored CLI commands, which displays the newer CLI style of output. 
@@ -24,6 +26,8 @@ The goal of this guide is to provide Contributors with an easy-to-reference docu
 - `down` apps in the `cf app` display in red flavor text 
 - warnings, error messages, `TIP` in plain text
 
+
+<img src="https://www.dropbox.com/s/abc9f6gqjaa55ea/Screen%20Shot%202019-07-30%20at%2014.14.16.png?raw=1" />
 
 
 ## Types of Happy Path Output We Display
