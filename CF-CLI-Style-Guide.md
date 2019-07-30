@@ -328,9 +328,9 @@ The cf CLI has a policy regarding supporting a range of CF deployment versions [
 
 Some commands require a minimum version of an API endpoint; these include newer commands such as `bind-service`, and assigning a stack to `update-buildpack`. 
 
-Users are notified when executing a command for a feature not available in their targeted CF endpoint. The CLI aborts with `Failed` and exit code `1`, and states the required API version for the command, flag or value specified, and if available and relevant, the current API version. For example, `Using FEATURE requires CF API version 3.25.0 or higher. Your target is 3.4.0.` (See `buildpacks` functionality for `cf push app -b ruby_buildpack -b python_buildpack for an example of the message.)
+Users are notified when executing a command for a feature not available in their targeted CF endpoint. The CLI aborts with `Failed` and exit code `1`, and states the required API version for the command, flag or value specified, and if available and relevant, the current API version. For example, `Using FEATURE requires CF API version 3.25.0 or higher. Your target is 3.4.0.` (See `buildpacks` functionality for `cf push app -b ruby_buildpack -b python_buildpack` for an example of the message.)
 
-<img src= "https://www.dropbox.com/s/n88xq4u95w9oa9l/Screen%20Shot%202018-05-10%20at%2015.11.25.png?raw=1" />
+
 
 
 
