@@ -76,12 +76,9 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 
 
 ### Deleting a resource
-```
-$ cf delete-space delete
-Really delete the space delete? [yN]: y
-Deleting space delete in org bar as admin...
-OK
-```
+
+<img src= "https://www.dropbox.com/s/42mg9yzul3amol2/Screen%20Shot%202019-07-30%20at%2015.39.45.png?raw=1" />
+
 **Idempotent (Exits with `0` to indicate the app state has not changed.)**
 ```
 $cf7 delete-route acceptance.com
