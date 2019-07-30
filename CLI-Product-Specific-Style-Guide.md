@@ -56,29 +56,23 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 
 ### Reading a resource
 
-      <img src="https://www.dropbox.com/s/doy3chxa1kr4dc3/Screen%20Shot%202019-07-25%20at%2014.12.09.png?raw=1" />
+<img src="https://www.dropbox.com/s/doy3chxa1kr4dc3/Screen%20Shot%202019-07-25%20at%2014.12.09.png?raw=1" />
 
 - If no resources exists (`0`):
 
-      <img src="https://www.dropbox.com/s/7a7aejfhr4cn1v9/Screen%20Shot%202019-07-30%20at%2014.47.39.png?raw=1" />
+<img src="https://www.dropbox.com/s/7a7aejfhr4cn1v9/Screen%20Shot%202019-07-30%20at%2014.47.39.png?raw=1" />
 
 
 
 
 ### Updating a resource
-```
-$ cf update-buildpack delete-me -i 1 -s cflinuxfs2
-Updating buildpack delete-me with stack cflinuxfs2 as admin...
-OK
-```
+
+
+<img src= "https://www.dropbox.com/s/rbpxtrbl9z8ldyk/Screen%20Shot%202019-07-30%20at%2014.57.07.png?raw=1" />
 
 **Idempotent (Exits with `0` to indicate the app state has not changed.)**
-```
-$ cf7 stop bart
-Stopping app bart in org abby / space abby as admin...
-App bart is already stopped.
-OK
-```
+
+<img src= "https://www.dropbox.com/s/5y2w0gh34e0dlxc/Screen%20Shot%202019-07-30%20at%2014.59.18.png?raw=1" />
 
 
 ### Deleting a resource
