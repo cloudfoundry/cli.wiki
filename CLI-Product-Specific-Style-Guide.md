@@ -55,22 +55,14 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 
 
 ### Reading a resource
-```
-$ ./cf stacks
-Getting stacks as admin...
 
-name            description
-cflinuxfs2      Cloud Foundry Linux-based filesystem (Ubuntu 14.04)
-cflinuxfs3      Cloud Foundry Linux-based filesystem (Ubuntu 18.04)
-windows2012R2   windows
-```
+      <img src="https://www.dropbox.com/s/doy3chxa1kr4dc3/Screen%20Shot%202019-07-25%20at%2014.12.09.png?raw=1" />
+
 - If no resources exists (`0`):
-```
-$ cf7 spaces
-Getting spaces in org abby as admin...
 
-No spaces found.
-```
+      <img src="https://www.dropbox.com/s/7a7aejfhr4cn1v9/Screen%20Shot%202019-07-30%20at%2014.47.39.png?raw=1" />
+
+
 
 
 ### Updating a resource
