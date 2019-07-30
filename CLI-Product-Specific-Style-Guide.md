@@ -82,17 +82,16 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 **Idempotent (Exits with `0` to indicate the app state has not changed.)**
 
 
-<img src= https://www.dropbox.com/s/zvhrzilosn06mrt/Screen%20Shot%202019-07-30%20at%2015.42.21.png?raw=1" />
+<img src= "https://www.dropbox.com/s/zvhrzilosn06mrt/Screen%20Shot%202019-07-30%20at%2015.42.21.png?raw=1" />
 
 
 ## Types of Sad Path Output We Display (error cases)
 
 ### Flags that cannot be used together (exit `1`)
-```
-$ cf update-buildpack delete-me --assign-stack nope -s stack
-Incorrect Usage: The following arguments cannot be used together: -s, --assign-stack
-FAILED
-```
+
+
+
+<img src= "https://www.dropbox.com/s/sy4b4gkz66873w8/Screen%20Shot%202019-07-30%20at%2015.44.04.png?raw=1" />
 
 ### Too many arguments are passed (exit `1`)
 
