@@ -9,6 +9,7 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 - This is a living document as the CLI team works toward consistency and predictability. 
 
 ## Table of Contents
+[How Do We Display Color](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide#how-do-we-display-color) <br/>
 [Types of Happy Path Output We Display](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-happy-path-output) <br/>
 [Types of Sad Path Output We Display (error cases)](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#types-of-sad-path-output-we-display-error-cases) <br/>
 [How We Display New Lines](https://github.com/cloudfoundry/cli/wiki/CLI-Product-Specific-Style-Guide/_edit#how-we-display-new-lines) <br/>
@@ -32,47 +33,26 @@ The goal of this guide is to provide Contributors of the cf CLI with an  quick r
 
 ## Types of Happy Path Output We Display
 ### Creating a resource
-```
-$ ./cf create-org abby3
-Creating org abby3 as admin...
-OK
+<img src="https://www.dropbox.com/s/eanm6y2pna4sf2y/Screen%20Shot%202019-07-30%20at%2014.21.21.png?raw=1" />
 
-Assigning role OrgManager to user admin in org abby3...
-OK
 
-TIP: Use 'cf target -o "abby3"' to target new org
-```
-
+- add a TIP to indicate which commands to run next and/or a list command that can be retrieved in a subsequent system call in a table and/or key-value display. 
 
 ### Creating a resource (if it is a multi-step process)
 
-```
-$ cf create-buildpack v3-delete13 ~/Downloads/modstatic 1
-Creating buildpack v3-delete13 as admin...
-OK
+<img src= "https://www.dropbox.com/s/4wtmi15ur6x5hrr/Screen%20Shot%202019-07-30%20at%2014.28.45.png?raw=1" />
 
-Uploading buildpack v3-delete13 as admin...
- 12.16 MiB / 12.16 MiB [=======================================================================================================] 100.00% 2s
-OK
 
-Processing uploaded buildpack v3-delete13...
-OK
-```
+
 
 ### Creating **AND** updating a resource (usurp commands)
-- Do not print the environment variable or the labels being set in the output, especially for the former which might contain sensitive data. 
+- Do not print the environment variable or the labels in the output, especially for the former which might contain sensitive data. 
 - Examples of these commands: `cf set-env`, `cf set-label`:
-```
-Setting label(s) for app dodo in org odod / space development as achau@pivotal.io...
-OK
-```
-```
-$cf7 set-env loddy no new
-Setting env variable no for app loddy in org abby / space abby as admin...
-OK
 
-TIP: Use 'cf v3-stage loddy' to ensure your env variable changes take effect.
-```
+
+<img src= "https://www.dropbox.com/s/4y3h2phnvc5d926/Screen%20Shot%202019-07-30%20at%2014.40.37.png?raw=1" />
+
+
 
 ### Reading a resource
 ```
