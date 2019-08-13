@@ -335,7 +335,7 @@ Users are notified when executing a command for a feature not available in their
 
 ## Using Env Vars
 
-Environment variables are only used in select cases, and used sparsely - at times only passwords are set as environment variables. For example, you can set `export CF_USERNAME="$USERNAME"` and `export CF_PASSWORD="$PASSWORD"` and run `cf auth` to log in.
+Environment variables are only used in select cases, and used sparingly - at times only passwords are set as environment variables. For example, you can set `export CF_USERNAME="$USERNAME"` and `export CF_PASSWORD="$PASSWORD"` and run `cf auth` to log in.
 
 ## Machine Output Format
 
