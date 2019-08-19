@@ -1,3 +1,17 @@
+# 7.0.0-beta.24
+
+## Change Log
+
+### CF Push
+- support for `--random-route` is added to `cf push` [story](https://www.pivotaltracker.com/story/show/165366980)
+- `CF_STARTUP_TIMEOUT` and `CF_STAGING_TIMEOUT` environment variables added to `cf push` help text [story](https://www.pivotaltracker.com/story/show/166223280)
+- `cf push` is completely backed by the v3 API [story](https://www.pivotaltracker.com/story/show/167113096) [story](https://www.pivotaltracker.com/story/show/165747242) [story](https://www.pivotaltracker.com/story/show/166745886)
+
+### Rolling Deployments
+- explorations into updating an app when it is in the `Deploying` state; we advised users to use `cancel-deployment` for now and the CC API team will review in the future [story](https://www.pivotaltracker.com/story/show/166937832)
+
+
+
 # 7.0.0-beta.23
 
 ## Package Manager Installation
