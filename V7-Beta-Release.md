@@ -8,6 +8,8 @@
 - `CF_STARTUP_TIMEOUT` and `CF_STAGING_TIMEOUT` environment variables added to `cf push` help text [story](https://www.pivotaltracker.com/story/show/166223280)
 - `cf push` is completely backed by the v3 API [story](https://www.pivotaltracker.com/story/show/167113096) [story](https://www.pivotaltracker.com/story/show/165747242) [story](https://www.pivotaltracker.com/story/show/166745886)
 - `--no-route` will now unmap routes including the default route [story](https://www.pivotaltracker.com/story/show/167354383)
+- bug fix for when bit service is enabled, `cf push` works as expected [story](https://www.pivotaltracker.com/story/show/167773081)
+- bug fix for pushing an app when the directory contains empty files [story](https://www.pivotaltracker.com/story/show/167821645)
 - additional `cf push` docker and buildpack-related bug fixes [story](https://www.pivotaltracker.com/story/show/167526878) and [story](https://www.pivotaltracker.com/story/show/167461778) [story](https://www.pivotaltracker.com/story/show/167524206) [story](https://www.pivotaltracker.com/story/show/167526885)
 
 ### Rolling Deployments
@@ -15,10 +17,15 @@
 
 ### Orgs and Spaces
 - `cf create-space`, `cf space`, `cf delete-space`, `cf spaces`, and `cf rename-space` are completely backed by the v3 API [story](https://www.pivotaltracker.com/story/show/167168581)   [story](https://www.pivotaltracker.com/story/show/167168113) [story](https://www.pivotaltracker.com/story/show/163658705) [story](https://www.pivotaltracker.com/story/show/167167935) [story](https://www.pivotaltracker.com/story/show/167169933)
+- `cf orgs` is backed by the v3 API [story](https://www.pivotaltracker.com/story/show/167164838)
 
 ### Additional Changes
 
 - `cf apps` is completely backed by the v3 API
+- `cf delete` command now supports the `-r` flag to delete routes mapped to the app. 
+  - **Breaking:** 
+    - `cf delete app -r` - no longer removes routes for the app if the route is bound to another app [story](https://www.pivotaltracker.com/story/show/160467192)
+
 
 # 7.0.0-beta.23
 
