@@ -3,14 +3,22 @@
 ## Change Log
 
 ### CF Push
+- experimental command output removed from `cf push` [story](https://www.pivotaltracker.com/story/show/166689677)
 - support for `--random-route` is added to `cf push` [story](https://www.pivotaltracker.com/story/show/165366980)
 - `CF_STARTUP_TIMEOUT` and `CF_STAGING_TIMEOUT` environment variables added to `cf push` help text [story](https://www.pivotaltracker.com/story/show/166223280)
 - `cf push` is completely backed by the v3 API [story](https://www.pivotaltracker.com/story/show/167113096) [story](https://www.pivotaltracker.com/story/show/165747242) [story](https://www.pivotaltracker.com/story/show/166745886)
+- `--no-route` will now unmap routes including the default route [story](https://www.pivotaltracker.com/story/show/167354383)
+- additional `cf push` docker and buildpack-related bug fixes [story](https://www.pivotaltracker.com/story/show/167526878) and [story](https://www.pivotaltracker.com/story/show/167461778) [story](https://www.pivotaltracker.com/story/show/167524206) [story](https://www.pivotaltracker.com/story/show/167526885)
 
 ### Rolling Deployments
 - explorations into updating an app when it is in the `Deploying` state; we advised users to use `cancel-deployment` for now and the CC API team will review in the future [story](https://www.pivotaltracker.com/story/show/166937832)
 
+### Orgs and Spaces
+- `cf create-space`, `cf space`, `cf delete-space`, `cf spaces`, and `cf rename-space` are completely backed by the v3 API [story](https://www.pivotaltracker.com/story/show/167168581)   [story](https://www.pivotaltracker.com/story/show/167168113) [story](https://www.pivotaltracker.com/story/show/163658705) [story](https://www.pivotaltracker.com/story/show/167167935) [story](https://www.pivotaltracker.com/story/show/167169933)
 
+### Additional Changes
+
+- `cf apps` is completely backed by the v3 API
 
 # 7.0.0-beta.23
 
@@ -40,7 +48,7 @@
 ### Routes [epic](https://www.pivotaltracker.com/epic/show/4150412)
 - routes-related CLI commands are backed by v3 (`delete-route`, `routes`, `map-route`, `unmap-route`,`check-route` (no longer requires a backslash), `delete-orphaned-routes`)
   - **Breaking:** 
-    - `routes` - the services column has not yet been implemented.
+    - `routes` - the services column has not yet been implemented (waiting on the v3 services endpoint to be implemented).
 
 
 ### create-service-broker 
