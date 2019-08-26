@@ -1,6 +1,7 @@
 <in progress>
 
-These guidelines should assist in making cf CLI help messages look consistent and also easy to maintain generated [online command reference guide](http://cli.cloudfoundry.org/) pages from.
+These guidelines should assist in making cf CLI help messages look consistent.
+
 Help text for new commands, and updates for existing commands should adhere to these guidelines; existing help pages that violate these guidelines will be updated incrementally.
 
 ## Help Page Overview
@@ -40,7 +41,7 @@ SEE ALSO:
 
 Notes pertaining to all sections:
 
-1. NAME and USAGE sections are mandatory for each command; all other sections are optional.
+1. NAME and USAGE sections are mandatory for each command; all other sections are optional. Although in v7 cf CLI, we have been adding SEE ALSO as a helpful section for users. 
 
 1. Sections are displayed in the order above.
 
