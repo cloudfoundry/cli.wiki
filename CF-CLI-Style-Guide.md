@@ -267,8 +267,6 @@ Generally, cf CLI’s commands are named in VERB-NOUN, or ACTION-RESOURCE order.
 
 This allows them to be read like an imperative or request: "Computer, start app!", “Delete app helloworld, please”, “Set space role of user@example.com in myorg and myspace to SpaceManager”, etc.
 
-Sometimes, adjectives are included: E.g. `restart-app-instance`, `set-health-check` or `set-default-isolation-segment`.
-
 When a command is about a more granular control of the app deployment process (i.e., not just a `cf push`), we include `-app` in the command, e.g., `cf create-app`. (This also ensures command tab completion for `cf cr<tab>` takes the user to the long list of "create" commands without needing to enter an additional `-[tab]` step.)
 
 Exceptions:
