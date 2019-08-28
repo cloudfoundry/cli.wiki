@@ -229,11 +229,12 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
         * Key values are aligned to the longest key name (first column) plus three spaces. Tables are consistent with the section below. Also see the [Key/Value Pair Output section](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide#keyvalue-pair-output) for more information.
 
     * Examples: app, service
-
-    * Anti-patterns: scale, target 
-
 	
       <img src= "https://www.dropbox.com/s/fdwu6lrvppus97s/Screen%20Shot%202019-07-25%20at%2014.31.46.png?raw=1" />
+
+    * Anti-patterns: `target`, `api` - where we are not listing a resource.
+
+
 
 
 5. **Rename/Update:**
@@ -242,7 +243,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
         * Input is old value then new value. 
 
-        * Ok should always be displayed.
+        * OK should always be displayed when the update is successful. If not, `FAILED` should be displayed.
 
     * Examples: rename (app), rename-service, rename-org, update-service, update-buildpack
 
