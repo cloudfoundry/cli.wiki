@@ -117,7 +117,7 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Colors can be disabled using a `cf config` flag or environment variable, and are disabled when the CLI detects it is not in a tty session.
 
-* The v6 CLI strives for the following: information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
+* The v6 CLI strived for the following: information displayed in tables should not change in order or have new columns inserted, so scripts can use tools such as `awk` to parse its output.
 
 #### Showing/Hiding Fields in Output
 
