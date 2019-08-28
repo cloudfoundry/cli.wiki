@@ -82,7 +82,7 @@ Commands which act on resources that make API calls first give the user feedback
 
         * "Delete" commands on a resource that could not be found display a “Resource 'X' does not exist” warning message together with the “OK” status message that the desired state is considered reached (the resource is gone) but brings attention to the user that they may want to double check the right resource was specified to the command - the command exits with `0` for the same reason. 
 
-        * "Create" or “update” commands may display additional information that the user would need to proceed. For example, `create-route … --random-port` should display the port number that was generated for the route so the user can proceed to map it to an app.
+        * "Create" or “update” commands may display additional information that the user would need to proceed. For example, `create-package` should display the package information so the user can proceed to set a droplet for the app.
 
 * Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a tip that an app restart is required for the change to take effect.
 
