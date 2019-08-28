@@ -220,6 +220,11 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
       <img src="https://www.dropbox.com/s/doy3chxa1kr4dc3/Screen%20Shot%202019-07-25%20at%2014.12.09.png?raw=1" />
 
+    * There are table modifiers and exceptions to the above list rules which are important to discuss.  
+    - `cf routes --orglevel` will show routes for multiple spaces, and the order of that table is listed by space, not alphabetically. 
+    - `cf marketplace --no-plans` hides the `plans` column
+    - `cf org-users -a` removes the role-related rows and lists all users in the organization including the OrgUser role 
+
 4. **Summary:**
 
     * Patterns:
