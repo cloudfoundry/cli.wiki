@@ -272,11 +272,11 @@ Generally, cf CLI’s commands are named in VERB-NOUN, or ACTION-RESOURCE order.
 
 This allows them to be read like an imperative or request: "Computer, start app!", “Delete app helloworld, please”, “Set space role of user@example.com in myorg and myspace to SpaceManager”, etc.
 
-When a command is about a more granular control of the app deployment process (i.e., not just a `cf push`), we include `-app` in the command, e.g., `cf create-app`. (This also ensures command tab completion for `cf cr<tab>` takes the user to the long list of "create" commands without needing to enter an additional `-[tab]` step.)
+For CRUD related to resources, we include the resource name in the commmand `-buildpack`, e.g., `cf create-buildpack`. (This also ensures command tab completion for `cf cr<tab>` takes the user to the long list of "create" commands without needing to enter an additional `-[tab]` step.).
 
 Exceptions:
 
-* The noun `app` is omitted from command names when the action is on an app, as the main purpose of the cf CLI is to push and manage apps.
+* The noun `app` is omitted from command names when the action is on an app, as the main purpose of the cf CLI is to push and manage apps. The exception is with `create-app`.
 
 * For commands that list resources, or show details of a particular resource, the verb is omitted.
 
