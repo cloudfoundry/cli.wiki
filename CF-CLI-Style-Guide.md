@@ -152,7 +152,9 @@ Aborting should happen before the initial command feedback text is displayed. Fo
 <img src= "https://www.dropbox.com/s/t16usrux8mryyt2/Screen%20Shot%202019-06-03%20at%2015.25.16.png?raw=1" />
 
 
-When multiple subsequent prerequisites are not met, the user should be informed of the most restrictive one. For example, if a command requires the user to be targeting an org and space, the user should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
+Where possible when multiple subsequent prerequisites are not met, the user should be provided with that feedback as soon as possible; user feedback depends on the prerequisite: 
+- Scenario: user is not logged in. Most commands require a user to be logged in, with few exceptions such as `cf marketplace`. The user should be immediately informed that they are `Not logged in. Use 'cf login' or cf login --sso to log in.` 
+- Scenario: commands that require the user to be targeting an org and space. Most commands require an `org` and `space` to be targeted (Examples of exceptions: `feature-flags`, `security-groups`). In the case where users are required to be targeted to an `org` or `space`, they should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
 
 <img src= "https://www.dropbox.com/s/bajk51bgy4rxavt/Screen%20Shot%202019-06-03%20at%2015.29.14.png?raw=1" width="400"/>
 
