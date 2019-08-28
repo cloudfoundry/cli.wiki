@@ -22,7 +22,7 @@ The following section describes the patterns we consider to be best practices fo
 
 * When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). Per Semver, backwards compatibility should be maintained for minor releases.	
 
-* Any updates or new commands must be optional additive or fully **transparent** to the 	user with all changes behind the scenes. It must also provide system feedback. 	
+* Any updates or new commands must be optional additive or fully **transparent** to the 	user with all changes behind the scenes. They must also provide system feedback. 	
 
 * Idempotent (true for all commands except for create command)
 
@@ -68,7 +68,7 @@ Commands which act on resources that make API calls first give the user feedback
 8. Optionally, a `TIP` to indicate which commands to run next and/or a list command that can be retrieved in a subsequent system call in a table and/or key-value display. Add a `TIP` if the operation, for some reason, is not as transparent to the user as it should be - an example of this is the `update-buildpack` command, which unbeknownst to the user, can create a buildpack resource with a nil stack.
 
 **Note**
-- For commands that do not act on a resource, `cf login`, for example, should not display initial feedback text and does not require the resource, org/space and user details. However does require the final "..." ending and a `OK` to confirm the operation completed successfully.
+- For commands that do not act on a resource, (`cf login`, for example), they do not need to display initial feedback text or echo the resource, org/space and user details. However, they do require the final "..." ending and an `OK` to confirm the operation completed successfully.
 
 ### Outputs
 
@@ -101,11 +101,11 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Fields, rows, headers, should not disappear unless it is a major bump of the CLI - if it exists, it should always display (if we decide to add a column, for example) - for scripting reasons we should stay consistent
 
-* Idempotent command that doesn't actually run an operation, should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
+* Any idempotent command that doesn't actually run an operation should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
 
 * When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. 
 
-* For some commands, we check for minimum api versions and display an error when the user's version of the API is below the minimum required to use a specific feature. See below for more information.
+* For some commands, we check for minimum API versions and display an error when the user's version of the API is below the minimum required to use a specific feature. See below for more information.
 
 
 
@@ -145,7 +145,7 @@ Arguments are used to specify the resource on which the action is performed. If 
 
 Commands may have prerequisites - for example, the user is required to be logged in, an API endpoint, org, and space must be targeted, or an API endpoint of a certain [minimum version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version).
 
-The user should be notified immediately when a prerequisite is not satisfied. Where possible, the command should abort with an error message clarifying which prerequisite was not met and what the user could do about it. The command shall abort with exit code `1`. Some examples follow below:
+The user should be notified immediately when a prerequisite is not satisfied. Where possible, the command should abort with an error message clarifying which prerequisite was not met and what the user can do about it. The command shall abort with exit code `1`. Some examples follow below:
 
 - Scenario: user is not logged in. Most commands require a user to be logged in, with few exceptions such as `cf marketplace`. The user should be immediately informed that they are `Not logged in. Use 'cf login' or cf login --sso to log in.` 
 - Scenario: commands that require the user to be targeting an org and space. When multiple subsequent prerequisites are not met, the user should be provided with that feedback. Most commands require an `org` and `space` to be targeted (Examples of exceptions: `feature-flags`, `security-groups`). In the case where users are required to be targeted to an `org` or `space`, they should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
