@@ -145,18 +145,15 @@ Arguments are used to specify the resource on which the action is performed. If 
 
 Commands may have prerequisites - for example, the user is required to be logged in, an API endpoint, org, and space must be targeted, or an API endpoint of a certain [minimum version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version).
 
-The user should be notified immediately when a prerequisite is not satisfied. In this case, the command should abort with an error message clarifying what prerequisite was not met and what the user could do about it. The command shall abort with exit code `1`.
+The user should be notified immediately when a prerequisite is not satisfied. Where possible, the command should abort with an error message clarifying which prerequisite was not met and what the user could do about it. The command shall abort with exit code `1`. Some examples follow below:
 
-Aborting should happen before the initial command feedback text is displayed. For example:
-
-<img src= "https://www.dropbox.com/s/t16usrux8mryyt2/Screen%20Shot%202019-06-03%20at%2015.25.16.png?raw=1" />
-
-
-Where possible when multiple subsequent prerequisites are not met, the user should be provided with that feedback as soon as possible; user feedback depends on the prerequisite: 
 - Scenario: user is not logged in. Most commands require a user to be logged in, with few exceptions such as `cf marketplace`. The user should be immediately informed that they are `Not logged in. Use 'cf login' or cf login --sso to log in.` 
-- Scenario: commands that require the user to be targeting an org and space. Most commands require an `org` and `space` to be targeted (Examples of exceptions: `feature-flags`, `security-groups`). In the case where users are required to be targeted to an `org` or `space`, they should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
+- Scenario: commands that require the user to be targeting an org and space. When multiple subsequent prerequisites are not met, the user should be provided with that feedback. Most commands require an `org` and `space` to be targeted (Examples of exceptions: `feature-flags`, `security-groups`). In the case where users are required to be targeted to an `org` or `space`, they should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
 
 <img src= "https://www.dropbox.com/s/bajk51bgy4rxavt/Screen%20Shot%202019-06-03%20at%2015.29.14.png?raw=1" width="400"/>
+- Where possible, if not all arguments are provided (requirements for running commands), aborting should happen before the initial command feedback text is displayed. For example:
+
+<img src= "https://www.dropbox.com/s/t16usrux8mryyt2/Screen%20Shot%202019-06-03%20at%2015.25.16.png?raw=1" />
 
 
 
