@@ -63,9 +63,9 @@ Commands which act on resources that make API calls first give the user feedback
 
 5. A final "..." to indicate more output is coming.
 
-6. For "Create"/"delete" and "update" commands a short "OK", after which the command exits with exit code 0.
+6. For "create", "delete" and "update" commands, a short "OK" after which the command exits with exit code 0.
 
-7. Output to the user to indicate a subsequent process or step that is about to/should be initiated to confirm the state of the operation. 
+7. Output to indicate a subsequent process or step that is about to be, or should be, initiated to confirm the state of the operation. 
 
 8. Optionally, a `TIP` to indicate which commands to run next and/or a list command that can be retrieved in a subsequent system call in a table and/or key-value display. Add a `TIP` if the operation, for some reason, is not as transparent to the user as it should be - an example of this is the `update-buildpack` command, which unbeknownst to the user, can create a buildpack resource with a nil stack.
 
