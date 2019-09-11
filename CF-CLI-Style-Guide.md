@@ -22,7 +22,7 @@ The following section describes the patterns we consider to be best practices fo
 
 * When we add functionality to enhance or change existing commands, we must first 	ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). Per [Semantic Versioning](https://semver.org/#semantic-versioning-200), backwards compatibility should be maintained for minor releases.	
 
-* Any updates or new commands must be optional additive or fully **transparent** to the 	user with all changes behind the scenes. They must also provide system feedback. 	
+* Any updates or new commands must be optional, additive, or fully **transparent** to the user with all changes behind the scenes. They must also provide system feedback. 	
 
 * Idempotent (true for all commands except for create command)
 
