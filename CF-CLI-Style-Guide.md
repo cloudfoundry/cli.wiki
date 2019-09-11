@@ -28,9 +28,9 @@ The following section describes the patterns we consider to be best practices fo
 
 * All creates, deletes, lists, etc., should act in a similar fashion; see more information below
 
-* Each command should only perform one function; for example, if it is a linking command, it should only create a link, it should not create additional objects. There may be exceptions in cases of creating and uploading a droplet, for example. 
+* Each command should only perform one function. For example, if it is a linking command, it should only create a link; it should not create additional objects. There may be exceptions, such as the case of creating and uploading a droplet. 
 
-* Targeting requirements should be consistent across new commands
+* Targeting requirements should be consistent across new commands.
 
 ## System Feedback & Transparency
 
