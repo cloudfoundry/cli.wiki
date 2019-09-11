@@ -40,9 +40,11 @@ We intend to provide users with the following interactions on cf CLI commands:
 
 * Feedback when a process completes
 
+* Quick access to the state of a process
+
 * Quick access to the state of an object
 
-* Quick access to the state process
+
 
 The following sequence of commands and output shows examples of how the cf CLI delivers the four interactions mentioned above.
 
