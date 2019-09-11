@@ -26,7 +26,7 @@ The following section describes the patterns we consider to be best practices fo
 
 * Idempotent (true for all commands except for create command)
 
-* All creates, deletes, lists, etc should act in a similar fashion; see more information below
+* All creates, deletes, lists, etc., should act in a similar fashion; see more information below
 
 * Each command should only perform one function; for example, if it is a linking command, it should only create a link, it should not create additional objects. There may be exceptions in cases of creating and uploading a droplet, for example. 
 
