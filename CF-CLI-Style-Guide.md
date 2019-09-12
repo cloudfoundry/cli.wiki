@@ -102,7 +102,7 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Fields, rows and headers should not disappear except in the case of a major release of the CLI.  If one exists, it should always display.  We strive to maintain this consistency in order to be friendly to scripting with the CLI.
 
-* Any idempotent command that doesn't actually run an operation should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
+* Any idempotent command that doesn't actually run an operation should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the requested deletion did not occur).
 
 * When two flag combinations cannot be used together, we like to fail fast, however there are cases in which we can't: for example if `path` and `--assign-stack` flags are used together the first validation (because we use go flags) is done to check if the `path` provided is valid, then the command will fail on the flag validation. 
 
