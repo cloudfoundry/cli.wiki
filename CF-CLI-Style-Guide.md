@@ -100,7 +100,7 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Outside of flavor text (see above), we avoid displaying colors. In some critical cases, we display color: for example, if you have an app that's down we show status and instances in color. 
 
-* Fields, rows, headers, should not disappear unless it is a major bump of the CLI - if it exists, it should always display (if we decide to add a column, for example) - for scripting reasons we should stay consistent
+* Fields, rows and headers should not disappear except in the case of a major release of the CLI.  If one exists, it should always display.  We strive to maintain this consistency in order to be friendly to scripting with the CLI.
 
 * Any idempotent command that doesn't actually run an operation should output a warning (deleting a space that doesn't exist, for example, should complete successfully but should output a warning to say that the delete did not occur)
 
