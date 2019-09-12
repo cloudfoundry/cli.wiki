@@ -88,8 +88,7 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a `TIP` that an app restart is required for the change to take effect.
 
-* Commands that orchestrate others (e.g. `push`) should display new feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
-
+* Commands that orchestrate other commands (as `push` does, for example) should display feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
 
 * The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
 
