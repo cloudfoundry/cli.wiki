@@ -90,13 +90,13 @@ Commands which act on resources that make API calls first give the user feedback
 
 * Commands that orchestrate other commands (as `push` does, for example) should display feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
 
-* The user should be given feedback again when the process completes. That can either be (For non-list or informational commands): 
+* The user should be given feedback again when the process completes. That can either be (for non-list or informational commands): 
 
-    * An error message, (eventually) leading to the command aborting with `FAILED` and exit code `1`. We display the `FAILED` message on the last line of the output. If there is a `TIP`, then it is outputted after the `FAILED`, with a blank line in between.  Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
+    * An error message, (eventually) leading to the command aborting with `FAILED` and exit code `1`. We display the `FAILED` message on the last line of the output. If there is a `TIP`, then its output is printed after the `FAILED` message with a blank line in between.  Note: as a general rule, we check flag validity before we make api calls. If there is an error, we print out the reason for the error. 
 
-    * A short `OK`, possibly with a `TIP` or warning message, after which the command exits with exit code `0`. `TIP`s should only be used if the transaction was non-transparent or if there's an additional action the user might want to take on the resource. 
+    * A short `OK`, possibly with a `TIP` or warning message and exit code `0`. `TIP`s should only be used if the transaction was non-transparent or if there is an additional action the user might want to take on the resource. 
 
-    * All errors and warnings should go to STDERR, and should be in plain text
+    * All errors and warnings should go to STDERR, and should be in plain text.
 
 * Outside of flavor text (see above), we avoid displaying colors. In some critical cases, we display color: for example, if you have an app that's down we show status and instances in color. 
 
