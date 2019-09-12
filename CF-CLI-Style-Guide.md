@@ -80,9 +80,9 @@ Commands which act on resources that make API calls first give the user feedback
 
     * "Get" commands display a key-value list with the retrieved information. For resources that include collections within, they may also display a table. For example, `app` displays a key-value list specific to an app followed by tables with instance details for each process. The key-list design guidelines are defined elsewhere in this guide.
 
-    * "Create"/”delete” and “update” commands display “OK” to clarify the action completed successfully:
+    * "Create", ”delete” and “update” commands display “OK” to clarify the action completed successfully:
 
-        * "Delete" commands on a resource that could not be found display a “Resource 'X' does not exist” warning message together with the “OK” status message that the desired state is considered reached (the resource is gone) but brings attention to the user that they may want to double check the right resource was specified to the command - the command exits with `0` for the same reason. 
+        * "Delete" commands on a resource that could not be found display a “Resource 'X' does not exist” warning message together with the “OK” status message to indicate that the desired state is considered reached (the resource is gone), but brings attention to the user that they may want to double-check the right resource was specified to the command. The command exits with `0` for the same reason. 
 
         * "Create" or “update” commands may display additional information that the user would need to proceed. For example, `create-package` should display the package information so the user can proceed to set a droplet for the app.
 
