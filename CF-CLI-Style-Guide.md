@@ -86,7 +86,7 @@ Commands which act on resources that make API calls first give the user feedback
 
         * "Create" or “update” commands may display additional information that the user would need to proceed. For example, `create-package` should display the package information so the user can proceed to set a droplet for the app.
 
-* Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a tip that an app restart is required for the change to take effect.
+* Commands that require additional action to take effect on a resource should say so. For example, `set-health-check` displays a `TIP` that an app restart is required for the change to take effect.
 
 * Commands that orchestrate others (e.g. `push`) should display new feedback text for each action it takes, to help the user investigate or report how far the command proceeded and what it was doing in case the output stalls or the command fails.
 
@@ -95,7 +95,7 @@ Commands which act on resources that make API calls first give the user feedback
 
     * An error message, (eventually) leading to the command aborting with `FAILED` and exit code `1`. We display the `FAILED` message on the last line of the output. If there is a `TIP`, then it is outputted after the `FAILED`, with a blank line in between.  Note as a general rule, we check flag options validity first before we make api calls. If there is an error, we should print out the reason for the error. 
 
-    * A short `OK`, possibly with a tip or warning message, after which the command exits with exit code `0`. Tips should only be used if the transaction was non-transparent or if there's an additional action the user might want to take on the resource. 
+    * A short `OK`, possibly with a `TIP` or warning message, after which the command exits with exit code `0`. `TIP`s should only be used if the transaction was non-transparent or if there's an additional action the user might want to take on the resource. 
 
     * All errors and warnings should go to STDERR, and should be in plain text
 
@@ -174,7 +174,7 @@ Most CF CLI commands fall into five types. To give users a predictable and consi
 
         *  Display the name of the new item to confirm it was created.
 
-        *  If there are additional actions required after the resource is created, add a tip at the end of the output.
+        *  If there are additional actions required after the resource is created, add a `TIP` at the end of the output.
 
         * If the resource already exists, the command should return output to say the resource already exists.
 
@@ -320,7 +320,7 @@ Thereafter, the commands are grouped in sections (Examples, Alias (if applicable
 
 Common global environment variables (if any) are displayed last, for example, see the `push` help text.
 
-If required, you may also display a TIP after the USAGE information (see `update-buildpack`) if there are important gotchas that the user should be aware of.
+If required, you may also display a `TIP` after the USAGE information (see `update-buildpack`) if there are important gotchas that the user should be aware of.
 
 In rare occasions, a WARNING section may appear - see `cf login -h` - to alert users of any security-related information they should be aware of.
 
@@ -447,7 +447,7 @@ Example of color blind friendly colors as described above:
 
 <img src="https://www.dropbox.com/s/gb2ikigq7js3xx1/Screen%20Shot%202019-07-25%20at%2017.31.20.png?raw=1" />
 
-Warnings, error messages, `TIP` are in plain text.
+Warnings, error messages, `TIP`s are in plain text.
 
 
 
