@@ -51,7 +51,9 @@ The following section describes the patterns we consider to be best practices fo
 
 * **Backwards compatibility:** When we add functionality to enhance or change existing commands, we must first ensure that functionality is backwards compatible. Do not add functionality that will break existing users without contacting the cf CLI team. Check the latest supported [version](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#cf-cli-minimum-supported-version). Per [Semantic Versioning](https://semver.org/#semantic-versioning-200), backwards compatibility should be maintained for minor releases.
 * **Transparency:** Any updates or new commands must be optional, additive, or fully **transparent** to the user with all changes behind the scenes. They must also provide system feedback.
-* **Idempotency:** Commands should be idempotent (except for create commands).
+* **Idempotency:** Commands should be idempotent (exits with `0` and `OK` when the intended state is unchanged after you run a command. Examples include:
+   - `create-space` (or `create-route`, `create-org`, etc) when the resource already exists
+   - `delete-buildpack` (or `delete` app, `delete-org`, `delete-private-domain`, etc) when the resource does not exist
 * **Consistency:** All create commands, delete commands, list commands, etc., should act in a similar fashion. See [Implementing Commands](#implementing-commands) for more information. Targeting requirements should be consistent across new commands.
 * **Composability:** Each command should only perform one function. For example, if it is a linking command, it should only create a link; it should not create additional objects. There may be exceptions, such as the case of creating and uploading a droplet.
 
