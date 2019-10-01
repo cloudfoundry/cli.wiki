@@ -365,9 +365,7 @@ Some commands require a minimum version of an API endpoint; these include newer 
 
 Users are notified when executing a command for a feature not available in their targeted CF endpoint. The CLI aborts with `Failed` and exit code `1`, and states the required API version for the command, flag or value specified, and if available and relevant, the current API version. For example, `Using FEATURE requires CF API version 3.25.0 or higher. Your target is 3.4.0.` (See `buildpacks` functionality for `cf push app -b ruby_buildpack -b python_buildpack` for an example of the message.)
 
-## Using env vars
 
-Environment variables are only used in select cases, and used sparingly - at times only passwords are set as environment variables. For example, you can set `export CF_USERNAME="$USERNAME"` and `export CF_PASSWORD="$PASSWORD"` and run `cf auth` to log in.
 
 ## Plugins
 
