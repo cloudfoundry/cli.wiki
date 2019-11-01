@@ -29,7 +29,7 @@ Also, the cf CLI depends on certain features provided by its implementation lang
 
 ## A Complete List of Changes You Can Expect 
 
-The table below goes into more details about changes that you might expect, not every release will contain every single change listed below, (Please refer to [release notes](https://github.com/cloudfoundry/cli/releases) for changes included in each release); the intent is to codify changes for each release version so that users know what to expect, and so that contributors adhere to this versioning policy. 
+The table below goes into more details about changes that you might expect, not every release will contain every single change listed below (Please refer to [release notes](https://github.com/cloudfoundry/cli/releases) for changes included in each release.); the intent is to codify changes for each release version so that users know what to expect, and so that contributors to the cf CLI adhere to this versioning policy. 
 
 
 
