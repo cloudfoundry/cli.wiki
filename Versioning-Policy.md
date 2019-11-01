@@ -11,6 +11,7 @@ There is no interface supported for public use in the code base.
 
 The following sections discuss the impact of this policy in more detail.
 
+
 ## Upgrading the cf CLI
 When upgrading the cf CLI to a higher patch release, e.g. from 6.35.0 to 6.35.1, one can expect the new release to primarily consist of bug fixes. It may also include improvements to help, flavor text, trace output and translations, but no new commands or options.
 Also, the information returned when running a command on different patch releases against the same API endpoint should not change, e.g. no columns in a table added or removed.
@@ -23,9 +24,41 @@ Note that this policy does not offer protection against unintended changes in be
 
 Also, the cf CLI depends on certain features provided by its implementation language Golang and its tooling, such as support for multiple platforms and operating systems. Due to occasional security vulnerability patches for Golang, the cf CLI is generally built with the latest (patch release) version of Golang. If Golang stops supporting certain platforms or operating systems, e.g. Windows Vista or 32 bit because it reached its vendor's general "End of Life", the cf CLI will also stop supporting that platform. This will not be considered a change that requires a major version bump, even if the cf CLI completely stops working: most users will not be affected by this anyway, and any users still on such platforms should be migrating anyway - a major version bump would cause alarm and confusion among users of supported platforms who would worry they would be affected as well.
 
-Also note that the versioning and policy apply to the cf CLI binaries, not to the installers:
-It is recommended to download installers from the published URLs or using one of the documented package managers.  
-Published URLs may redirect requests to URLs that may change over time, so may installer filenames change over time.
+
+
+
+## A Complete List of Changes You Can Expect 
+
+The table below goes into more details about changes that you might expect, not every release will contain every single change listed below, (Please refer to [release notes](https://github.com/cloudfoundry/cli/releases) for changes included in each release); the intent is to codify changes for each release version so that users know what to expect, and so that contributors adhere to this versioning policy. 
+
+
+
+
+| Type |      Patch Release      |    Minor Release    |      Major Release     |      Notes     |       
+| :--------------| :-------------- | :-------------------- |:----------------------- |:----------------------- |
+| **Arguments Options** |   No removal or new required arg | No removal or new required arg |  |  |
+| **Bugs**|   Bug fixes   | Bug fixes | Bug fixes |  |
+| **Config** |   Backwards compatible updates   | Backwards compatible updates   |     |   As long as functionality is backwards compatible, we reserve the right to remove/edit properties in the config in patch and minor releases. The config is not a public interface. |
+| **Commands** |   No removal of commands   | No removal of commands  |   |     |
+| **Command Output** | Changes to command output    | Changes to command output   | Changes to command output   |  Command output has changed in many 6.x.x releases. In v7 CLI some output is no longer controlled by the cf CLI (we return the CC API response). Therefore, output is subject to change in any release.   |
+| **CVE** |   CVE fixes   | CVE fixes  | CVE fixes  |     |
+| **Golang updates** | [Change Golang version](https://github.com/cloudfoundry/cli/releases/tag/v6.36.2) if there is a Golang-related issue | Update to a minor or major version of Golang   | Update to a minor or major version of Golang | Major versions of Golang may contain changes to operating system support. See the Support for Operating Systems below, and our [Upgrading Section](https://github.com/cloudfoundry/cli/wiki/Versioning-Policy#upgrading-the-cf-cli) for more information regarding alignment with Golang's supported platforms and operating systems.  |
+| **Depcrecation** | Adds deprecation warnings | Adds deprecation warnings  | Removal of deprecated commands and features |
+| **Exit Codes**  |     | Changes only if a bug is found | Changes only if a bug is found | In v7,  idempotent [commands](https://github.com/cloudfoundry/cli/wiki/CF-CLI-Style-Guide#general-principles) will exit `0`. Once v7 GAs, changes in exit codes will be rare and changed only if a bug is found. If this occurs, we will of course document it in release notes. |
+| **Features** | | New features - **additive** only (e.g new commands or backwards compatible flag options) | New features (e.g new commands or flag options)  |
+| **Flag Options**  |  No removal of flag options   | No removal of flag options |  |  |
+| **Flavor Text** |   Flavor text updates   | Flavor text updates | Flavor text updates |  |
+| **Help Text** |   Help text updates   | Help text updates | Help text updates |  |
+| **Key/Value** |   No changes to key/value display   | Additive-only changes to key/value display | Removal of key/value items |  |
+| **Operating System Support** |      | Tied to Golang's Support for OS | Tied to Golang's Support for OS | If Golang stops supporting certain platforms or operating systems, e.g. Windows Vista or 32 bit because it reached its vendor's general "End of Life", the cf CLI will also stop supporting that platform. We will notify the Community before we upgrade a major version of Golang which contains OS support changes.   |
+| **Table Display** |  No changes to table display   | Additive-only changes to table display | Removal of table items | In minor releases, we will endeavor not to change column order. New columns will be added to the last column. |
+| **Trace Output** |   Trace output changes  | Trace output changes | Trace output changes |  |
+| **Translations** |   Translation updates   | Translation updates | Translation updates |  |
+| **Versioning** |   Backwards Compatibility in concert with our Versioning Policy  | Backwards Compatibility in concert with our Versioning Policy |  |  |
+
+
+
+
 
 ## Compatibility cf CLI with CF releases/CC API versions
 It is the cf CLI team’s aim to deliver a CLI that can be used by all Cloud Foundry users; a single tool to talk to all your Cloud Foundry deployments. This includes your local bosh-lite deployments as well as your production, commercial and possibly multi-region Cloud Foundry based aPaaS and products.
