@@ -38,7 +38,7 @@ The table below goes into more details about changes that you might expect, not 
 | :--------------| :-------------- | :-------------------- |:----------------------- |:----------------------- |
 | **Arguments Options** |   No removal or new required arg | No removal or new required arg |  |  |
 | **Bugs**|   Bug fixes   | Bug fixes | Bug fixes |  |
-| **Config** |   Backwards compatible updates   | Backwards compatible updates   |     |   As long as functionality is backwards compatible, we reserve the right to remove/edit properties in the config in patch and minor releases. The config is not a public interface. |
+| **Config** |   Backwards compatible updates   | Backwards compatible updates   |     |   As long as functionality is backwards compatible (older versions (within in our support window) of the config works as expected), we reserve the right to remove/edit properties in the config in patch and minor releases. The config is not a public interface. |
 | **Commands** |   No removal of commands   | No removal of commands  |   |     |
 | **Command Output** | Changes to command output    | Changes to command output   | Changes to command output   |  Command output has changed in many 6.x.x releases. In v7 CLI some output is no longer controlled by the cf CLI (we return the CC API response). Therefore, output is subject to change in any release.   |
 | **CVE** |   CVE fixes   | CVE fixes  | CVE fixes  |     |
