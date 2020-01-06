@@ -90,8 +90,7 @@ Going forward, we want to give users a more predictable annual cycle for cf CLI 
 
 To this end, CF CLI will only maintain support as far back as the previous year’s CF Certification, and we've also add additional cushion to enable a more seamless upgrade process. Older CF CLI versions compatible with older CF releases will continue to be available. However, upon the new year, the first CLI release of that year will remove all code pertaining to unsupported releases. 
 
-| Start of Support Window | Minimum CF Deployment/Release | Minimum Cloud Controller API Version | Minimum CAPI Release |
+| Start of Support Window | Minimum CF Deployment | Minimum Cloud Controller API Versions | Minimum CAPI Release |
 |-------------------------|-------------------------------|--------------------------------------|----------------------|
 |Jan 1, 2020|CF Deployment v6.9.0|2.128.0/3.63.0|1.74.0|
 |Jan 1, 2019|CF Deployment v1.7.0|2.100.0/3.35.0|1.46.0|
-|Jan 1, 2018|CF Release v251|2.69.0/3.4.0|1.15.0|
