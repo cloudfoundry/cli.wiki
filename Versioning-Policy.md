@@ -92,5 +92,6 @@ To this end, CF CLI will only maintain support as far back as the previous yearâ
 
 | Start of Support Window | Minimum CF Deployment/Release | Minimum Cloud Controller API Version | Minimum CAPI Release |
 |-------------------------|-------------------------------|--------------------------------------|----------------------|
+|Jan 1, 2020|CF Deployment v6.9.0|2.128.0/3.63.0|1.74.0|
+|Jan 1, 2019|CF Deployment v1.7.0|2.100.0/3.35.0|1.46.0|
 |Jan 1, 2018|CF Release v251|2.69.0/3.4.0|1.15.0|
-|Jan 1, 2019|CF Deployment v1.7.0/CF Release v284|2.100.0/3.35.0|1.46.0|
