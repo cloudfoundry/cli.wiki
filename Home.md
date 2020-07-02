@@ -8,12 +8,12 @@ we cannot promise any form of stability or correctness within these builds._
 **Use at your own risk!**
 
 
-
 We currently only provide tar'd binaries of our edge builds:
 
 |                  | Mac OS X 64 bit        | Windows 64 bit           | Linux 64 bit           |
 | :--------------: | :--------------------: |:-----------------------: | :--------------------: |
-| v6 Binaries      | [tgz][binary-v6-macos] | [zip][binary-v6-windows] | [tgz][binary-v6-linux] |
+| v6      | [tgz][binary-v6-macos] | [zip][binary-v6-windows] | [tgz][binary-v6-linux] |
+| v7      | [tgz][binary-v7-macos] | [zip][binary-v7-windows] | [tgz][binary-v7-linux] |
 
 
 # Repositories maintained by the CLI Team
