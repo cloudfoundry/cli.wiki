@@ -1,5 +1,5 @@
 # CF CLI Architecture Diagram
-The CF CLI `master` branch contains both the V6 and V7 CLIs:
+All CF CLI major versions have their own branch (e.g. [v6](https://github.com/cloudfoundry/cli/tree/v6)).
 
 [[https://github.com/cloudfoundry/cli/blob/master/doc/cf-cli-architecture.jpg|alt=CLI Architecture]]
 
@@ -13,7 +13,7 @@ The CF CLI `master` branch contains both the V6 and V7 CLIs:
 
 ## General Command Flow
 When a CLI command is executed, the following process occurs:
-1. All the command line arguments (i.e. os.Args) are provided to the [go-flags](https://github.com/jessevdk/go-flags) package with the appropriate command list (either command/common/command_list_v6.go or command/common/command_list_v7.go).
+1. All the command line arguments (i.e. `os.Args`) are provided to the [go-flags](https://github.com/jessevdk/go-flags) package with the appropriate branch specific command list (e.g: [v6](https://github.com/cloudfoundry/cli/blob/v6/command/common/command_list_v6.go)).
 1. go-flags will use the command line arguments to instantiate the correct command struct and populate the `struct`'s fields.
 1. The command's `Setup` function is called with a preloaded UI and an in memory copy of the CLI config. This `Setup` function creates all the necessary API clients and Actors required for the command.
 1. The command's `Execute` function is called; the `Execute` function [generally] runs through the following:
