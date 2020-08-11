@@ -40,7 +40,7 @@ The following is a list of files **exclusive** to the V6 CLI:
 ```
 
 ## V7 Packages/Files
-When the CLI's `main` package is compiled **with** the `V7` tag, the V7 CLI's command list is used in the generated binary. The V7 CLI's command list is identical to the V6 CLI's command list, with the exception of some `command/v7` commands overwriting the analogous `command/v6` commands. These `command/v7` commands should exclusively use the `actor/v7action` package to perform their business operations.
+The V7 CLI's command list is identical to the V6 CLI's command list, with the exception of some `command/v7` commands overwriting the analogous `command/v6` commands. These `command/v7` commands should exclusively use the `actor/v7action` package to perform their business operations.
 
 > Note: While the Cloud Controller V3 API is transitioning, there may be a need to _temporarily_ use the `v2action` package to fill in missing functionality in the `v7action` package.
 
