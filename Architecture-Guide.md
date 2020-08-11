@@ -27,7 +27,7 @@ When a CLI command is executed, the following process occurs:
 1. When a command has returned from its `Execute`, any changes to the CLI config are written to disk.
 
 ## V6 CLI Packages/Files
-When the CLI's `main` package is compiled **without** the `V7` tag (or with the `!V7` tag), the V6 CLI's command list is used in the generated binary. This command list points **exclusively** to the commands under `command/v6`, `command/common`, and `command/plugin`. Each command uses some combination of the `v2action.Actor`, `v3action.Actor`, `v2v3action.Actor`, and the `Push.Actor` to perform the desired action.
+The v6 CLI uses the v6 CLI Command List. This command list points **exclusively** to the commands under `command/v6`, `command/common`, and `command/plugin`. Each command uses some combination of the `v2action.Actor`, `v3action.Actor`, `v2v3action.Actor`, and the `Push.Actor` to perform the desired action.
 
 The following is a list of files **exclusive** to the V6 CLI:
 ```
