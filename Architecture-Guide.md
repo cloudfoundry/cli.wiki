@@ -1,7 +1,7 @@
 # CF CLI Architecture Diagram
 All CF CLI major versions have their own branch (e.g. [v6](https://github.com/cloudfoundry/cli/tree/v6)).
 
-[[https://github.com/cloudfoundry/cli/blob/master/doc/cf-cli-architecture.png|alt=CLI Architecture]]
+[[https://github.com/cloudfoundry/cli/blob/master/doc/cf-cli-architecture-2.png|alt=CLI Architecture]]
 
 ### Glossary:
 - `main.go` (Orange): Entry point into the CF CLI.
