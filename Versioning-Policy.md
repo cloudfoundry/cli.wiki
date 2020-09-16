@@ -82,7 +82,7 @@ For example, with these considerations, it was decided to remove code branches f
 - CF v203 was published in March 2015, so any CF Certification would have expired by now (CF Certifications expire after a year)
 - The Loggregator team deprecated the Loggregator Consumer library in favor of the Noaa library. The Noaa library only communicates with the Doppler endpoint, deemed reliable from CF v203. The cf CLI team cannot take over support of the deprecated library, hence the need to remove it.
 
-### CF CLI Minimum Supported Version
+### CF CLI v6 Minimum Supported Version
 
 In order to focus our resources on the most valuable features and bug fixes, the CF CLI team periodically announces the end of support for older Cloud Controller (CC) API versions. See the table below for the currently supported minimum.
 
