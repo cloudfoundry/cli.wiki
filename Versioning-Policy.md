@@ -13,12 +13,13 @@ The following sections discuss the impact of this policy in more detail.
 
 
 ## Upgrading the cf CLI
-When upgrading the cf CLI to a higher patch release, e.g. from 7.0.1 to 7.0.2, one can expect the new release to primarily consist of bug fixes. It may also include improvements to help, flavor text, trace output and translations, but no new commands or options.
-Also, the information returned when running a command on different patch releases against the same API endpoint should not change, e.g. no columns in a table added or removed.
-
-When upgrading the cf CLI to a higher minor release, e.g. from 7.0.2 to 7.1.0, one can expect new features, including new commands and options, in addition to bug fixes and other changes expected in patch releases.
-
-When upgrading the cf CLI to a higher major release, e.g. from 6.52.0 to 7.0.0, one can expect major feature changes, including removal of deprecated commands, new workflows and other changes that likely would break existing scripts and plugins.
+- **When upgrading to a new patch release (e.g. from 7.0.1 to 7.0.2)...**<br/>
+one can expect the new release to primarily consist of bug fixes. It may also include improvements to help, flavor text, trace output and translations, but no new commands or options.
+Also, the information returned when running a command on different patch releases against the same API endpoint should not change, e.g. no columns in a table added or removed.<br/><br/>
+- **When upgrading to a new minor release (e.g. from 7.0.2 to 7.1.0)...**<br/>
+one can expect new features, including new commands and options, in addition to bug fixes and other changes expected in patch releases.<br/><br/>
+- **When upgrading to a new major release (e.g. from 6.52.0 to 7.0.0)...**<br/> 
+one can expect major feature changes, including removal of deprecated commands, new workflows and other changes that likely would break existing scripts and plugins.
 
 Note that this policy does not offer protection against unintended changes in behavior in releases that could cause regressions even in upgrades to patch releases. However, such regressions will be treated with priority and considered for resolution in the first upcoming release, or even cause an additional patch release to be scheduled ahead of the originally planned subsequent release.
 
