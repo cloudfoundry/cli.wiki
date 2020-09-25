@@ -1,5 +1,5 @@
 ### Version Switching
-The GA'd v7 cf CLI binary is named `cf` whereas all the beta release v7 binaries were named `cf7`.
+The GA'd v7 cf CLI binary is named `cf7`, and there is a symlink from `cf` -> `cf7`.
 Workflows that require switching between the v7 and v6 CLIs can be scripted to accomodate utilizing binaries of the same name on a single computer.
 
 Below you'll find instructions for each of the package managers we support.
