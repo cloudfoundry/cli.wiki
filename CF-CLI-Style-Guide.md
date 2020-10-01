@@ -24,6 +24,7 @@ This document represents the **desired state** of the CLI. If existing commands 
   * [Update commands](#update-commands)
   * [Delete commands](#delete-commands)
   * [Link commands](#link-commands)
+* [Prefer single positional arguments](#prefer-single-positional-arguments)
 * [Adding flags to existing commands](#adding-flags-to-existing-commands)
   * [Args vs. flags](#args-vs-flags)
   * [Input files](#input-files)
@@ -232,14 +233,23 @@ There are exceptions to these patterns which are important to discuss:
   * See the [command naming conventions](#command-naming-conventions) for VERB-NOUN imperatives. Consistency in naming should be adhered to.
   * Linking commands should only create a link, it should not create additional objects.
 
+# Prefer single positional arguments
+Because it's difficult to remember which argument should be provided first, second, third, and because submitting a command with mis-ordered arguments could have undesired consequences, commands with more than one required input should be designed with a single positional argument. 
+* The input to choose as the positional argument should be most directly correlated to the command's action  - for example, (and this example is aspirational as it's current implementation actually breaks with this recommendation) `cf bind-service` requires both SERVICE_INSTANCE_NAME and APP_NAME. SERVICE_INSTANCE_NAME should be the arg because the action and noun refer directly to the service, not the app - If it was `bind-app`, then it would make sense for APP_NAME to be the arg. 
+* All additional required inputs should be implemented as required flags
+* Where a logical sane default for a required flag exists, that flag should be implemented as optional - For example: `cf revision APP_NAME --revision REVISION_NUMBER` can be run without `--revision` because returning the app's current deployed revision would be a logical command response when no specific revision was specified.
+* To migrate an existing command to this pattern, the following steps should be taken:
+  1. Make both work in a minor release of the current cli.  Produce a deprecation warning indicating that the next major revision will make a hard cut to the new pattern.
+  1. Hard cut over to the new command format in the next major CLI release.
+
 # Adding flags to existing commands
 
 For information on flag validation, see section about [failing fast](#failing-fast). For information on flag design, see [flag design](#flag-design).
 
 ## Args vs. flags
-* Args are required (For example, bind-service - you always need the app name and service name)
-* flags are optional/supplementary to an arg (For bind-service, you could also provide a `-c` (for json), or `--binding-name` flags.
-* if you are not 100% sure that args are not going to be required in the future, then make them flags - even if they are required right now
+* Args are required (For example, `bind-service` requires the app name and service name)
+* Flags are optional/supplementary to an arg (For bind-service, you could also provide a `-c` (for json), or `--binding-name` flags)
+* If you are not 100% sure that args are not going to be required in the future, then make them flags - even if they are required right now
 * Flags are tab completed; args do not do tab completion
 
 ## Input files
