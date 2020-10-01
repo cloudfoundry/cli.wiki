@@ -59,7 +59,7 @@ The following section describes the patterns we consider to be best practices fo
 
 ## Failing fast
 
-The CLI aims to give feedback to the user as quickly as possible when some input or setup for a command is incorrect. Some places where this is relevant are on **invalid flags** and **incorrect command prerequisites**.
+The CLI should do whatever it takes to fail in the least amount of time for the end-user. This includes checking the inputs and command setup **as well as** server-side validation that resources to be acted upon are available/accessible. Some places where client-side validation is relevant are on **invalid flags** and **incorrect command prerequisites**. Some places where server-side validation is relevant are on **resource unavailable**.
 
 ### Invalid flags
 
@@ -71,15 +71,24 @@ Commands may have prerequisites - for example, the user is required to be logged
 
 The user should be notified immediately when a prerequisite is not satisfied. Where possible, the command should abort with an error message clarifying which prerequisite was not met and what the user can do about it. The command shall abort with exit code `1`.
 
+### Resource unavailable
+Commands may be executed against a resource that's not available - for example, the user executes a command against a resource that doesn't exist within the targeted org/space or to which the user doesn't have the right to access.
+
+The user should be notified immediately when the resource cannot be acted upon. Where possible, the command should abort with an error message clarifying which resource was unavailable. The command shall abort with exit code `1`. 
+
 **Examples:**
 - Scenario: user is not logged in. Most commands require a user to be logged in, with few exceptions such as `cf marketplace`. The user should be immediately informed that they are `Not logged in. Use 'cf login' or cf login --sso to log in.`
 - Scenario: commands that require the user to be targeting an org and space. When multiple subsequent prerequisites are not met, the user should be provided with that feedback. Most commands require an `org` and `space` to be targeted (Examples of exceptions: `feature-flags`, `security-groups`). In the case where users are required to be targeted to an `org` or `space`, they should be told to target an org and space - not first be told to target an org, and on the subsequent execution fail again and be told to target a space:
 
-  ![](https://www.dropbox.com/s/bajk51bgy4rxavt/Screen%20Shot%202019-06-03%20at%2015.29.14.png?raw=1)
+  ![](https://github.com/cloudfoundry/cli/blob/master/doc/target_fast_fail.png?raw=1)
 
 - Where possible, if not all arguments are provided (requirements for running commands), aborting should happen before the initial command feedback text is displayed. For example:
 
-  ![](https://www.dropbox.com/s/t16usrux8mryyt2/Screen%20Shot%202019-06-03%20at%2015.25.16.png?raw=1)
+  ![](https://github.com/cloudfoundry/cli/blob/master/doc/create-org_fast_fail.png?raw=1)
+
+- Scenario: user misspells resource name(s). The CLI should validate the existence of required resource(s) and abort with immediate feedback when unavailable (especially in cases where a user-prompt/response is required prior to command execution because taking the user all the way through the prompt only to fail subsequently is sub-optimal UX). 
+
+  ![](https://github.com/cloudfoundry/cli/blob/master/doc/rollback_fast_fail.png?raw=1) 
 
 ## System feedback & transparency
 
