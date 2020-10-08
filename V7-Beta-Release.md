@@ -1,3 +1,7 @@
+# The v7 CLI is GA
+The latest v7 cf CLI release can be found on [the releases page](https://github.com/cloudfoundry/cli/releases).
+This will be kept for posterity.
+
 # 7.0.0-beta.23
 
 ## Package Manager Installation
