@@ -1,10 +1,12 @@
-### Downloading the latest V7 CF CLI
+### Downloading the latest v7 CF CLI
 
-**Important Note**: The v7 CF CLI is now GA and the binary has been renamed from `cf7` to `cf`. If you're already using the v7 CLI in parallel to the v6 CLI, you may need to change your workflow to accomodate the binary name change. See the [Version Switching](#version-switching) section for instructions. For more information and general status on the v7 CLI, please check [releases](https://github.com/cloudfoundry/cli/releases).
+**Important Note**: The v7 CF CLI binary is named `cf7` with a symlink `cf` which points to it so CLI commands can be invoked using either `cf` or `cf7`. 
+
+If you're already using the v7 CLI in parallel to the v6 CLI (using `cf` to invoke v6 and `cf7` to invoke v7), you may need to change your workflow. See the [Version Switching Guide](https://github.com/cloudfoundry/cli/wiki/Version-Switching-Guide) for instructions. For more information and general status on the v7 CLI, please check [releases](https://github.com/cloudfoundry/cli/releases).
 
 #### Compatibility
 The v7 CLI's minimum supported version of the CC API is `v3.85.0` (published in [CAPI release v1.95.0](https://github.com/cloudfoundry/capi-release/releases/tag/1.95.0)).
-See the [releases](https://github.com/cloudfoundry/cli/releases) page for the minimum CAPI versions required for each V7 release.
+See the [releases](https://github.com/cloudfoundry/cli/releases) page for the minimum CAPI versions required for each v7 release.
 
 
 #### Installing using a package manager
