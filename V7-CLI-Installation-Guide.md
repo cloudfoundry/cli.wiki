@@ -52,7 +52,8 @@ Release notes, and 32 bit releases can be found [here](https://github.com/cloudf
 curl -L "https://packages.cloudfoundry.org/stable?release=macosx64-binary&version=v7&source=github" | tar -zx
 # ...or Linux 64-bit binary
 curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&version=v7&source=github" | tar -zx
-# ...move it to /usr/local/bin or a location you know is in your $PATH
+# ...move it (and the "cf" symlink which points to it) to /usr/local/bin or a location you know is in your $PATH
+mv cf7 /user/local/bin
 mv cf /usr/local/bin
 # ...copy tab completion file on Ubuntu (takes affect after re-opening your shell)
 sudo curl -o /usr/share/bash-completion/completions/cf7 https://raw.githubusercontent.com/cloudfoundry/cli-ci/master/ci/installers/completion/cf7
