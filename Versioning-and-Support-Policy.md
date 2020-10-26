@@ -1,4 +1,21 @@
-# Versioning Policy of the cf CLI
+# Support Policy
+
+All new features, enhancements, and fixes will be made on the v7 CLI.
+
+The v6 CLI will _only_ be updated to resolve the most severe defects and/or security issues.
+At some point in the future, the v2 CC API endpoint will be deprecated by CAPI (see the [v2 CC API deprecation plan](https://docs.google.com/document/d/1KFZogeeexOqFf13oKHloe2QAorLh9OqwQHp8JvBl9lY/edit?usp=sharing)) and the v6 CLI will be incompatible with CAPI once a `capi-release` that deprecates the v2 endpoint has been published.
+
+### CF CLI Min/Max Supported Versions of CF Deployment and CAPI
+
+Our aim is to provide a cf CLI release compatible with every version of CF deployment greater than or equal to `v7.0.0`.
+
+|CLI Major Version | Start of Support Window | Min CF Deployment | Min Cloud Controller API Versions | Min CAPI Release | Max CF Deployment | Max Cloud Controller API Versions | Max CAPI Release |
+|-------------------------|-------------------------|-------------------------------|--------------------------------------|----------------------|----------------------|----------------------|----------------------|
+|V6|Jan 1, 2020|v7.0.0|2.128.0/3.63.0|1.74.0|v13.4.0|2.149.0/3.84.0|v1.94.0|
+|V7|June 25, 2020|v13.5.0|2.150.0/3.85.0|1.95.0|Latest|Latest|Latest|
+
+
+# Versioning Policy
 
 The cf CLI uses semantic versioning to give its users an idea of what to expect when upgrading, how much effort one can expect to need to put in investigating whether an upgrade could break scripts, accustomed workflows, written notes and instructions.  
 It offers confidence that commands and features do not disappear between releases unexpectedly.
@@ -54,25 +71,3 @@ The table below goes into more details about changes that you might expect, not 
 | **Trace Output** |   Trace output changes  | Trace output changes | Trace output changes |  |
 | **Translations** |   Translation updates   | Translation updates | Translation updates |  |
 | **Versioning** |   Backwards Compatibility in concert with our Versioning Policy  | Backwards Compatibility in concert with our Versioning Policy |  |  |
-
-
-## Compatibility cf CLI with CF releases/CC API versions
-
-It is the cf CLI team’s aim to deliver a CLI that can be used by all Cloud Foundry users; a single tool to talk to all your Cloud Foundry deployments. This includes your local bosh-lite deployments as well as your production, commercial and possibly multi-region Cloud Foundry based PaaS and products.
-
-Our aim is to provide a cf CLI release compatible with every version of CF deployment greater than or equal to `v7.0.0`. See the [Readme](https://github.com/cloudfoundry/cli/blob/master/README.md#the-initial-ga-of-the-v7-cf-cli-is-opt-in) for more information on versioning.
-
-### CF CLI v6 Minimum Supported Version
-
-In order to focus our resources on the most valuable features and bug fixes, the CF CLI team periodically announces the end of support for older Cloud Controller (CC) API versions. See the table below for the currently supported minimum.
-
-Going forward, we want to give users a more predictable annual cycle for cf CLI version support cut-offs so you can plan accordingly. We also want to tighten up this timeline so the CF CLI team can narrow its focus to fewer CC API versions without unduly disrupting your use of CF. 
-
-To this end, CF CLI will only maintain support as far back as the previous year’s CF Certification, and we've also add additional cushion to enable a more seamless upgrade process. Older CF CLI versions compatible with older CF releases will continue to be available. However, upon the new year, the first CLI release of that year will remove all code pertaining to unsupported releases.
-
-### CF CLI Min/Max Supported Versions of CF Deployment and CAPI
-
-|CLI Major Version | Start of Support Window | Min CF Deployment | Min Cloud Controller API Versions | Min CAPI Release | Max CF Deployment | Max Cloud Controller API Versions | Max CAPI Release |
-|-------------------------|-------------------------|-------------------------------|--------------------------------------|----------------------|----------------------|----------------------|----------------------|
-|V6|Jan 1, 2020|v7.0.0|2.128.0/3.63.0|1.74.0|v13.4.0|2.149.0/3.84.0|v1.94.0|
-|V7|June 25, 2020|v13.5.0|2.150.0/3.85.0|1.95.0|Latest|Latest|Latest|
