@@ -7,8 +7,7 @@ At some point in the future, the v2 CC API endpoint will be deprecated by CAPI (
 
 ### CF CLI Min/Max Supported Versions of CF Deployment and CAPI
 
-We will provide a supported cf CLI release compatible with every version of CF deployment greater than or equal to `v7.0.0`.
-
+We will provide a supported cf CLI release compatible with every version of CF deployment greater than or equal to `v7.0.0`. The minimum supported version of CF CLI v6 is updated yearly. In January of each year, versions of cf-deployment older than 12-months fall out of support.
 
 |CLI Major Version | Start of Support Window | Min CF Deployment | Min Cloud Controller API Versions | Min CAPI Release | Max CF Deployment | Max Cloud Controller API Versions | Max CAPI Release |
 |-------------------------|-------------------------|-------------------------------|--------------------------------------|----------------------|----------------------|----------------------|----------------------|
