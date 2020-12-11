@@ -12,7 +12,7 @@ We will provide a supported cf CLI release compatible with every version of CF d
 |CLI Major Version | Start of Support Window | Min CF Deployment | Min Cloud Controller API Versions | Min CAPI Release | Max CF Deployment | Max Cloud Controller API Versions | Max CAPI Release |
 |-------------------------|-------------------------|-------------------------------|--------------------------------------|----------------------|----------------------|----------------------|----------------------|
 |V6|Jan 1, 2020|v7.0.0|2.128.0/3.63.0|1.74.0|v13.4.0|2.149.0/3.84.0|v1.94.0|
-|V7|June 25, 2020|v14.0.0|2.150.0/3.85.0|1.101.0|Latest|Latest|Latest|
+|V7|June 25, 2020|v13.5.0|2.150.0/3.85.0|1.95.0|Latest|Latest|Latest|
 
 
 # Versioning Policy
