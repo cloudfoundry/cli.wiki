@@ -9,9 +9,7 @@ This procedure describes how to upgrade Golang for the cf CLI project.
 - [ ] Run the unit and integration tests. Fix any tests that fail and commit changes.
 - [ ] Run `go get -u golang.org/x/<pkg>` for `golang.org/x/` packages we directly depend on
   - [ ] Make sure to rerun the unit and integration tests.
-- [ ] Update the version number in the [developer guide](https://github.com/cloudfoundry/cli/blob/master/.github/CONTRIBUTING.md#development-environment-setup).
-- [ ] Update the [version in `.travis.yml`](https://github.com/cloudfoundry/cli/blob/master/.travis.yml#L3) Verify the change by looking at the travis output for a PR or a commit after the change to `.travis.yml` is pushed.
-- [ ] Commit and Push the `install-ubuntu.sh` version update, and rerun it on all the workstations.
+(https://github.com/cloudfoundry/cli/blob/master/.github/CONTRIBUTING.md#development-environment-setup).
 - [ ] Individually pause all the jobs in the `cli` group in Concourse.
 - [ ] Push changes made to cf cli repo.
 
@@ -22,3 +20,5 @@ This procedure describes how to upgrade Golang for the cf CLI project.
 - [ ] Update TARGET_GO_VERSION in `cli-ci` with the new version #
 - [ ] Refly the pipelines with `ci/bin/reconfigure-pipelines`, `ci/bin/reconfigure-v7-pipelines` and `ci/bin/reconfigure-v8-pipelines`
 - [ ] Starting from the unit tests, unpause each job - waiting for the job to pass with the latest version of GoLang before unpausing the subsequent job.
+- [ ] Update the version number in the [developer guide]
+- [ ] Commit and Push the `install-ubuntu.sh` version update, and rerun it on all the workstations.
