@@ -20,5 +20,7 @@ This procedure describes how to upgrade Golang for the cf CLI project.
 - [ ] Update TARGET_GO_VERSION in `cli-ci` with the new version #
 - [ ] Refly the pipelines with `ci/bin/reconfigure-pipelines`, `ci/bin/reconfigure-v7-pipelines` and `ci/bin/reconfigure-v8-pipelines`
 - [ ] Starting from the unit tests, unpause each job - waiting for the job to pass with the latest version of GoLang before unpausing the subsequent job.
-- [ ] Update the version number in the [developer guide]
+
+## Phase 3: Finalize Changes:
+- [ ] Update the version number in the [developer guide](https://github.com/cloudfoundry/cli/blob/master/.github/CONTRIBUTING.md#development-environment-setup)
 - [ ] Commit and Push the `install-ubuntu.sh` version update, and rerun it on all the workstations.
