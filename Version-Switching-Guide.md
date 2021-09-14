@@ -3,9 +3,9 @@ The GA'd v7 cf CLI binary is named `cf7`, and there is a symlink from `cf` -> `c
 The GA'd v8 cf CLI binary is named `cf8`, and there is a symlink from `cf` -> `cf8`.
 Workflows that require switching between different versions of CLI can be scripted to accommodate utilizing binaries of the same name on a single computer.
 
-*Note:* All the instructions described bellow can be done with any pair of versions. For example: v6 and v7, v7 and v8 or v6 and v8.
-
 Below you'll find instructions for each of the package managers we support.
+
+**Note:** All the instructions described bellow can be done with any pair of versions. For example: v6 and v7, v7 and v8 or v6 and v8.
 
 #### Switching CLI versions Using Brew
 - Assuming you've installed both wanted versions e.g. v6 and v7...
