@@ -1,6 +1,8 @@
 # Support Policy
 
-All new features, enhancements, and fixes will be made on the v7 CLI.
+All new features, enhancements, and fixes will be made on the v8 CLI.
+
+The v7 CLI will be updated with security and bug fixes.
 
 The v6 CLI will _only_ be updated to resolve the most severe defects and/or security issues.
 At some point in the future, the v2 CC API endpoint will be deprecated by CAPI (see the [v2 CC API deprecation plan](https://docs.google.com/document/d/1KFZogeeexOqFf13oKHloe2QAorLh9OqwQHp8JvBl9lY/edit?usp=sharing)) and the v6 CLI will be incompatible with CAPI once a `capi-release` that deprecates the v2 endpoint has been published.
@@ -13,6 +15,7 @@ We will provide a supported cf CLI release compatible with every version of CF d
 |-------------------------|-------------------------|-------------------------------|--------------------------------------|----------------------|----------------------|----------------------|----------------------|
 |V6|Jan 1, 2020|v7.0.0|2.128.0/3.63.0|1.74.0|v13.4.0|2.149.0/3.84.0|v1.95.2|
 |V7|June 25, 2020|v13.5.0|2.150.0/3.85.0|1.95.0|Latest|Latest|Latest|
+|V8|TBD|v16.11.0|2.164.0/3.99.0|1.109.0|Latest|Latest|Latest|
 
 
 # Versioning Policy
