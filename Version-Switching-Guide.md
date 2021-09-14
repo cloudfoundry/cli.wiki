@@ -1,11 +1,14 @@
 ### Version Switching
 The GA'd v7 cf CLI binary is named `cf7`, and there is a symlink from `cf` -> `cf7`.
-Workflows that require switching between the v7 and v6 CLIs can be scripted to accomodate utilizing binaries of the same name on a single computer.
+The GA'd v8 cf CLI binary is named `cf8`, and there is a symlink from `cf` -> `cf8`.
+Workflows that require switching between different versions of CLI can be scripted to accommodate utilizing binaries of the same name on a single computer.
+
+*Note:* All the instructions described bellow can be done with any pair of versions. For example: v6 and v7, v7 and v8 or v6 and v8.
 
 Below you'll find instructions for each of the package managers we support.
 
 #### Switching CLI versions Using Brew
-- Assuming you've installed both the v6 and v7 CLIs as follows...
+- Assuming you've installed both wanted versions e.g. v6 and v7...
   - `brew install cf-cli@7`
   - `brew install cf-cli@6`
 - Switch from v6 to v7:
