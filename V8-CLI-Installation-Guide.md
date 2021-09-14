@@ -3,7 +3,7 @@
 **Important Note**: The v8 CF CLI binary is named `cf8` with a symlink `cf` which points to it so CLI commands can be invoked using either `cf` or `cf8`. 
 
 #### Compatibility
-The v8 CLI's minimum supported version of the CC API is `???` (published in [CAPI release ???](https://github.com/cloudfoundry/capi-release/releases)).
+The v8 CLI's minimum supported version of the CC API is `3.99.0` (published in [CAPI release 1.109.0](https://github.com/cloudfoundry/capi-release/releases/tag/1.109.0)).
 See the [releases](https://github.com/cloudfoundry/cli/releases) page for the minimum CAPI versions required for each v8 release.
 
 
