@@ -1,21 +1,30 @@
-### Downloading the latest v8 CF CLI
+## Downloading the latest v8 CF CLI
 
 **Important Note**: The v8 CF CLI binary is named `cf8` with a symlink `cf` which points to it so CLI commands can be invoked using either `cf` or `cf8`. 
 
-#### Compatibility
+### Compatibility
 The v8 CLI's minimum supported version of the CC API is `3.99.0` (published in [CAPI release 1.109.0](https://github.com/cloudfoundry/capi-release/releases/tag/1.109.0)).
 See the [releases](https://github.com/cloudfoundry/cli/releases) page for the minimum CAPI versions required for each v8 release.
 
 
-#### Installing using a package manager
+### Installing using a package manager
 
-**Mac OS X** and **Linux** using [Homebrew](https://brew.sh/) via the [cloudfoundry tap](https://github.com/cloudfoundry/homebrew-tap):
+#### **Mac OS X** and **Linux** 
+
+using [Homebrew](https://brew.sh/) via the [cloudfoundry tap](https://github.com/cloudfoundry/homebrew-tap):
 
 ```sh
 brew install cloudfoundry/tap/cf-cli@8
 ```
-
 **Note:** `cf` tab completion requires `bash-completion` to be installed properly in order to work.
+
+#### **Windows**
+
+using [Chocolatey](https://community.chocolatey.org/packages/cloudfoundry-cli)
+
+```sh
+choco install cloudfoundry-cli
+```
 
 **Debian** and **Ubuntu** based Linux distributions:
 
