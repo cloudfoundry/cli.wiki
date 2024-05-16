@@ -12,8 +12,8 @@ We currently only provide tar'd binaries of our edge builds:
 
 |                  | Mac OS X 64 bit        | Windows 64 bit           | Linux 64 bit           |
 | :--------------: | :--------------------: |:-----------------------: | :--------------------: |
-| v6      | [tgz][binary-v6-macos] | [zip][binary-v6-windows] | [tgz][binary-v6-linux] |
 | v7      | [tgz][binary-v7-macos] | [zip][binary-v7-windows] | [tgz][binary-v7-linux] |
+| v8      | [tgz][binary-v8-macos] | [zip][binary-v8-windows] | [tgz][binary-v8-linux] |
 
 
 # Repositories maintained by the CLI Team
@@ -48,12 +48,12 @@ We currently only provide tar'd binaries of our edge builds:
     Plugin to batch migrate apps to diego
 
 [CLAW]: https://github.com/cloudfoundry/CLAW
-[binary-v6-linux]: https://cli.run.pivotal.io/edge?arch=linux64&source=github
-[binary-v6-macos]: https://cli.run.pivotal.io/edge?arch=macosx64&source=github
-[binary-v6-windows]: https://cli.run.pivotal.io/edge?arch=windows64&source=github
-[binary-v7-linux]: https://cli.run.pivotal.io/edge?version=v7&arch=linux64&source=github
-[binary-v7-macos]: https://cli.run.pivotal.io/edge?version=v7&arch=macosx64&source=github
-[binary-v7-windows]: https://cli.run.pivotal.io/edge?version=v7&arch=windows64&source=github
+[binary-v7-linux]: https://packages.cloudfoundry.org/edge?version=v7&arch=linux64&source=github
+[binary-v7-macos]: https://packages.cloudfoundry.org/edge?version=v7&arch=macosx64&source=github
+[binary-v7-windows]: https://packages.cloudfoundry.org/edge?version=v7&arch=windows64&source=github
+[binary-v8-linux]: https://packages.cloudfoundry.org/edge?version=v8&arch=linux64&source=github
+[binary-v8-macos]: https://packages.cloudfoundry.org/edge?version=v8&arch=macosx64&source=github
+[binary-v8-windows]: https://packages.cloudfoundry.org/edge?version=v8&arch=windows64&source=github
 [cf-cli-improvements]: https://github.com/cloudfoundry-attic/CF-CLI-Improvements
 [cli-acceptance-tests]: https://github.com/cloudfoundry/cli-acceptance-tests
 [cli-i18n]: https://github.com/cloudfoundry/cli-i18n
