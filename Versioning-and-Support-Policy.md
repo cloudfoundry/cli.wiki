@@ -2,20 +2,16 @@
 
 All new features, enhancements, and fixes will be made on the v8 CLI.
 
-The v7 CLI will be updated with security and bug fixes.
-
-The v6 CLI will _only_ be updated to resolve the most severe defects and/or security issues.
-At some point in the future, the v2 CC API endpoint will be deprecated by CAPI (see the [v2 CC API deprecation plan](https://docs.google.com/document/d/1KFZogeeexOqFf13oKHloe2QAorLh9OqwQHp8JvBl9lY/edit?usp=sharing)) and the v6 CLI will be incompatible with CAPI once a `capi-release` that deprecates the v2 endpoint has been published.
+The v7 CLI will be updated with security and bug fixes until **end of September 2024**.
 
 ### CF CLI Min/Max Supported Versions of CF Deployment and CAPI
 
-We will provide a supported cf CLI release compatible with every version of CF deployment greater than or equal to `v7.0.0`. The minimum supported version of CF CLI v6 is updated yearly. In January of each year, versions of cf-deployment older than 12-months fall out of support.
+We will provide a supported cf CLI release compatible with every version of CF deployment greater than or equal to `v7.0.0`. In January of each year, versions of cf-deployment older than 12-months fall out of support.
 
-|CLI Major Version | Start of Support Window | Min CF Deployment | Min Cloud Controller API Versions | Min CAPI Release | Max CF Deployment | Max Cloud Controller API Versions | Max CAPI Release |
-|-------------------------|-------------------------|-------------------------------|--------------------------------------|----------------------|----------------------|----------------------|----------------------|
-|V6|Jan 1, 2020|v7.0.0|2.128.0/3.63.0|1.74.0|v13.4.0|2.149.0/3.84.0|v1.95.2|
-|V7|June 25, 2020|v13.5.0|2.150.0/3.85.0|1.95.0|Latest|Latest|Latest|
-|V8|Sept 21, 2021|v16.11.0|2.164.0/3.99.0|1.109.0|Latest|Latest|Latest|
+|CLI Major Version | Start of Support Window | End of Support Window | Min CF Deployment | Min CAPI Release | Max CF Deployment | Max CAPI Release |
+|-------------------------|-------------------------|-------------------------|--------------------------------|----------------------|----------------------|----------------------|
+|V7|June 25, 2020|Sep 30, 2024|v24.6.0|1.143.0|Latest|Latest|
+|V8|Sept 21, 2021|-|v24.6.0|1.143.0|Latest|Latest|
 
 
 # Versioning Policy
@@ -38,7 +34,7 @@ one can expect the new release to primarily consist of bug fixes. It may also in
 Also, the information returned when running a command on different patch releases against the same API endpoint should not change, e.g. no columns in a table added or removed.<br/><br/>
 - **When upgrading to a new minor release (e.g. from 7.0.2 to 7.1.0)...**<br/>
 one can expect new features, including new commands and options, in addition to bug fixes and other changes expected in patch releases.<br/><br/>
-- **When upgrading to a new major release (e.g. from 6.52.0 to 7.0.0)...**<br/> 
+- **When upgrading to a new major release (e.g. from 7.7.10 to 8.0.0)...**<br/> 
 one can expect major feature changes, including removal of deprecated commands, new workflows and other changes that likely would break existing scripts and plugins.
 
 Note that this policy does not offer protection against unintended changes in behavior in releases that could cause regressions even in upgrades to patch releases. However, such regressions will be treated with priority and considered for resolution in the first upcoming release, or even cause an additional patch release to be scheduled ahead of the originally planned subsequent release.
