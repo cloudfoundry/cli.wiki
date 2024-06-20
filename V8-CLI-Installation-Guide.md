@@ -62,7 +62,7 @@ curl -L "https://packages.cloudfoundry.org/stable?release=macosx64-binary&versio
 # ...or Linux 64-bit binary
 curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&version=v8&source=github" | tar -zx
 # ...move it (and the "cf" symlink which points to it) to /usr/local/bin or a location you know is in your $PATH
-mv cf8 /user/local/bin
+mv cf8 /usr/local/bin
 mv cf /usr/local/bin
 # ...copy tab completion file on Ubuntu (takes affect after re-opening your shell)
 sudo curl -o /usr/share/bash-completion/completions/cf8 https://raw.githubusercontent.com/cloudfoundry/cli-ci/master/ci/installers/completion/cf8
