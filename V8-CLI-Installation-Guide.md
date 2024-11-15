@@ -26,7 +26,7 @@ using [Chocolatey](https://community.chocolatey.org/packages/cloudfoundry-cli)
 choco install cloudfoundry-cli
 ```
 
-**Debian** and **Ubuntu** based Linux distributions:
+**Debian** and **Ubuntu** based Linux distributions. Supported versions include Ubuntu 22.04 Jammy with apt version 2.4.13 or newer:
 
 ```sh
 # ...first add the Cloud Foundry Foundation public key and package repository to your system
