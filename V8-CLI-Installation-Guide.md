@@ -29,12 +29,21 @@ choco install cloudfoundry-cli
 **Debian** and **Ubuntu** based Linux distributions. Supported versions include Ubuntu 22.04 Jammy with apt version 2.4.13 or newer:
 
 ```sh
-# ...first add the Cloud Foundry Foundation public key and package repository to your system
-wget -q -O - https://packages.cloudfoundry.org/debian/cli.cloudfoundry.org.key | gpg --dearmor -o /usr/share/keyrings/cli.cloudfoundry.org.gpg
-echo "deb https://packages.cloudfoundry.org/debian stable main" | sudo tee /etc/apt/sources.list.d/cloudfoundry-cli.list
-# ...then, update your local package index, then finally install the cf CLI
-sudo apt-get update
-sudo apt-get install cf8-cli
+(apt update && apt install --yes curl gnupg) > /dev/null 2>&1
+
+# Add the Cloud Foundry GPG key
+curl -fsSL https://packages.cloudfoundry.org/debian/cli.cloudfoundry.org.key | gpg --dearmor -o /usr/share/keyrings/cloudfoundry-keyring.gpg
+
+# Add the Cloud Foundry repository
+echo "deb [signed-by=/usr/share/keyrings/cloudfoundry-keyring.gpg] https://packages.cloudfoundry.org/debian stable main" | tee /etc/apt/sources.list.d/cloudfoundry.list
+
+apt update > /dev/null 2>&1
+
+# Install the Cloud Foundry CLI
+apt install --yes cf8-cli
+
+# Verify installation
+cf8 version
 ```
 
 **Enterprise Linux** and **Fedora** systems (RHEL6/CentOS6 and up):
